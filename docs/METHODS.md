@@ -1,0 +1,98 @@
+# Methods (equations, assumptions, units)
+
+Every equation here has a worked example in `docs/LEARNING_GUIDE.md`. Verify each formula against the cited source before implementing.
+
+## 1. Terrain and catchments  [CLAUDE, owner reviews]
+
+1. Reproject Copernicus GLO-30 DEM to EPSG:32632, 30 m.
+2. Hydrologically condition with WhiteboxTools `BreachDepressionsLeastCost` (fallback `FillDepressions`); record which.
+3. D8 flow direction and flow accumulation.
+4. Stream extraction with a flow-accumulation threshold (start at 1 km² contributing area; test 0.5 and 2 km²; record choice).
+5. Strahler order; compare stream network with owner's SRTM-based paper (count by order, visual overlay).
+6. Outlets: where main streams exit to the estuary/coast or the study boundary, snapped to streams. Sub-catchments: order-3 basins (pivot to fixed-area basins if too few).
+7. Mask: cells with JRC Global Surface Water occurrence > 50% or Dynamic World `flooded_vegetation`/`water` dominant in both years, plus any area where flow directions are unreliable (documented visual check). Report masked area.
+
+## 2. Morphometry per sub-catchment  [CLAUDE, owner reviews]
+
+A = area (km²), P = perimeter (km), Lb = basin length (km), L = total stream length (km), N = number of stream segments, H = relief (max − min elevation, km).
+
+- Drainage density Dd = L / A (km/km²)
+- Stream frequency Fs = N / A (per km²)
+- Relief ratio Rh = H / Lb
+- Elongation ratio Re = (2 / Lb) × √(A / π)
+- Circularity ratio Rc = 4πA / P²
+- Form factor Rf = A / Lb²
+
+Compound ranking: rank each parameter across sub-catchments. Linear/relief parameters (Dd, Fs, Rh): higher value = higher flood potential = rank 1. Shape parameters (Re, Rc, Rf): higher value = more compact = higher peak potential = rank 1. Compound factor = mean rank. (Document the direction choices; literature varies.)
+
+## 3. Land cover  [CLAUDE exports; CHIBUGO assesses]
+
+- Dynamic World V1, dry-season composites (1 Nov – 31 Mar) for 2016/17 (1 Nov 2016 – 31 Mar 2017) and 2025/26 (1 Nov 2025 – 31 Mar 2026). Per pixel: mode of `label` over clear observations. Record valid-observation counts.
+- Reclassify to CN groups (see table in §5).
+- **Accuracy assessment [CHIBUGO]:** stratified random sample, ~100 points per year (minimum 10 per class), labelled by the owner using high-resolution imagery (Google Earth historical imagery) for the matching season. Confusion matrix, overall accuracy, producer's and user's accuracy, Cohen's Kappa. Report honestly.
+
+## 4. Hydrologic soil groups  [CLAUDE]
+
+HYSOGs250m (Ross et al., 2018). Dual groups (A/D, B/D, C/D, D/D): use the undrained group (D) as default; test drained group in a sensitivity note if time allows. Resample to 30 m with nearest neighbour.
+
+## 5. Curve numbers  [CHIBUGO writes the CN raster function]
+
+Lookup from TR-55 tables (AMC II), mapped from Dynamic World classes. Starting table (owner to verify every value against TR-55 and document in DECISIONS):
+
+| Dynamic World class | TR-55 cover used | A | B | C | D |
+|---|---|---|---|---|---|
+| trees | Woods, good condition | 30 | 55 | 70 | 77 |
+| shrub_and_scrub | Brush, fair | 35 | 56 | 70 | 77 |
+| grass | Pasture/grassland, fair | 49 | 69 | 79 | 84 |
+| crops | Row crops, straight row, good | 67 | 78 | 85 | 89 |
+| built | Urban, 65% impervious (1/8 acre lots) | 77 | 85 | 90 | 92 |
+| bare | Newly graded / bare soil | 77 | 86 | 91 | 94 |
+| flooded_vegetation | Treat as masked or CN 98 (wet); decide in DECISIONS | — | — | — | — |
+| water | 98 (or masked) | 98 | 98 | 98 | 98 |
+| snow_and_ice | not present | — | — | — | — |
+
+Area-weighted CN per sub-catchment: CN̄ = Σ(CNᵢ × Aᵢ) / ΣAᵢ (excluding masked cells).
+
+Antecedent moisture conversions (Chow et al., 1988):
+- CN(I) = 4.2 CN(II) / (10 − 0.058 CN(II))
+- CN(III) = 23 CN(II) / (10 + 0.13 CN(II))
+
+## 6. Design storms  [CHIBUGO writes the Gumbel fit]
+
+- Sub-catchment-mean daily rainfall from CHIRPS (1991–2025) and IMERG (2001–2025, aggregated to daily, Lagos local day), one series per sub-catchment (D-008).
+- Annual maximum series (AMS) per sub-catchment per source.
+- Gumbel (EV1), method of moments: x_T = μ + K_T σ, with K_T = −(√6/π) [0.5772 + ln(ln(T / (T − 1)))].
+- T = 2, 10, 25 years. Report sample size and note that 25-year estimates from ~25–35 years of data are uncertain.
+- Note: catchment-mean satellite rainfall smooths local extremes; design storms are indicative.
+
+## 7. Runoff  [CHIBUGO writes the runoff function]
+
+Units: millimetres.
+
+- S = 25400 / CN − 254
+- Iₐ = λ S
+- Q = (P − Iₐ)² / (P − Iₐ + S) if P > Iₐ, else Q = 0
+- Volume V (m³) = Q (mm) / 1000 × A (m²)
+
+λ = 0.05 requires adjusting S because published CN tables assume λ = 0.20. The relation is believed to be a power law, S₀.₀₅ = 1.33 × S₀.₂₀^1.15 with S in **inches** (Hawkins et al., 2002; NEH Part 630 Ch. 10) — UNVERIFIED. Because it is a power law, the constant changes if S is in mm: convert mm → inches, apply, convert back. The 1.42 linear factor is withdrawn (D-007). If the relation cannot be verified from the primary source before M3, drop λ = 0.05.
+
+Compute Q per pixel, then area-average per sub-catchment (do not compute Q from the average CN; record this choice and optionally compare).
+
+## 8. HAND and exposure  [CLAUDE computes HAND; CHIBUGO writes exposure counts]
+
+- HAND via WhiteboxTools `ElevationAboveStream` using the conditioned DEM and the stream raster from §1.
+- Low-lying ground: HAND ≤ 2 m and HAND ≤ 5 m (two thresholds).
+- Downstream zone of a sub-catchment: stream cells and their HAND-defined low ground from the sub-catchment outlet to the coast/estuary, following the flow network. (Simpler fallback: low ground within the sub-catchment and the next downstream sub-catchment; record which.)
+- Exposure: sum of WorldPop population and count of Google Open Buildings (centroid inside, confidence ≥ 0.75) within low ground, per sub-catchment, per threshold, per land-cover year (buildings and population are fixed layers: WorldPop R2025A 2026 layer, Google Open Buildings v3 ~2023 snapshot; report both years).
+
+## 9. Optional — satellite check  [PAIR, only if time]
+
+Find the highest CHIRPS daily rainfall date with a Sentinel-1 acquisition over Mbo within 0–2 days. Compare VV backscatter change versus a dry reference on low-HAND versus high-HAND ground. Report as a plausibility check only.
+
+## 10. Uncertainty and ranking analysis  [PAIR]
+
+For each sub-catchment and run: Q (mm), V (m³). Summaries:
+- Land-cover effect distribution (across storms, λ, AMC, rainfall source).
+- Method spread (λ, rainfall source) for 2025/26 land cover; AMC scenarios reported separately.
+- Top-3 / top-5 frequency per sub-catchment across all runs.
+- Spearman rank correlation matrix between runs; between morphometric and runoff rankings.

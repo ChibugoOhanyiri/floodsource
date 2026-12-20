@@ -1,0 +1,51 @@
+# FloodSource case-study config: Mbo, Akwa Ibom State, Nigeria
+# TODO (FS-005): confirm bbox from DEM so it captures all catchments draining into/through Mbo.
+
+site:
+  name: mbo
+  # Approximate placeholder (lon_min, lat_min, lon_max, lat_max). VERIFY before use.
+  bbox: [8.15, 4.50, 8.45, 4.85]
+  crs: "EPSG:32632"
+
+terrain:
+  dem: copernicus_glo30
+  comparison_dem: srtm_1arcsec
+  conditioning: breach_least_cost   # fallback: fill
+  stream_threshold_km2: 1.0         # test 0.5, 1.0, 2.0 (FS-012)
+  subcatchment_order: 3
+  mask:
+    jrc_occurrence_min: 50
+    dynamic_world_classes: [water, flooded_vegetation]
+
+landcover:
+  product: dynamic_world_v1
+  baseline_window: ["2016-11-01", "2017-03-31"] # 2016/17 dry season
+  recent_window: ["2025-11-01", "2026-03-31"]   # 2025/26 dry season (D-014)
+  composite: mode
+
+soils:
+  product: hysogs250m
+  dual_group_rule: undrained
+
+curve_number:
+  lookup_table: configs/cn_lookup_tr55.csv   # created and verified in FS-031
+  amc_levels: [I, II, III]
+  lambdas: [0.20, 0.05]
+
+rainfall:
+  sources: [chirps, imerg]
+  chirps_years: [1991, 2025]
+  imerg_years: [2001, 2025]
+  local_timezone: "Africa/Lagos"
+  return_periods: [2, 10, 25]
+
+exposure:
+  hand_thresholds_m: [2, 5]
+  population: worldpop_r2025a_100m   # GEE WorldPop/GP/100m/R2025A/v1/pop (D-010, D-014)
+  population_year: 2026
+  buildings: google_open_buildings_v3
+  building_confidence_min: 0.75
+  top_k_subcatchments: 5
+
+outputs:
+  root: outputs

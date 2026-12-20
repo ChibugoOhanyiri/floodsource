@@ -1,0 +1,19 @@
+# Contributions
+
+Honest record of who did what. Updated after every ticket. Reviewers may read this.
+
+## Summary (fill in at release)
+
+- **Chibugo Ohanyiri:** research question, study design and scope decisions (with planning support), [list owner-written modules], accuracy assessment and point labelling, CN table verification, interpretation, report.
+- **Claude (AI assistant):** project scaffolding, Earth Engine export scripts, terrain processing wrapper, morphometry, experiment runner, maps, STAC output, web map, documentation drafts, code review and tutoring on owner-written modules.
+
+## By ticket
+
+| Ticket | Description | Written by | Reviewed by | Notes |
+|---|---|---|---|---|
+| (planning) | Plan review: flagged λ 1.42 factor, uniform-storm ranking issue, AMC framing, WorldPop 2020 limit, 2017 data risk | Claude | Chibugo | Owner made decisions D-007 to D-013 |
+| (docs) | Recorded D-007 to D-013; updated H2, METHODS §6/§7/§10, DATA_SOURCES, PRD, config to match | Claude | Chibugo (to review) | Decisions are the owner's |
+| (docs) | `docs/GLOSSARY.md` (public glossary) | Claude | Chibugo (to review) | Owner suggested a public glossary |
+| (docs) | D-014: switch to 2016/17 and 2025/26 naming across README, PRD, METHODS, RESEARCH_DESIGN, ARCHITECTURE, DATA_SOURCES, config; Open Buildings limitation | Claude | Chibugo (to review) | Decision is the owner's |
+| (docs) | LEARNING_GUIDE §4 plain-English explanations | Claude | Chibugo (to review) | Written at owner's request |
+| FS-001 | Repo skeleton, `.gitignore`, `environment.yml` (pinned), `pyproject.toml`, smoke tests; Miniforge install; own git repo | Claude | Chibugo (to review) | Owner approved brew install and repo layout |
