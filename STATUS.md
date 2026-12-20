@@ -25,5 +25,6 @@ None yet.
 - WhiteboxTools v2.4.0 is downloaded by the `whitebox` package on first use (needs internet). Record in the FS-011 receipt.
 - 2026-12-20: FS-002 done. `config.py` checks every setting in `configs/*.yaml`; 34 tests pass. Branches are stacked: main → fs-001-skeleton → fs-002-config (not merged; owner to review).
 - 2026-12-20: FS-003 done. `receipts.py` writes stage receipts with SHA-256 fingerprints, git commit, config hash, parameters and versions; 40 tests pass. Branch fs-003-receipts stacked on fs-002-config.
+- 2026-12-20: FS-001 to FS-003 merged into main. MIT licence added. CLAUDE.md kept local only (removed from history before the first push, as in the STAC project). Public repo: https://github.com/ChibugoOhanyiri/floodsource (owner approved).
 - `conda init zsh` not run yet (needed to type `conda activate floodsource` in a new Terminal). Owner to decide.
-- Git: FloodSource is its own repo (branch `main`, no commits yet). Parent portfolio `.gitignore` has one new uncommitted line ignoring `/mbo_floodsource/`. Nothing pushed. Portfolio link (submodule under `published/`) added only after the first push.
+- Git: FloodSource is its own repo. The portfolio repo ignores the working copy and links the public repo as a submodule under `published/floodsource`, like the STAC project.

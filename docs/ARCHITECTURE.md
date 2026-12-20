@@ -8,7 +8,7 @@ Small, readable, config-driven, reproducible. Each stage reads files and writes 
 
 ```
 floodsource/
-├── CLAUDE.md
+├── LICENSE                  # MIT
 ├── README.md
 ├── REPORT.md                  # written in M5
 ├── STATUS.md

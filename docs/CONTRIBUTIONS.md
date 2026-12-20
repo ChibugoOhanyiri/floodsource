@@ -19,3 +19,4 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | FS-001 | Repo skeleton, `.gitignore`, `environment.yml` (pinned), `pyproject.toml`, smoke tests; Miniforge install; own git repo | Claude | Chibugo (to review) | Owner approved brew install and repo layout |
 | FS-002 | `config.py` (pydantic checks, readable errors), `configs/test_synthetic.yaml`, `tests/test_config.py` | Claude | Chibugo (to review) | |
 | FS-003 | `receipts.py` (SHA-256, git state, versions), `tests/test_receipts.py` | Claude | Chibugo (to review) | |
+| (repo) | MIT licence, public GitHub repo, portfolio link | Claude | Chibugo | Owner approved publishing |
