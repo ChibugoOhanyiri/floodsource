@@ -6,7 +6,7 @@
 
 | Milestone | Target | Status |
 |---|---|---|
-| M0 Setup | 22 Dec | In progress (FS-001 done) |
+| M0 Setup | 22 Dec | In progress (FS-001, FS-002 done) |
 | M1 Terrain | 27 Dec | Not started |
 | M2 Land cover | 31 Dec | Not started |
 | M3 Soils, CN, rainfall, runoff | 4 Jan | Not started |
@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-002 (config) → FS-003 (receipts) → FS-004 / FS-005 (walkthroughs with owner)
+FS-003 (receipts) → FS-004 / FS-005 (walkthroughs with owner)
 
 ## Blockers
 None yet.
@@ -23,5 +23,6 @@ None yet.
 - 2026-12-20: Plan review done; owner decisions D-007 to D-014 recorded (λ 0.05 to verify, per-sub-catchment storms, AMC as scenario, WorldPop R2025A 2026 layer, 2016/17 check rule, own repo, Miniforge, 2025/26 "after" season).
 - 2026-12-20: FS-001 done. Miniforge 26.9.4 installed via Homebrew. `conda env create -f environment.yml` and `pytest` pass (15 tests) on the owner's Mac (M5 Pro, macOS 26.5.1). Versions pinned.
 - WhiteboxTools v2.4.0 is downloaded by the `whitebox` package on first use (needs internet). Record in the FS-011 receipt.
+- 2026-12-20: FS-002 done. `config.py` checks every setting in `configs/*.yaml`; 34 tests pass. Branches are stacked: main → fs-001-skeleton → fs-002-config (not merged; owner to review).
 - `conda init zsh` not run yet (needed to type `conda activate floodsource` in a new Terminal). Owner to decide.
 - Git: FloodSource is its own repo (branch `main`, no commits yet). Parent portfolio `.gitignore` has one new uncommitted line ignoring `/mbo_floodsource/`. Nothing pushed. Portfolio link (submodule under `published/`) added only after the first push.

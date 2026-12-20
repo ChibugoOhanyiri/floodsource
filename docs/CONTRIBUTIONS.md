@@ -17,3 +17,4 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | (docs) | D-014: switch to 2016/17 and 2025/26 naming across README, PRD, METHODS, RESEARCH_DESIGN, ARCHITECTURE, DATA_SOURCES, config; Open Buildings limitation | Claude | Chibugo (to review) | Decision is the owner's |
 | (docs) | LEARNING_GUIDE §4 plain-English explanations | Claude | Chibugo (to review) | Written at owner's request |
 | FS-001 | Repo skeleton, `.gitignore`, `environment.yml` (pinned), `pyproject.toml`, smoke tests; Miniforge install; own git repo | Claude | Chibugo (to review) | Owner approved brew install and repo layout |
+| FS-002 | `config.py` (pydantic checks, readable errors), `configs/test_synthetic.yaml`, `tests/test_config.py` | Claude | Chibugo (to review) | |

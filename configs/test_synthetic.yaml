@@ -1,0 +1,50 @@
+# Tiny synthetic study area for tests and the reuse demo (no real data downloaded).
+# The bbox is a made-up 1 km box; tests build their own small DEM in memory.
+
+site:
+  name: test_synthetic
+  bbox: [8.000, 4.000, 8.009, 4.009]
+  crs: "EPSG:32632"
+
+terrain:
+  dem: synthetic
+  comparison_dem: null
+  conditioning: fill
+  stream_threshold_km2: 0.01
+  subcatchment_order: 1
+  mask:
+    jrc_occurrence_min: 50
+    dynamic_world_classes: [water]
+
+landcover:
+  product: synthetic
+  baseline_window: ["2016-11-01", "2017-03-31"]
+  recent_window: ["2025-11-01", "2026-03-31"]
+  composite: mode
+
+soils:
+  product: synthetic
+  dual_group_rule: undrained
+
+curve_number:
+  lookup_table: configs/cn_lookup_tr55.csv
+  amc_levels: [II]
+  lambdas: [0.20]
+
+rainfall:
+  sources: [chirps]
+  chirps_years: [2001, 2010]
+  imerg_years: [2001, 2010]
+  local_timezone: "Africa/Lagos"
+  return_periods: [2, 10]
+
+exposure:
+  hand_thresholds_m: [2]
+  population: synthetic
+  population_year: 2026
+  buildings: synthetic
+  building_confidence_min: 0.75
+  top_k_subcatchments: 1
+
+outputs:
+  root: outputs/test_synthetic
