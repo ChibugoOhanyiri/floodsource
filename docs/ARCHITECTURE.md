@@ -20,7 +20,7 @@ floodsource/
 ├── gee/                       # Earth Engine export scripts (Python API)
 │   ├── export_dem.py
 │   ├── export_jrc.py
-│   ├── export_dynamicworld.py
+│   ├── export_dynamicworld.py  # dry-season mode composites + clear-day counts
 │   ├── export_rainfall.py
 │   └── export_jrc_worldpop_buildings.py
 ├── src/floodsource/

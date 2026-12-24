@@ -14,12 +14,13 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-016 (visual check with owner) → FS-020 (Dynamic World export + 2016/17 coverage check)
+FS-030 (soils) and FS-033 (rainfall series) while D-027 is decided → FS-016 (visual check with owner) → FS-020 finish
 
 ## Blockers
-None yet.
+- Land cover (FS-020 to FS-023): the 2025/26 season is too cloudy for Dynamic World. Owner to choose the periods (D-027).
 
 ## Waiting on owner
+- D-027: choose land-cover periods (2025/26 is too cloudy; option A recommended).
 - FS-015: review the morphometric ranking directions (METHODS §2) and whether to drop Rf (D-026).
 - FS-016: visual check of streams, basins and HAND (flags in the notes below).
 
@@ -47,3 +48,4 @@ None yet.
 - Git: FloodSource is its own repo. The portfolio repo ignores the working copy and links the public repo as a submodule under `published/floodsource`, like the STAC project.
 - 2026-12-24: FS-014 done. HAND for all 350.0 km² of analysis land (`outputs/tables/hand_summary.json`, map `outputs/maps/fs014_hand.png`): HAND ≤ 2 m on 54.3 km² (15.5%), ≤ 5 m on 141.9 km² (40.6%); median 6.21 m. WhiteboxTools `ElevationAboveStream` left 10.1 km² of coastal land without HAND, so HAND is computed from our own flow directions with a coast rule (D-025). The southern east-west stripes also show in HAND: check in FS-016.
 - 2026-12-24: FS-015 done. Morphometry for 19 sub-catchments (`outputs/tables/morphometry.csv`, map `outputs/maps/fs015_morphometry.png`). Compound priority top 5: basins 21, 32, 28, 40, 34. Elongation ratio and form factor are the same measure in disguise (D-026); without form factor the top 5 is 21, 40, 35, 32, 28.
+- 2026-12-24: FS-020 export script built and run (grids match the DEM). Found 2025/26 has no cloud-free Dynamic World data over 84.2% of the analysis area; options measured in `outputs/tables/fs020_dw_coverage_options.csv` (D-027, owner to decide). FS-020 not closed.
