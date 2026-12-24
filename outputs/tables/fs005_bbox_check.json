@@ -1,0 +1,31 @@
+{
+  "mbo_bounds_lonlat": [
+    8.1371,
+    4.5569,
+    8.328,
+    4.7465
+  ],
+  "mbo_area_km2_raster": 261.9,
+  "contributing_area_outside_mbo_km2": 105.3,
+  "total_area_draining_into_or_through_mbo_km2": 359.4,
+  "contributing_land_touches_search_edge": false,
+  "current_config_bbox": [
+    8.15,
+    4.5,
+    8.45,
+    4.85
+  ],
+  "proposed_bbox": [
+    8.08,
+    4.53,
+    8.35,
+    4.81
+  ],
+  "settings": {
+    "dem": "COPERNICUS/DEM/GLO30_2024_1",
+    "scale_m": 90.0,
+    "search_margin_deg": 0.3,
+    "box_margin_deg": 0.02,
+    "conditioning": "fill_depressions (coarse check only)"
+  }
+}

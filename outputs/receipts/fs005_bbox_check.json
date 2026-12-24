@@ -1,0 +1,50 @@
+{
+  "stage": "fs005_bbox_check",
+  "timestamp_utc": "2026-12-24T06:03:53+00:00",
+  "git": {
+    "commit": "5770c9c60aea6a5a54311231493c42360b70ddb4",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "7eb26fa6bed5d688112d59e0414edb333c11d48982779089fdbacdf33ff7930e"
+  },
+  "inputs": [
+    {
+      "path": "data/raw/boundaries/mbo_geoboundaries_adm2.geojson",
+      "sha256": "677873cddb8b8218645f364e7830c85431979b02d5d14e5f787aade2c9f29a7e"
+    },
+    {
+      "path": "data/interim/fs005/dem_coarse.tif",
+      "sha256": "81119335a401f7eae67f6352e680bc532a231db397590d8b72e91b66af4e6454"
+    }
+  ],
+  "parameters": {
+    "dem": "COPERNICUS/DEM/GLO30_2024_1",
+    "scale_m": 90.0,
+    "search_margin_deg": 0.3,
+    "box_margin_deg": 0.02,
+    "conditioning": "fill_depressions (coarse check only)"
+  },
+  "outputs": [
+    {
+      "path": "outputs/tables/fs005_bbox_check.json",
+      "sha256": "531714e546112aa8627278fcea2366b8563b52810d03cd326cf9f47d7079bd84"
+    },
+    {
+      "path": "outputs/maps/fs005_bbox_check.png",
+      "sha256": "806911c71e97a7c888095ae0fa49f2e847fcbef0cf53dfdf1fbc7cbf08cf5bcf"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}
