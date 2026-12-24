@@ -1,0 +1,18 @@
+{
+  "dual_group_rule": "undrained",
+  "share_of_analysis_area_filled_from_nearest": 0.0174,
+  "share_of_analysis_area_by_code": {
+    "C": 0.3488,
+    "D": 0.1764,
+    "C/D": 0.2921,
+    "D/D": 0.1828
+  },
+  "share_of_analysis_area_by_group": {
+    "C": 0.3488,
+    "D": 0.6512
+  },
+  "share_of_analysis_area_by_group_if_drained": {
+    "C": 0.6408,
+    "D": 0.3592
+  }
+}
