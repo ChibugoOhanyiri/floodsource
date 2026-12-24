@@ -61,7 +61,7 @@ Antecedent moisture conversions (Chow et al., 1988):
 
 ## 6. Design storms  [CHIBUGO writes the Gumbel fit]
 
-- Sub-catchment-mean daily rainfall from CHIRPS (1991–2025) and IMERG (2001–2025, aggregated to daily, Lagos local day), one series per sub-catchment (D-008).
+- Sub-catchment-mean daily rainfall from CHIRPS (1991–2025) and IMERG (2001–2025, aggregated to daily, Lagos local day), one series per sub-catchment (D-008), plus one for the residual unit. Area-weighted mean by sampling the rainfall grid at 1 km inside each unit. IMERG daily total = sum of half-hourly rates (mm/hr) × 0.5 h over the Lagos local day (23:00–23:00 UTC). Series: `outputs/tables/rainfall/` (`gee/export_rainfall.py`). Rainfall pixels (CHIRPS ~5.5 km, IMERG ~11 km) are larger than many sub-catchments, so neighbouring series are highly correlated, and with IMERG some are identical (D-029).
 - Annual maximum series (AMS) per sub-catchment per source.
 - Gumbel (EV1), method of moments: x_T = μ + K_T σ, with K_T = −(√6/π) [0.5772 + ln(ln(T / (T − 1)))].
 - T = 2, 10, 25 years. Report sample size and note that 25-year estimates from ~25–35 years of data are uncertain.

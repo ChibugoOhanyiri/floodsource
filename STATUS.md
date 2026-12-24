@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-033 (rainfall series) while D-027 is decided → FS-016 (visual check with owner) → FS-020 finish
+Owner: D-027 (land-cover periods), FS-016 (visual check), FS-031 (CN table), FS-034 (Gumbel; rainfall series ready). Claude: FS-020 finish → FS-021 → FS-022 once D-027 is decided.
 
 ## Blockers
 - Land cover (FS-020 to FS-023): the 2025/26 season is too cloudy for Dynamic World. Owner to choose the periods (D-027).
@@ -50,3 +50,4 @@ FS-033 (rainfall series) while D-027 is decided → FS-016 (visual check with ow
 - 2026-12-24: FS-015 done. Morphometry for 19 sub-catchments (`outputs/tables/morphometry.csv`, map `outputs/maps/fs015_morphometry.png`). Compound priority top 5: basins 21, 32, 28, 40, 34. Elongation ratio and form factor are the same measure in disguise (D-026); without form factor the top 5 is 21, 40, 35, 32, 28.
 - 2026-12-24: FS-020 export script built and run (grids match the DEM). Found 2025/26 has no cloud-free Dynamic World data over 84.2% of the analysis area; options measured in `outputs/tables/fs020_dw_coverage_options.csv` (D-027, owner to decide). FS-020 not closed.
 - 2026-12-24: FS-030 done. Soil groups on the 30 m grid (`data/processed/soils/`, `outputs/tables/soils_summary.json`): only C and D soils over the analysis area; group D 65.1% with the undrained rule, 35.9% if drained. Gaps (1.74%) filled from the nearest cell (D-028).
+- 2026-12-24: FS-033 done. Daily rainfall per sub-catchment and residual unit: CHIRPS 1991–2025 and IMERG 2001–2025 (`outputs/tables/rainfall/`), no gaps. Ready for the owner's FS-034 (annual maxima + Gumbel). Rainfall pixels are coarse: 8 unit pairs share identical IMERG series (D-029).

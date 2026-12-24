@@ -1,0 +1,28 @@
+{
+  "chirps": {
+    "years": [
+      1991,
+      2025
+    ],
+    "days": 12784,
+    "missing_values": 0,
+    "mean_annual_total_mm_all_units": 3390.0,
+    "pairwise_daily_correlation_min": 0.839,
+    "pairwise_daily_correlation_median": 0.928,
+    "identical_pairs": 0
+  },
+  "imerg": {
+    "years": [
+      2001,
+      2025
+    ],
+    "days": 9131,
+    "missing_values": 0,
+    "mean_annual_total_mm_all_units": 3362.0,
+    "pairwise_daily_correlation_min": 0.834,
+    "pairwise_daily_correlation_median": 0.942,
+    "identical_pairs": 8,
+    "days_with_fewer_than_48_halfhours": 0
+  },
+  "access_date": "2026-12-24"
+}

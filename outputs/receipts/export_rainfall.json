@@ -1,0 +1,53 @@
+{
+  "stage": "export_rainfall",
+  "timestamp_utc": "2026-12-24T06:56:21+00:00",
+  "git": {
+    "commit": "b8e44b54ec5f855af6eabebb6479c868730d9b9c",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "de8345501f06397bd709b6f705c4941967f15507a6f7b7ac06de4c85bc2d0958"
+  },
+  "inputs": [
+    {
+      "path": "outputs/vectors/subcatchments.gpkg",
+      "sha256": "0153d6e1777bd1eb36fcd6055ae09a432646455774bad53e534b05181282d122"
+    }
+  ],
+  "parameters": {
+    "chirps": "UCSB-CHG/CHIRPS/DAILY",
+    "imerg": "NASA/GPM_L3/IMERG_V07",
+    "scale_m": 1000,
+    "local_day": "Africa/Lagos"
+  },
+  "outputs": [
+    {
+      "path": "outputs/tables/rainfall/chirps_daily_mm.csv",
+      "sha256": "9eee2d8706777b6ee8e38f8a1eeb0db9a8572ccd425ab0f32c93d0f5598f630c"
+    },
+    {
+      "path": "outputs/tables/rainfall/imerg_daily_mm.csv",
+      "sha256": "49dc9e9014b8f56a1e5aa109abe508548117b64c44b8c0b5e33720f9831eaa32"
+    },
+    {
+      "path": "outputs/tables/rainfall/imerg_halfhours_per_day.csv",
+      "sha256": "35971e5f7f9ecb4c711cec79dbbdb76a9f28f5f0555235a2831b7bc417e98e26"
+    },
+    {
+      "path": "outputs/tables/rainfall/rainfall_summary.json",
+      "sha256": "005e3415b3b0eaa74a119c01082c6f936f00ef009a2c8fb8f72206ac73c36298"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}
