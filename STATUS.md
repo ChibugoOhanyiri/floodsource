@@ -9,12 +9,12 @@
 | M0 Setup | 22 Dec | Done (24 Dec) |
 | M1 Terrain | 27 Dec | Done (24 Dec) |
 | M2 Land cover | 31 Dec | In progress (FS-020 to FS-022 done; FS-023, FS-024 owner) |
-| M3 Soils, CN, rainfall, runoff | 4 Jan | In progress (FS-030 to FS-034 done) |
+| M3 Soils, CN, rainfall, runoff | 4 Jan | In progress (FS-030 to FS-035 done) |
 | M4 Analysis and exposure | 7 Jan | Not started |
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-035 (runoff) → FS-036 (72 runs) → FS-040 (ranking) → FS-042 (exposure). FS-023 labelling (200 points ready, `outputs/accuracy/README.md`).
+FS-036 (72 runs) → FS-040 (ranking) → FS-042 (exposure). FS-023 labelling (200 points ready, `outputs/accuracy/README.md`).
 
 ## Blockers
 None.
@@ -58,3 +58,4 @@ None.
 - 2026-12-24: FS-031 done. All CN values verified against TR-55 (1986); λ = 0.05 relation verified in Woodward et al. (2003), so λ = 0.05 stays; ARC I/III from NEH 630 Ch. 10 Table 10-1 instead of the Chow equations (D-032). Flooded vegetation uses the woods row (D-031).
 - 2026-12-24: FS-032 done. CN rasters and per-unit CN (`outputs/tables/cn_*`). Tidal-edge cells masked (D-033); CN change per unit −0.09 to +0.86, so the land-cover effect is small.
 - 2026-12-24: FS-034 done. Design storms per unit and source (`outputs/tables/design_storms.csv`): median 2-year daily storm 91.4 mm (both sources), 25-year 146.0 (CHIRPS) and 137.3 mm (IMERG).
+- 2026-12-24: FS-035 done. `runoff.py`: S, Iₐ, Q, V with λ 0.20 / 0.05 (power law in inches); tests reproduce TR-55 Table 2-1 (e.g. P 5 in, CN 80 -> 2.89 in).
