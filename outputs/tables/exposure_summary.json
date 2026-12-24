@@ -1,0 +1,33 @@
+{
+  "top_subcatchments": [
+    41,
+    43,
+    42,
+    46,
+    33
+  ],
+  "population_year": 2024,
+  "building_confidence_min": 0.75,
+  "people_analysis_area": 75858.0,
+  "buildings_analysis_area": 12194,
+  "people_low_ground_le_2m": 4664.0,
+  "buildings_low_ground_le_2m": 1115,
+  "downstream_only_people_le_2m": 12.0,
+  "downstream_only_buildings_le_2m": 3,
+  "union_top_people_le_2m": 137.0,
+  "union_top_buildings_le_2m": 18,
+  "union_top_area_km2_le_2m": 5.0,
+  "people_low_ground_le_5m": 14398.0,
+  "buildings_low_ground_le_5m": 2900,
+  "downstream_only_people_le_5m": 43.0,
+  "downstream_only_buildings_le_5m": 7,
+  "union_top_people_le_5m": 431.0,
+  "union_top_buildings_le_5m": 35,
+  "union_top_area_km2_le_5m": 16.0,
+  "H3_share_people_in_top_zones_le_2m_of_low_ground": 0.0293,
+  "H3_share_people_in_top_zones_le_2m_of_analysis_area": 0.0018,
+  "H3_share_buildings_in_top_zones_le_2m_of_analysis_area": 0.0015,
+  "H3_share_people_in_top_zones_le_5m_of_low_ground": 0.03,
+  "H3_share_people_in_top_zones_le_5m_of_analysis_area": 0.0057,
+  "H3_share_buildings_in_top_zones_le_5m_of_analysis_area": 0.0029
+}

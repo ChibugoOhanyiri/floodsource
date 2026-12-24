@@ -79,8 +79,8 @@ def next_cell(pointer: np.ndarray, dem: np.ndarray, drainage: np.ndarray) -> np.
     return nxt
 
 
-def hand_from_pointer(dem: np.ndarray, pointer: np.ndarray, drainage: np.ndarray) -> np.ndarray:
-    """HAND in metres; NODATA where the flow path never reaches drainage or the DEM has no value.
+def drainage_target(dem: np.ndarray, pointer: np.ndarray, drainage: np.ndarray) -> np.ndarray:
+    """Flat index of the drainage cell where each cell's flow path ends; -1 if it never reaches one.
 
     Method ("pointer jumping"): every cell first points to the cell it drains to; drainage cells
     point to themselves. Repeatedly replacing each pointer by its target's pointer doubles how far
@@ -102,9 +102,16 @@ def hand_from_pointer(dem: np.ndarray, pointer: np.ndarray, drainage: np.ndarray
     end = target[:n]
     reached = (end != sentinel) & (dem.ravel() != NODATA)
     reached &= flat_drain[np.where(end == sentinel, 0, end)]
-    hand = np.full(n, NODATA, dtype="float32")
+    return np.where(reached, end, -1).reshape(dem.shape)
+
+
+def hand_from_pointer(dem: np.ndarray, pointer: np.ndarray, drainage: np.ndarray) -> np.ndarray:
+    """HAND in metres; NODATA where the flow path never reaches drainage or the DEM has no value."""
+    end = drainage_target(dem, pointer, drainage).ravel()
+    ok = end >= 0
+    hand = np.full(dem.size, NODATA, dtype="float32")
     z = dem.ravel()
-    hand[reached] = z[reached] - z[end[reached]]
+    hand[ok] = z[ok] - z[end[ok]]
     return hand.reshape(dem.shape)
 
 
@@ -113,9 +120,9 @@ def _read(path):
         return r.read(1), r.profile
 
 
-def run(config_path, work_dir="data/processed/terrain") -> dict:
-    cfg = load_config(config_path)
-    work, raw_dir = Path(work_dir), Path("data/raw/dem")
+def load_inputs(cfg, work: Path) -> dict:
+    """Arrays HAND needs (also used by exposure.py): dem, drainage, pointer, water, analysis, profile."""
+    raw_dir = Path("data/raw/dem")
     cond, prof = _read(work / "dem_conditioned.tif")
     raw, _ = _read(raw_dir / f"{cfg.terrain.dem}.tif")
     wbm, _ = _read(raw_dir / f"{cfg.terrain.dem}_wbm.tif")
@@ -124,8 +131,16 @@ def run(config_path, work_dir="data/processed/terrain") -> dict:
     pointer, _ = _read(work / "d8_pointer.tif")
     analysis = _read(work / "analysis_area.tif")[0] == 1
     water = np.isin(wbm, (1, 2, 3)) | ((jrc > cfg.terrain.mask.jrc_occurrence_min) & (jrc != 255))
-
     dem, drainage = drainage_inputs(cond, raw, streams, water)
+    return {"dem": dem, "drainage": drainage, "pointer": pointer, "water": water, "analysis": analysis,
+            "profile": prof}
+
+
+def run(config_path, work_dir="data/processed/terrain") -> dict:
+    cfg = load_config(config_path)
+    work, raw_dir = Path(work_dir), Path("data/raw/dem")
+    d = load_inputs(cfg, work)
+    dem, drainage, pointer, water, analysis, prof = (d[k] for k in ("dem", "drainage", "pointer", "water", "analysis", "profile"))
     raw_hand = hand_from_pointer(dem, pointer, drainage)
     valid = raw_hand != NODATA
     negative = valid & (raw_hand < 0)
