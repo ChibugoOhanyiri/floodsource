@@ -1,0 +1,20 @@
+{
+  "n_subcatchments": 19,
+  "top5_priority_basin_ids": [
+    21,
+    32,
+    28,
+    40,
+    34
+  ],
+  "spearman_rank_Re_vs_Rf": 1.0,
+  "spearman_priority_vs_without_Rf": 0.955,
+  "spearman_priority_vs_staircase_P": 0.995,
+  "top5_without_Rf": [
+    21,
+    40,
+    35,
+    32,
+    28
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "stage": "morphometry",
+  "timestamp_utc": "2026-12-24T06:35:31+00:00",
+  "git": {
+    "commit": "a40daee359f26d9715bf80b222ce44c295190b48",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "de8345501f06397bd709b6f705c4941967f15507a6f7b7ac06de4c85bc2d0958"
+  },
+  "inputs": [
+    {
+      "path": "data/processed/terrain/subcatchments.tif",
+      "sha256": "77ecb4f5ad37e178c274d2e7259dd214641391e8c258e2e07c945a56045b7a2f"
+    },
+    {
+      "path": "data/processed/terrain/dem_land.tif",
+      "sha256": "02483917ace5bdd9c7c17f17546b6892d930c35ea9a378ad603aec2beb4ec4cd"
+    },
+    {
+      "path": "data/processed/terrain/d8_pointer.tif",
+      "sha256": "b19a7ccdb5bf083e5a63d073c528752a83fa5958bbee088aa395ca753c969e98"
+    },
+    {
+      "path": "data/processed/terrain/streams.tif",
+      "sha256": "55d93b720945ba041e68d57498926c67b1e56c43e5f39b55133e6e1951416c64"
+    },
+    {
+      "path": "outputs/vectors/subcatchments.gpkg",
+      "sha256": "0153d6e1777bd1eb36fcd6055ae09a432646455774bad53e534b05181282d122"
+    }
+  ],
+  "parameters": {
+    "rank_direction": "rank 1 = highest value, all six parameters",
+    "perimeter": "polygon simplified with one-cell tolerance",
+    "basin_length": "max outlet-to-cell distance",
+    "relief_dem": "dem_land"
+  },
+  "outputs": [
+    {
+      "path": "data/processed/terrain/stream_links.tif",
+      "sha256": "4ee2f7619489395b3c7dcecc784d1e819c69032728d58e8e2f3c933d32e03300"
+    },
+    {
+      "path": "outputs/tables/morphometry.csv",
+      "sha256": "46701522953fd4a50a53c98dd4978123e7e19ecf2e70087f86abad546af30f6c"
+    },
+    {
+      "path": "outputs/tables/morphometry_summary.json",
+      "sha256": "c432f863d32bfa95e6877d1a742c7ddbe1d69881b70a2ba3d7f4382d96bdbf05"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}
