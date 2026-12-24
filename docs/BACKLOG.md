@@ -25,7 +25,7 @@ Estimates are owner hours (for [CLAUDE] tickets: owner review time).
 
 - [x] **FS-020 [CLAUDE]** `gee/export_dynamicworld.py` dry-season mode composites + valid-observation counts. *AC:* two rasters + count rasters. (0.3 h)
 - [x] **FS-021 [CLAUDE]** `landcover.py` reclassification + change matrix. *AC:* change table (km²). (0.5 h)
-- [ ] **FS-022 [CLAUDE]** Generate stratified random sample points (~100/year, ≥10/class) as CSV/KML for labelling. (0.3 h)
+- [x] **FS-022 [CLAUDE]** Generate stratified random sample points (~100/year, ≥10/class) as CSV/KML for labelling. (0.3 h)
 - [ ] **FS-023 [CHIBUGO]** Label sample points in Google Earth historical imagery. *AC:* labelled CSVs. (4–5 h)
 - [ ] **FS-024 [CHIBUGO]** `accuracy.py`: confusion matrix, OA, PA, UA, Kappa + tests. *AC:* metrics JSON; tests with a textbook confusion matrix. (2 h)
 

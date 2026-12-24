@@ -37,3 +37,4 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | FS-020 | Pooled-period export, config change (D-027 option chosen on data quality) | Claude | Chibugo (delegated the choice) | |
 | FS-016 | Visual check of terrain maps | Chibugo (review) + Claude (maps, flags) | — | Owner requested no changes (D-030) |
 | FS-021 | `src/floodsource/landcover.py`, `tests/test_landcover.py`; flagged the flooded-vegetation flip (D-031) | Claude | Chibugo (to review) | No CN values set (owner's FS-031/032) |
+| FS-022 | `src/floodsource/sampling.py`, `tests/test_sampling.py`, labelling how-to | Claude | Chibugo (labels in FS-023) | Blind design |

@@ -84,11 +84,19 @@ class Period(_Strict):
         return [_check_window(w) for w in v]
 
 
+class AccuracySample(_Strict):
+    """Stratified random sample for the owner's accuracy assessment (FS-022/FS-023)."""
+    points_per_period: int = Field(gt=0)
+    min_per_class: int = Field(gt=0)
+    seed: int
+
+
 class LandCover(_Strict):
     product: str
     baseline: Period
     recent: Period
     composite: Literal["mode"]
+    accuracy_sample: AccuracySample
 
     @model_validator(mode="after")
     def _baseline_first(self):

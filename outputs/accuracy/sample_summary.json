@@ -1,0 +1,30 @@
+{
+  "2016-18": {
+    "points": 100,
+    "per_class": {
+      "water": 11,
+      "trees": 31,
+      "flooded_vegetation": 17,
+      "crops": 10,
+      "shrub_and_scrub": 10,
+      "built": 11,
+      "bare": 10
+    },
+    "classes_too_rare": []
+  },
+  "2023-25": {
+    "points": 100,
+    "per_class": {
+      "water": 10,
+      "trees": 36,
+      "flooded_vegetation": 12,
+      "crops": 10,
+      "shrub_and_scrub": 10,
+      "built": 12,
+      "bare": 10
+    },
+    "classes_too_rare": [
+      "grass"
+    ]
+  }
+}

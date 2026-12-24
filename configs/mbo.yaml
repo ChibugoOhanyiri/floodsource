@@ -26,6 +26,10 @@ landcover:
     name: "2023-25"
     windows: [["2023-11-01", "2024-03-31"], ["2024-11-01", "2025-03-31"]]
   composite: mode
+  accuracy_sample:                # FS-022: ~100 points per period, >= 10 per class
+    points_per_period: 100
+    min_per_class: 10
+    seed: 20261224
 
 soils:
   product: hysogs250m

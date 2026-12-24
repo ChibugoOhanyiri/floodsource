@@ -32,6 +32,7 @@ floodsource/
 │   ├── hand.py                # HAND (height above nearest drainage), own D8 + coast rule
 │   ├── morphometry.py         # parameters + compound ranking
 │   ├── landcover.py           # reclassify DW, change stats
+│   ├── sampling.py            # stratified random points for the accuracy check (blind)
 │   ├── accuracy.py            # [CHIBUGO] confusion matrix, OA, PA, UA, Kappa
 │   ├── population.py          # people-preserving regridding of population counts
 │   ├── soils.py               # HSG resample, dual-group handling
