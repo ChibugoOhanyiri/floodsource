@@ -39,7 +39,7 @@ HYSOGs250m (Ross et al., 2018). Dual groups (A/D, B/D, C/D, D/D): use the undrai
 
 ## 5. Curve numbers  [CHIBUGO writes the CN raster function]
 
-Lookup from TR-55 tables (AMC II), mapped from Dynamic World classes. Starting table (owner to verify every value against TR-55 and document in DECISIONS):
+Lookup from TR-55 tables (AMC II), mapped from Dynamic World classes. All values verified against TR-55 (1986), Tables 2-2a to 2-2c (D-032); table in `configs/cn_lookup_tr55.csv`:
 
 | Dynamic World class | TR-55 cover used | A | B | C | D |
 |---|---|---|---|---|---|
@@ -49,15 +49,13 @@ Lookup from TR-55 tables (AMC II), mapped from Dynamic World classes. Starting t
 | crops | Row crops, straight row, good | 67 | 78 | 85 | 89 |
 | built | Urban, 65% impervious (1/8 acre lots) | 77 | 85 | 90 | 92 |
 | bare | Newly graded / bare soil | 77 | 86 | 91 | 94 |
-| flooded_vegetation | Treat as masked or CN 98 (wet); decide in DECISIONS | — | — | — | — |
-| water | 98 (or masked) | 98 | 98 | 98 | 98 |
+| flooded_vegetation | Woods, good (mangrove / swamp forest; D-031). Masked where water or flooded vegetation in both periods | 30 | 55 | 70 | 77 |
+| water | Impervious, 98 (masked where water or flooded vegetation in both periods) | 98 | 98 | 98 | 98 |
 | snow_and_ice | not present | — | — | — | — |
 
 Area-weighted CN per sub-catchment: CN̄ = Σ(CNᵢ × Aᵢ) / ΣAᵢ (excluding masked cells).
 
-Antecedent moisture conversions (Chow et al., 1988):
-- CN(I) = 4.2 CN(II) / (10 − 0.058 CN(II))
-- CN(III) = 23 CN(II) / (10 + 0.13 CN(II))
+Antecedent runoff condition (ARC/AMC) I and III: NEH Part 630 Chapter 10 (July 2004), Table 10-1, applied per cell to the whole-number ARC II CN (`configs/neh630_table10_1_arc.csv`). Example: CN 74 → 55 (I) and 88 (III). The Chow et al. (1988) equations in the original plan are not used (D-032).
 
 ## 6. Design storms  [CHIBUGO writes the Gumbel fit]
 
@@ -76,7 +74,7 @@ Units: millimetres.
 - Q = (P − Iₐ)² / (P − Iₐ + S) if P > Iₐ, else Q = 0
 - Volume V (m³) = Q (mm) / 1000 × A (m²)
 
-λ = 0.05 requires adjusting S because published CN tables assume λ = 0.20. The relation is believed to be a power law, S₀.₀₅ = 1.33 × S₀.₂₀^1.15 with S in **inches** (Hawkins et al., 2002; NEH Part 630 Ch. 10) — UNVERIFIED. Because it is a power law, the constant changes if S is in mm: convert mm → inches, apply, convert back. The 1.42 linear factor is withdrawn (D-007). If the relation cannot be verified from the primary source before M3, drop λ = 0.05.
+λ = 0.05 requires adjusting S because published CN tables assume λ = 0.20. The relation is a power law, S₀.₀₅ = 1.33 × S₀.₂₀^1.15 with S in **inches** (Woodward et al., 2003, eq. 8; verified, D-032). Because it is a power law, the constant changes if S is in mm: compute S in inches from CN (S = 1000/CN − 10), apply, convert to mm (× 25.4). Order: ARC conversion first (Table 10-1 assumes λ = 0.20), then λ conversion. The 1.42 linear factor is withdrawn (D-007).
 
 Compute Q per pixel, then area-average per sub-catchment (do not compute Q from the average CN; record this choice and optionally compare).
 

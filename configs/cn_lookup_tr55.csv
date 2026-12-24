@@ -1,0 +1,9 @@
+dw_class,tr55_cover,A,B,C,D,source
+trees,"Woods, good hydrologic condition",30,55,70,77,"TR-55 (June 1986) Table 2-2c, p. 2-7 (A: actual CN < 30, use 30)"
+shrub_and_scrub,"Brush (brush-weed-grass mixture, brush major element), fair",35,56,70,77,"TR-55 Table 2-2c, p. 2-7"
+grass,"Pasture, grassland, or range (continuous forage for grazing), fair",49,69,79,84,"TR-55 Table 2-2c, p. 2-7"
+crops,"Row crops, straight row, good",67,78,85,89,"TR-55 Table 2-2b, p. 2-6"
+built,"Residential, 1/8 acre or less (town houses), 65% impervious",77,85,90,92,"TR-55 Table 2-2a, p. 2-5"
+bare,"Newly graded areas (pervious, no vegetation)",77,86,91,94,"TR-55 Table 2-2a, p. 2-5"
+flooded_vegetation,"Woods, good hydrologic condition (mangrove / swamp forest, D-031)",30,55,70,77,"TR-55 Table 2-2c, p. 2-7; class mapping per D-031"
+water,"Impervious areas (used for open water)",98,98,98,98,"TR-55 Table 2-2a, p. 2-5 (paved parking lots, roofs: 98)"

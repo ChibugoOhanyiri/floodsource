@@ -9,20 +9,19 @@
 | M0 Setup | 22 Dec | Done (24 Dec) |
 | M1 Terrain | 27 Dec | Done (24 Dec) |
 | M2 Land cover | 31 Dec | In progress (FS-020 to FS-022 done; FS-023, FS-024 owner) |
-| M3 Soils, CN, rainfall, runoff | 4 Jan | Not started |
+| M3 Soils, CN, rainfall, runoff | 4 Jan | In progress (FS-030, FS-031, FS-033 done) |
 | M4 Analysis and exposure | 7 Jan | Not started |
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-Owner: FS-023 labelling (200 points ready, `outputs/accuracy/README.md`). Claude: FS-036 / M3 after the owner's modules; FS-050 to FS-052 groundwork.
+FS-032 (CN rasters) → FS-034 (design storms) → FS-035 (runoff) → FS-036 (72 runs) → FS-040 (ranking) → FS-042 (exposure). FS-023 labelling (200 points ready, `outputs/accuracy/README.md`).
 
 ## Blockers
 None.
 
 ## Waiting on owner
-- D-031 (in FS-031): curve number for flooded vegetation; recommendation = same as woods.
 - FS-015: review the morphometric ranking directions and whether to drop Rf (D-026).
-- Owner tickets (FS-023, FS-024, FS-031, FS-032, FS-034, FS-035, FS-042): owner asked Claude to start them; Claude asked her to confirm (owner-written rule, CLAUDE.md).
+- FS-023: label the 200 accuracy points.
 
 ## Notes
 - 2026-12-20: Plan review done; owner decisions D-007 to D-014 recorded (λ 0.05 to verify, per-sub-catchment storms, AMC as scenario, WorldPop R2025A 2026 layer, 2016/17 check rule, own repo, Miniforge, 2025/26 "after" season).
@@ -56,3 +55,4 @@ None.
 - 2026-12-24: FS-016 done: owner reviewed the three maps, no changes requested; flags kept as limitations (D-030). M1 complete.
 - 2026-12-24: FS-021 done. Change table and class shares per unit (`outputs/tables/landcover_*`); final water mask 21.57 km² of the analysis area. Built-up 15.2 → 19.8 km². 55.8 km² flooded vegetation → trees looks like classifier inconsistency; recommendation in D-031.
 - 2026-12-24: FS-022 done. 100 blind sample points per period (`outputs/accuracy/`), ≥ 10 per class; grass too rare in 2023–25.
+- 2026-12-24: FS-031 done. All CN values verified against TR-55 (1986); λ = 0.05 relation verified in Woodward et al. (2003), so λ = 0.05 stays; ARC I/III from NEH 630 Ch. 10 Table 10-1 instead of the Chow equations (D-032). Flooded vegetation uses the woods row (D-031).
