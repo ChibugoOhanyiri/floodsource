@@ -1,24 +1,25 @@
 {
   "conditioning": "breach_least_cost",
+  "whitebox_max_procs": 1,
   "cell_size_m": 30.0,
   "stream_threshold_km2": 1.0,
   "stream_threshold_cells": 1112,
   "streams_by_strahler_order": {
     "1": {
-      "cells": 8884,
-      "approx_length_km": 266.5
+      "cells": 8460,
+      "approx_length_km": 253.8
     },
     "2": {
-      "cells": 3587,
-      "approx_length_km": 107.6
+      "cells": 3309,
+      "approx_length_km": 99.3
     },
     "3": {
-      "cells": 1233,
-      "approx_length_km": 37.0
+      "cells": 1129,
+      "approx_length_km": 33.9
     },
     "4": {
-      "cells": 328,
-      "approx_length_km": 9.8
+      "cells": 278,
+      "approx_length_km": 8.3
     }
   }
 }

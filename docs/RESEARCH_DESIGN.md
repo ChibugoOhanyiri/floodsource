@@ -17,7 +17,7 @@
 - Land-cover change and flood susceptibility using SCS-CN in the Karadua River Basin, Katsina State, 2017–2023 (Science World Journal; authors to be confirmed from the article).
 - A calibrated, watershed-specific SCS-CN method for the Kainji Dam watershed (Yerima et al., 2024), reporting a calibrated CN of 59 (λ = 0.05) versus 65 under the conventional λ = 0.2.
 - Morphometric flood prioritisation in the Cross River Basin: Efiong & Ebukanson (2025), Nigerian Journal of Hydrological Sciences 12(1); Ogarekpe et al. (2020), Geomatics, Natural Hazards and Risk 11(1):1378–1403, doi:10.1080/19475705.2020.1785954.
-- Owner's prior work: Ohanyiri (2026), DEM-based drainage network characterisation and Strahler stream order analysis of Mbo LGA, IJVRA 4(9), doi:10.56975/ijvra.v4i9.710824.
+- Owner's prior work: Ohanyiri, C. G. (2026). DEM-Based Drainage Network Characterization and Strahler Stream Order Analysis of Mbo Local Government Area, Akwa Ibom State, Nigeria. International Journal of Versatile Research and Analysis 4(9), c446–c460, doi:10.56975/ijvra.v4i9.710824 (verified 2026-12-24; SRTM 30 m, ArcGIS, 300-cell threshold, DEM clipped to the LGA).
 - Data/method references: Ross et al. (2018) HYSOGs250m, Scientific Data 5:180091, doi:10.1038/sdata.2018.91; USDA NRCS TR-55 (1986) and National Engineering Handbook Part 630; Chow, Maidment & Mays (1988) Applied Hydrology; Nobre et al. (2011) HAND, Journal of Hydrology 404:13–29; Brown et al. (2022) Dynamic World, Scientific Data 9:251; Funk et al. (2015) CHIRPS, Scientific Data 2:150066; Woodward et al. (2003) on the initial abstraction ratio. (Mark UNVERIFIED until checked.)
 
 ## 4. Research gap

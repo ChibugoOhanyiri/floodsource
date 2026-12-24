@@ -1,0 +1,14 @@
+{
+  "source": "Ohanyiri (2026), IJVRA 4(9) c446-c460, doi:10.56975/ijvra.v4i9.710824, Table 1 and section 4.1.2",
+  "dem": "SRTM 30 m, clipped to Mbo LGA before processing; ArcGIS 10.x Fill; threshold 300 cells (0.27 km\u00b2)",
+  "links_by_order": {
+    "1": 151,
+    "2": 58,
+    "3": 38,
+    "4": 9,
+    "5": 1
+  },
+  "links_total": 257,
+  "max_accum_cells": 98530,
+  "mbo_lga_area_km2_geoboundaries": 261.7
+}

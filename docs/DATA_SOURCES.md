@@ -15,7 +15,7 @@ Verify every ID, version and licence when first accessing it, and record the acc
 | Google Open Buildings v3 | Building exposure | Polygons | Snapshot (~2023) | GEE `GOOGLE/Research/open-buildings/v3/polygons` | Use confidence ≥ 0.75; may miss small structures; ~3 years older than the 2025/26 land cover |
 | Sentinel-1 GRD | Optional plausibility check | 10 m | 2014–present | GEE `COPERNICUS/S1_GRD` | Same orbit/track for comparisons |
 | geoBoundaries ADM2 (Nigeria) | Locating Mbo LGA for the study-area box (FS-005); not a catchment | Polygons | Static | GEE `WM/geoLab/geoBoundaries/600/ADM2`, feature `Mbo` / `NGA` (D-017) | Administrative line only; licence for Nigeria ADM2 UNVERIFIED, check before publishing maps that show it |
-| Owner's Mbo drainage paper outputs | Comparison | — | — | Owner's files | Owner does not have the files any more (2026-12-24); compare against the published paper's figures and numbers instead |
+| Owner's Mbo drainage paper outputs | Comparison | — | — | Owner's files | Owner does not have the files any more (2026-12-24); compared against the published paper's numbers (FS-012, D-021) |
 
 ## Not used (and why)
 

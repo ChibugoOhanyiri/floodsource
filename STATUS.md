@@ -7,14 +7,14 @@
 | Milestone | Target | Status |
 |---|---|---|
 | M0 Setup | 22 Dec | Done (24 Dec) |
-| M1 Terrain | 27 Dec | In progress (FS-010, FS-011 done) |
+| M1 Terrain | 27 Dec | In progress (FS-010 to FS-012 done) |
 | M2 Land cover | 31 Dec | Not started |
 | M3 Soils, CN, rainfall, runoff | 4 Jan | Not started |
 | M4 Analysis and exposure | 7 Jan | Not started |
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-012 (stream threshold + comparison with owner's paper) → FS-013 (sub-catchments, mask) → FS-014 (HAND) → FS-015 (morphometry)
+FS-013 (sub-catchments, mask) → FS-014 (HAND) → FS-015 (morphometry)
 
 ## Blockers
 None yet.
@@ -35,5 +35,7 @@ None yet.
   - Known WhiteboxTools quirk: the outlet cell of a stream is reported one Strahler order higher (seen on a synthetic single channel). One cell per outlet; mention when comparing counts by order (FS-012).
   - One unexplained WhiteboxTools failure (fill returned 0 but wrote no file) in one test run; not reproduced in 60 direct runs or 15 test runs. Errors now include WhiteboxTools messages.
   - For FS-016 visual check: straight parallel streams on flat land north-east of the estuary (likely flat-area artefact; FS-013 mask should remove most); long east-west stripes in the DEM in the southern band (beach ridges or DEM artefact: not yet known).
+- 2026-12-24: Found WhiteboxTools breaching was not repeatable with several processors; now single-processor and byte-identical on rerun (D-019). Terrain stream lengths by order now 253.8 / 99.3 / 33.9 / 8.3 km (orders 1-4, whole box); the earlier FS-011 numbers came from one random multi-processor run.
+- 2026-12-24: FS-012 done. Threshold 1 km² provisional (D-020); owner's paper compared by pattern, counts not comparable across software (D-021).
 - `conda init zsh` not run yet (needed to type `conda activate floodsource` in a new Terminal). Owner to decide.
 - Git: FloodSource is its own repo. The portfolio repo ignores the working copy and links the public repo as a submodule under `published/floodsource`, like the STAC project.

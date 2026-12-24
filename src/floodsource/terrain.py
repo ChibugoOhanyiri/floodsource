@@ -36,6 +36,9 @@ def _wbt() -> whitebox.WhiteboxTools:
     _MESSAGES.clear()
     wbt = whitebox.WhiteboxTools()
     wbt.set_verbose_mode(True)
+    # One processor only: with several, BreachDepressionsLeastCost gave a different result on
+    # every run (17% of stream cells moved between two runs on Mbo, 2026-12-24). See D-019.
+    wbt.set_max_procs(1)
     wbt.default_callback = _MESSAGES.append
     return wbt
 
@@ -109,6 +112,39 @@ def strahler_order(pointer_path, streams_path, out_path) -> Path:
     return Path(out_path)
 
 
+def stream_links(pointer_path, streams_path, out_path) -> Path:
+    """Give each stream link (the stretch between two junctions) its own ID number."""
+    wbt, out = _wbt(), str(Path(out_path).resolve())
+    ret = wbt.stream_link_identifier(
+        str(Path(pointer_path).resolve()), str(Path(streams_path).resolve()), out, zero_background=True
+    )
+    _check(ret, out, "StreamLinkIdentifier")
+    return Path(out_path)
+
+
+def links_by_order(links: np.ndarray, order: np.ndarray, keep: np.ndarray | None = None) -> dict[int, int]:
+    """Count stream links per Strahler order.
+
+    A link's order is the most common order among its cells (this ignores the WhiteboxTools
+    quirk that labels a stream's outlet cell one order higher). If `keep` (a True/False grid)
+    is given, only links with at least half of their cells inside it are counted.
+    """
+    counts: dict[int, int] = {}
+    ids = links[links > 0].astype(int)
+    if ids.size == 0:
+        return counts
+    ords = order[links > 0].astype(int)
+    inside = keep[links > 0] if keep is not None else np.ones_like(ids, dtype=bool)
+    for link_id in np.unique(ids):
+        sel = ids == link_id
+        if inside[sel].mean() < 0.5:
+            continue
+        values, n = np.unique(ords[sel], return_counts=True)
+        k = int(values[np.argmax(n)])
+        counts[k] = counts.get(k, 0) + 1
+    return dict(sorted(counts.items()))
+
+
 def stream_summary(order_path) -> dict:
     """Stream cells and approximate length (km) by Strahler order (length = cells x cell size)."""
     with rasterio.open(order_path) as r:
@@ -141,6 +177,7 @@ def run(config_path: str | Path, work_dir: str | Path = "data/processed/terrain"
 
     summary = {
         "conditioning": t.conditioning,
+        "whitebox_max_procs": 1,
         "cell_size_m": cell,
         "stream_threshold_km2": t.stream_threshold_km2,
         "stream_threshold_cells": n,

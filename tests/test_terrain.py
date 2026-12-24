@@ -82,6 +82,27 @@ def test_strahler_at_a_junction(tmp_path):
     assert order[2, 2] == order[3, 2] == order[4, 2] == 2
 
 
+def test_links_at_a_junction(tmp_path):
+    """Same hand-drawn junction: three links (two branches + trunk); branches order 1, trunk order 2."""
+    pntr = np.zeros((7, 5), dtype="int16")
+    pntr[0, 0] = pntr[1, 1] = 4
+    pntr[0, 4] = pntr[1, 3] = 16
+    pntr[2, 2] = pntr[3, 2] = pntr[4, 2] = pntr[5, 2] = 8
+    streams = np.zeros_like(pntr)
+    for rc in [(0, 0), (1, 1), (0, 4), (1, 3), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2)]:
+        streams[rc] = 1
+    p = _write(tmp_path / "p.tif", pntr, nodata=-32768, dtype="int16")
+    s = _write(tmp_path / "s.tif", streams, nodata=0, dtype="int16")
+    links = _read(terrain.stream_links(p, s, tmp_path / "l.tif"))
+    order = _read(terrain.strahler_order(p, s, tmp_path / "o.tif"))
+    assert len(np.unique(links[links > 0])) == 3
+    assert terrain.links_by_order(links, order) == {1: 2, 2: 1}
+    # Only keep the left half of the grid: the left branch is inside, the trunk (column 2) is not
+    keep = np.zeros(links.shape, dtype=bool)
+    keep[:, :2] = True
+    assert terrain.links_by_order(links, order, keep) == {1: 1}
+
+
 def test_mask_ocean(tmp_path):
     dem = np.full((3, 3), 5.0)
     wbm = np.array([[0, 0, 0], [0, 3, 0], [1, 1, 1]], dtype="uint8")

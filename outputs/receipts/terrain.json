@@ -1,8 +1,8 @@
 {
   "stage": "terrain",
-  "timestamp_utc": "2026-12-24T06:12:35+00:00",
+  "timestamp_utc": "2026-12-24T06:18:39+00:00",
   "git": {
-    "commit": "4282d840afea67852134be3321870e38bd04e034",
+    "commit": "ab4caacad30711b4d80717f83f19a9e2190a4b07",
     "uncommitted_changes": true
   },
   "config": {
@@ -21,6 +21,7 @@
   ],
   "parameters": {
     "conditioning": "breach_least_cost",
+    "whitebox_max_procs": 1,
     "cell_size_m": 30.0,
     "stream_threshold_km2": 1.0,
     "stream_threshold_cells": 1112
@@ -32,27 +33,27 @@
     },
     {
       "path": "data/processed/terrain/dem_conditioned.tif",
-      "sha256": "c76f63bfe673789c6deaf670a0238eb96792f47dd32dfd67b9539f678df2bd5d"
+      "sha256": "219d079e4161abb0c1abddb5246cd7970e4db4f0aa6570d15e201657bf43dbf3"
     },
     {
       "path": "data/processed/terrain/d8_pointer.tif",
-      "sha256": "29fd5baf4aa2899e5f17556fb710f52a21d38db7ca41d8935f2711cf06d13734"
+      "sha256": "b19a7ccdb5bf083e5a63d073c528752a83fa5958bbee088aa395ca753c969e98"
     },
     {
       "path": "data/processed/terrain/flow_accum_cells.tif",
-      "sha256": "ce0cd2eb859389b87e8b5696e8aa15df89aa1eaa4cce81e2fe88cb03e24f52d1"
+      "sha256": "3e8e9cb99f319cde156931c05d98cb3af1f84e7f2c08cf50a5d05963030001af"
     },
     {
       "path": "data/processed/terrain/streams.tif",
-      "sha256": "5188ebff8d58e53c11788296e1966f37419f169f54effdb6651f0ce7cc894936"
+      "sha256": "55d93b720945ba041e68d57498926c67b1e56c43e5f39b55133e6e1951416c64"
     },
     {
       "path": "data/processed/terrain/strahler.tif",
-      "sha256": "99825dc492d03bcb79fee1cc2d2942ef3b9511e1ad5aaed2275b606fc6234a33"
+      "sha256": "e727669b10cfc5d437ffabadab0a7409c2ba353f62a4d0339665bcc18865da61"
     },
     {
       "path": "outputs/tables/terrain_summary.json",
-      "sha256": "b3a922c92e408d369249f21ee62d271275641098867054239bf372e2030fdb01"
+      "sha256": "405d89fcf51aa07ec7d7b94ae09042d5dab27c731216b869ceb01e606ac4d76b"
     }
   ],
   "software": {

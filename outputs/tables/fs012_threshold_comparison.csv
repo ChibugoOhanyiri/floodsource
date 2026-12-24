@@ -1,0 +1,10 @@
+run,dem,conditioning,threshold_cells,threshold_km2,highest_order,links_order_1,links_order_2,links_order_3,links_order_4,links_order_5,links_order_6,links_total,stream_length_in_mbo_km_approx,stream_length_per_km2_mbo_approx,max_accum_cells_in_mbo
+paper_replication,srtm_1arcsec,fill (clipped to LGA first),300,0.27,6,273,130,67,37,1,1,509,306.8,1.172,80097
+copernicus_glo30_0.27km2,copernicus_glo30,"breach_least_cost (whole box, ocean masked)",300,0.27,5,268,111,39,15,6,0,439,252.3,0.964,44921
+copernicus_glo30_0.5km2,copernicus_glo30,"breach_least_cost (whole box, ocean masked)",556,0.5,4,138,56,17,5,0,0,216,172.7,0.66,44921
+copernicus_glo30_1.0km2,copernicus_glo30,"breach_least_cost (whole box, ocean masked)",1112,1.001,4,68,28,6,3,0,0,105,114.8,0.439,44921
+copernicus_glo30_2.0km2,copernicus_glo30,"breach_least_cost (whole box, ocean masked)",2223,2.001,3,35,12,4,0,0,0,51,67.1,0.257,44921
+srtm_1arcsec_0.27km2,srtm_1arcsec,"breach_least_cost (whole box, ocean masked)",300,0.27,4,251,101,39,15,0,0,406,232.9,0.89,72354
+srtm_1arcsec_0.5km2,srtm_1arcsec,"breach_least_cost (whole box, ocean masked)",556,0.5,4,135,43,16,9,0,0,203,162.7,0.621,72354
+srtm_1arcsec_1.0km2,srtm_1arcsec,"breach_least_cost (whole box, ocean masked)",1112,1.001,4,65,21,8,3,0,0,97,104.0,0.397,72354
+srtm_1arcsec_2.0km2,srtm_1arcsec,"breach_least_cost (whole box, ocean masked)",2223,2.001,3,30,9,6,0,0,0,45,64.9,0.248,72354
