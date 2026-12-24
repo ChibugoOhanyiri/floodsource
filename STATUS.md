@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-004 (Earth Engine + Earthdata setup, owner with walkthrough) → FS-005 (check the study-area box)
+FS-004: Earthdata account (owner) → FS-005 (check the study-area box)
 
 ## Blockers
 None yet.
@@ -26,5 +26,6 @@ None yet.
 - 2026-12-20: FS-002 done. `config.py` checks every setting in `configs/*.yaml`; 34 tests pass. Branches are stacked: main → fs-001-skeleton → fs-002-config (not merged; owner to review).
 - 2026-12-20: FS-003 done. `receipts.py` writes stage receipts with SHA-256 fingerprints, git commit, config hash, parameters and versions; 40 tests pass. Branch fs-003-receipts stacked on fs-002-config.
 - 2026-12-20: FS-001 to FS-003 merged into main. MIT licence added. CLAUDE.md kept local only (removed from history before the first push, as in the STAC project). Public repo: https://github.com/ChibugoOhanyiri/floodsource (owner approved).
+- 2026-12-24: FS-004 Earth Engine part done: owner's existing EE project (registered earlier for the STAC project) works from the floodsource environment. Test counted 26,076 tiles in `COPERNICUS/DEM/GLO30`, but that asset is deprecated; switched to `COPERNICUS/DEM/GLO30_2024_1` (D-015), 1 tile over the Mbo box. Earthdata account still to do.
 - `conda init zsh` not run yet (needed to type `conda activate floodsource` in a new Terminal). Owner to decide.
 - Git: FloodSource is its own repo. The portfolio repo ignores the working copy and links the public repo as a submodule under `published/floodsource`, like the STAC project.

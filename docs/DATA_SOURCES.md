@@ -4,7 +4,7 @@ Verify every ID, version and licence when first accessing it, and record the acc
 
 | Dataset | Used for | Resolution | Coverage | Access | Notes / limitations |
 |---|---|---|---|---|---|
-| Copernicus DEM GLO-30 | Terrain, catchments, HAND | 30 m | Global, ~2011–2015 acquisition | GEE `COPERNICUS/DEM/GLO30` | Surface model: canopy and buildings raise elevations; low relief near coast |
+| Copernicus DEM GLO-30 (release 2024_1) | Terrain, catchments, HAND | 30 m | Global, ~2011–2015 acquisition | GEE `COPERNICUS/DEM/GLO30_2024_1` (D-015). Bands: DEM, EDM, FLM, HEM, WBM | Surface model: canopy and buildings raise elevations; low relief near coast. Heights relative to EGM2008 geoid. Attribution notice required by the licence when redistributing (check exact wording at FS-010). The older `COPERNICUS/DEM/GLO30` is deprecated |
 | SRTM 1 arc-second | Comparison with owner's paper | 30 m | 2000 | GEE `USGS/SRTMGL1_003` | Used only for comparison |
 | Dynamic World V1 | Land cover, dry seasons 2016/17 and 2025/26 | 10 m | Jun 2015–present | GEE `GOOGLE/DYNAMICWORLD/V1` | Near-real-time per-image labels; composite by mode; cloud gaps in wet season |
 | HYSOGs250m | Hydrologic soil groups | 250 m | Global, static | ORNL DAAC (doi:10.3334/ORNLDAAC/1566), Earthdata login | Derived from SoilGrids texture and depth to bedrock; dual groups |
