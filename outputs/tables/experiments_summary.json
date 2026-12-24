@@ -1,0 +1,9 @@
+{
+  "runs_per_unit": 72,
+  "units": 20,
+  "rows": 1440,
+  "Q_mm_range_all_runs": [
+    8.7,
+    127.0
+  ]
+}

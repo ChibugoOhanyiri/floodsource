@@ -37,7 +37,7 @@ Estimates are owner hours (for [CLAUDE] tickets: owner review time).
 - [x] **FS-033 [CLAUDE]** `gee/export_rainfall.py`: catchment-mean daily CHIRPS and IMERG series. (0.5 h)
 - [ ] **FS-034 [CHIBUGO]** `rainfall_freq.py`: annual maxima + Gumbel (method of moments) + tests. *AC:* matches a worked example. (2–3 h)
 - [ ] **FS-035 [CHIBUGO]** `runoff.py`: S, Iₐ, Q, V, λ handling + tests. *AC:* textbook values reproduced; Q = 0 when P ≤ Iₐ. (2 h)
-- [ ] **FS-036 [CLAUDE]** `experiments.py`: 72-run factorial per sub-catchment → results table. (1 h)
+- [x] **FS-036 [CLAUDE]** `experiments.py`: 72-run factorial per sub-catchment → results table. (1 h)
 
 ## M4 — Analysis and exposure (target 7 Jan)
 
