@@ -80,7 +80,7 @@ Compute Q per pixel, then area-average per sub-catchment (do not compute Q from 
 
 ## 8. HAND and exposure  [CLAUDE computes HAND; CHIBUGO writes exposure counts]
 
-- HAND via WhiteboxTools `ElevationAboveStream` using the conditioned DEM and the stream raster from §1.
+- HAND (height above nearest drainage) = a cell's height minus the height of the first drainage cell its water reaches. Computed in `hand.py` from the conditioned DEM and the project's own D8 flow directions (the same ones used for streams and sub-catchments). Drainage = streams (1 km² threshold) plus open water (DEM water-body mask ocean/lake/river, JRC occurrence > 50%). Land cells on the edge of masked water have no D8 direction; if they touch open water they drain into the lowest touching drainage cell (D-025). Negative values (land lower than the water beside it) are set to 0.
 - Low-lying ground: HAND ≤ 2 m and HAND ≤ 5 m (two thresholds).
 - Downstream zone of a sub-catchment: stream cells and their HAND-defined low ground from the sub-catchment outlet to the coast/estuary, following the flow network. (Simpler fallback: low ground within the sub-catchment and the next downstream sub-catchment; record which.)
 - Exposure: sum of WorldPop population and count of Google Open Buildings (centroid inside, confidence ≥ 0.75) within low ground, per sub-catchment, per threshold, per land-cover year (buildings and population are fixed layers: WorldPop R2025A 2026 layer, Google Open Buildings v3 ~2023 snapshot; report both years).

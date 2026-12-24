@@ -29,6 +29,7 @@ floodsource/
 │   ├── receipts.py            # write stage receipts with hashes
 │   ├── terrain.py             # conditioning, flow, streams, Strahler, links (WhiteboxTools)
 │   ├── catchments.py          # analysis area, sub-catchments, water mask
+│   ├── hand.py                # HAND (height above nearest drainage), own D8 + coast rule
 │   ├── morphometry.py         # parameters + compound ranking
 │   ├── landcover.py           # reclassify DW, change stats
 │   ├── accuracy.py            # [CHIBUGO] confusion matrix, OA, PA, UA, Kappa
