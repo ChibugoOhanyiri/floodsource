@@ -1,0 +1,67 @@
+{
+  "stage": "maps",
+  "timestamp_utc": "2026-12-24T11:05:10+00:00",
+  "git": {
+    "commit": "d31d2888cb68272e7cfb62a8f0007f65a65130fc",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "f91845618103cc58daaaf9a7c4049533172395ba2f0323d33aafbff60e78efa0"
+  },
+  "inputs": [
+    {
+      "path": "outputs/tables/ranking_frequency.csv",
+      "sha256": "b65ca5db699b8b6e6bb0be1b199b5b94b41ca0195f76e802816fe04e5eb5843f"
+    },
+    {
+      "path": "outputs/tables/exposure_summary.json",
+      "sha256": "1a254f83566b4a11563a94edac53a1ae437683b36fc4b57a2f1db8f9d767fb10"
+    }
+  ],
+  "parameters": {
+    "credits": {
+      "dem": "Copernicus DEM GLO-30: produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "lga": "Mbo LGA line: geoBoundaries (www.geoboundaries.org), CC BY 4.0, source GRID3",
+      "dw": "Land cover: Dynamic World V1, produced for the Dynamic World Project by Google in partnership with National Geographic Society and the World Resources Institute, CC BY 4.0; contains modified Copernicus Sentinel data",
+      "soil": "Soil groups: HYSOGs250m (ORNL DAAC)",
+      "rain": "Rainfall: CHIRPS and IMERG",
+      "jrc": "Water: Source: EC JRC/Google",
+      "pop": "Population: WorldPop (www.worldpop.org) R2025A 2024, CC BY 4.0",
+      "bld": "Buildings: Google Open Buildings v3, CC BY 4.0"
+    }
+  },
+  "outputs": [
+    {
+      "path": "outputs/maps/map1_catchments.png",
+      "sha256": "9abe2b6e8ae6e851df91f55e309876cdfef8af4561f5dd7f863c19a1cd619863"
+    },
+    {
+      "path": "outputs/maps/map2_landcover.png",
+      "sha256": "229ecfdff8a40a62ecf9a9a69002b09d157feaa0897ab7331353a63ee4497c51"
+    },
+    {
+      "path": "outputs/maps/map3_cn_change.png",
+      "sha256": "18da1a00d1cde4c58fc9d8e2399c5506d7c47ad37240bcb1f40a683b0b72fd66"
+    },
+    {
+      "path": "outputs/maps/map4_runoff_hotspots.png",
+      "sha256": "9fe4f8256d9fc6d5d5cee35e352dbf5d9b3030afda1ccaea78bedab400953874"
+    },
+    {
+      "path": "outputs/maps/map5_exposure.png",
+      "sha256": "24a43c28d4946e88bd574b3dfc327b595f024ef4d830ae20a6b6c200aeb4bbe0"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

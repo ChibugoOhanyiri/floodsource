@@ -48,7 +48,7 @@ Estimates are hours.
 
 ## M5 — Publish (target 10 Jan)
 
-- [ ] **FS-050** `maps.py`: 5 publication maps (consistent style, scale bar, north arrow, source credits). (1 h review)
+- [x] **FS-050** `maps.py`: 5 publication maps (consistent style, scale bar, north arrow, source credits). (1 h review)
 - [ ] **FS-051** `stac_out.py` + COGs + test that all hrefs resolve. (0.5 h)
 - [ ] **FS-052** Static web map in `web/`, GitHub Pages. (0.5 h)
 - [ ] **FS-053** REPORT.md (5–8 pages): question, data, method, results, limitations, contributions. (4 h)

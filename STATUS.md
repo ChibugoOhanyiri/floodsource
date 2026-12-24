@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-023 labelling (owner, 200 points), then run `python -m floodsource.accuracy` (code ready); FS-043 findings; M5: maps (FS-050), STAC (FS-051), web map (FS-052), report (FS-053), README (FS-054), reproduction check (FS-055).
+FS-023 labelling (owner, 200 points), then run `python -m floodsource.accuracy` (code ready); FS-043 findings; M5: STAC (FS-051), web map (FS-052), report (FS-053), README (FS-054), reproduction check (FS-055).
 
 ## Blockers
 None.
