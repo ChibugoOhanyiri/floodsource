@@ -1,0 +1,66 @@
+{
+  "n_subcatchments": 19,
+  "n_runs": 72,
+  "top5_by_median_rank": [
+    41,
+    43,
+    42,
+    46,
+    33
+  ],
+  "units_always_top5": [
+    41,
+    43,
+    42
+  ],
+  "rank_agreement_by_factor": {
+    "period": {
+      "spearman_min": 0.974,
+      "spearman_median": 0.989
+    },
+    "T": {
+      "spearman_min": 0.882,
+      "spearman_median": 0.961
+    },
+    "lam": {
+      "spearman_min": 0.982,
+      "spearman_median": 0.996
+    },
+    "arc": {
+      "spearman_min": 0.851,
+      "spearman_median": 0.962
+    },
+    "source": {
+      "spearman_min": 0.693,
+      "spearman_median": 0.776
+    }
+  },
+  "H1_top5_volume_share_p5_p50_p95": [
+    0.45,
+    0.46,
+    0.48
+  ],
+  "H1_top5_area_share_p5_p50_p95": [
+    0.48,
+    0.49,
+    0.49
+  ],
+  "H2_land_cover_effect_mm_p5_p50_p95": [
+    -0.12,
+    0.34,
+    1.7
+  ],
+  "H2_land_cover_effect_pct_p5_p50_p95": [
+    -0.13,
+    0.59,
+    5.28
+  ],
+  "H2_method_spread_mm_p5_p50_p95": [
+    2.08,
+    6.72,
+    17.27
+  ],
+  "H2_share_of_cases_effect_smaller_than_spread": 0.994,
+  "H4_spearman_morphometric_priority_vs_median_runoff_rank": -0.143,
+  "H4_top5_overlap": []
+}

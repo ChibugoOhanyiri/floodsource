@@ -1,0 +1,63 @@
+{
+  "stage": "ranking",
+  "timestamp_utc": "2026-12-24T10:43:50+00:00",
+  "git": {
+    "commit": "723b376602c1348769c600c9ddedd1a689290b9b",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "f91845618103cc58daaaf9a7c4049533172395ba2f0323d33aafbff60e78efa0"
+  },
+  "inputs": [
+    {
+      "path": "outputs/tables/experiments.csv",
+      "sha256": "a78f3c51fb5b748467ad5543404555b70ff0eb3f94c1e5ea2b3fe076c6367eea"
+    },
+    {
+      "path": "outputs/tables/morphometry.csv",
+      "sha256": "46701522953fd4a50a53c98dd4978123e7e19ecf2e70087f86abad546af30f6c"
+    }
+  ],
+  "parameters": {
+    "rank_by": "Q_mm (D-034)",
+    "top_k": [
+      3,
+      5
+    ],
+    "residual_unit": "excluded"
+  },
+  "outputs": [
+    {
+      "path": "outputs/tables/ranking_frequency.csv",
+      "sha256": "b65ca5db699b8b6e6bb0be1b199b5b94b41ca0195f76e802816fe04e5eb5843f"
+    },
+    {
+      "path": "outputs/tables/ranking_factor_sensitivity.csv",
+      "sha256": "0c2e9d622add1b66084920871ab9555fe6b52b82092d6b06f21ec39188f7d675"
+    },
+    {
+      "path": "outputs/tables/land_cover_effect.csv",
+      "sha256": "a9bea792612b04b947bbbbff2549f9c5b7fc0bc6e860723baf4874eebc0e1542"
+    },
+    {
+      "path": "outputs/tables/method_spread.csv",
+      "sha256": "866d750938cdb1e3c466e88bbba364e8c150b299b516edb8975600348ae69562"
+    },
+    {
+      "path": "outputs/tables/ranking_summary.json",
+      "sha256": "cfe06d7e0da0ce014795d1abcb858850348c859a87b89538b36703d45db7134c"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

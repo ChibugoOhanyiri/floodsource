@@ -1,0 +1,6 @@
+factor,pairs,spearman_min,spearman_median
+period,36,0.9737,0.9895
+T,72,0.8825,0.9605
+lam,36,0.9825,0.9965
+arc,72,0.8509,0.9623
+source,36,0.693,0.7763

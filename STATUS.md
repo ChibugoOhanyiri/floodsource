@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-040 (ranking) → FS-042 (exposure). FS-023 labelling (200 points ready, `outputs/accuracy/README.md`).
+FS-042 (exposure). FS-023 labelling (200 points ready, `outputs/accuracy/README.md`).
 
 ## Blockers
 None.
@@ -60,3 +60,4 @@ None.
 - 2026-12-24: FS-034 done. Design storms per unit and source (`outputs/tables/design_storms.csv`): median 2-year daily storm 91.4 mm (both sources), 25-year 146.0 (CHIRPS) and 137.3 mm (IMERG).
 - 2026-12-24: FS-035 done. `runoff.py`: S, Iₐ, Q, V with λ 0.20 / 0.05 (power law in inches); tests reproduce TR-55 Table 2-1 (e.g. P 5 in, CN 80 -> 2.89 in).
 - 2026-12-24: FS-036 done. 72 runs × 20 units (`outputs/tables/experiments.csv`). Example (10-year storm, CHIRPS, ARC II, λ 0.20): Q 53.4–74.5 mm by unit; land-cover change adds 0 to 2.1 mm. Ranking by depth (D-034).
+- 2026-12-24: FS-040 done. Rankings and hypothesis summaries (`outputs/tables/ranking_*`, D-035): runoff ranking follows the satellite rainfall gradient (south-west units 41, 43, 42 top in all runs); land-cover effect small (median 0.34 mm) and below method spread in 99.4% of cases; H1 not supported; morphometric and runoff rankings disagree (Spearman −0.71).
