@@ -16,6 +16,7 @@ floodsource/
 ├── configs/
 │   ├── mbo.yaml               # case study
 │   └── test_synthetic.yaml    # tiny synthetic catchment for tests and reuse demo
+├── scripts/                   # one-off checks (e.g. fs005_bbox_check.py)
 ├── gee/                       # Earth Engine export scripts (Python API)
 │   ├── export_dem.py
 │   ├── export_dynamicworld.py

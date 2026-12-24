@@ -22,3 +22,4 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | (repo) | MIT licence, public GitHub repo, portfolio link | Claude | Chibugo | Owner approved publishing |
 | FS-004 (part) | Earth Engine: owner checked her existing project; Claude ran the test, found the deprecated DEM asset and its replacement (D-015) | Chibugo + Claude | Chibugo | PAIR ticket |
 | FS-004 (part) | Earthdata account created and sign-in tested | Chibugo | Claude (guided) | Owner did all steps |
+| FS-005 (part) | `scripts/fs005_bbox_check.py`, map and summary; HYSOGs files organised | Claude | Chibugo (to judge the box) | PAIR ticket: owner decides the final box |
