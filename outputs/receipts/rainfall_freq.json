@@ -1,0 +1,51 @@
+{
+  "stage": "rainfall_freq",
+  "timestamp_utc": "2026-12-24T10:39:40+00:00",
+  "git": {
+    "commit": "b92978f78ac720379b44ec36c633277d892293f7",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "f91845618103cc58daaaf9a7c4049533172395ba2f0323d33aafbff60e78efa0"
+  },
+  "inputs": [
+    {
+      "path": "outputs/tables/rainfall/chirps_daily_mm.csv",
+      "sha256": "9eee2d8706777b6ee8e38f8a1eeb0db9a8572ccd425ab0f32c93d0f5598f630c"
+    },
+    {
+      "path": "outputs/tables/rainfall/imerg_daily_mm.csv",
+      "sha256": "49dc9e9014b8f56a1e5aa109abe508548117b64c44b8c0b5e33720f9831eaa32"
+    }
+  ],
+  "parameters": {
+    "return_periods": [
+      2,
+      10,
+      25
+    ],
+    "method": "Gumbel EV1, method of moments, calendar-year maxima"
+  },
+  "outputs": [
+    {
+      "path": "outputs/tables/design_storms.csv",
+      "sha256": "415cdaaf9196e83c71dbb1af60bb5f359644af41938e292e72dc84a40aeb2d86"
+    },
+    {
+      "path": "outputs/tables/design_storms_summary.json",
+      "sha256": "783617861cd7efa2ccc0ff9458ff0c3f1b52e8346483156aeada55373549147e"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

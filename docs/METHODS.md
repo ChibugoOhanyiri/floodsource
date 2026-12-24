@@ -64,6 +64,7 @@ Antecedent runoff condition (ARC/AMC) I and III: NEH Part 630 Chapter 10 (July 2
 - Gumbel (EV1), method of moments: x_T = μ + K_T σ, with K_T = −(√6/π) [0.5772 + ln(ln(T / (T − 1)))].
 - T = 2, 10, 25 years. Report sample size and note that 25-year estimates from ~25–35 years of data are uncertain.
 - Note: catchment-mean satellite rainfall smooths local extremes; design storms are indicative.
+- Annual maxima are calendar-year maxima of daily totals (`rainfall_freq.py`). Results across 20 units (median, min–max): CHIRPS T2 91.4 (86.0–101.5) mm, T10 127.4 (115.4–142.2), T25 146.0 (130.1–163.4); IMERG T2 91.4 (85.7–109.5), T10 122.6 (114.0–144.0), T25 137.3 (126.7–161.4) (`outputs/tables/design_storms_summary.json`).
 
 ## 7. Runoff  [CHIBUGO writes the runoff function]
 
