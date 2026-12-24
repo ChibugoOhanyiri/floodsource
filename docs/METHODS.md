@@ -16,6 +16,8 @@ Every equation here has a worked example in `docs/LEARNING_GUIDE.md`. Verify eac
 
 A = area (km²), P = perimeter (km), Lb = basin length (km), L = total stream length (km), N = number of stream segments, H = relief (max − min elevation, km).
 
+How each is measured (`morphometry.py`, 30 m rasters): A = cells × 900 m²; P = outline polygon simplified with a one-cell (30 m) tolerance to remove the raster staircase (raw staircase length also reported); Lb = greatest straight-line distance from the outlet cell to any cell of the sub-catchment (so Re can exceed 1 when the outlet sits in the middle of a broad edge); L = sum of D8 step lengths of stream cells (30 m straight, 42.4 m diagonal); N = stream links (WhiteboxTools `StreamLinkIdentifier`) assigned to the sub-catchment holding most of their cells; H from the original land DEM (`dem_land`). Dd and Fs depend strongly on the stream threshold (1 km²), so they compare sub-catchments with each other, not with studies using other thresholds.
+
 - Drainage density Dd = L / A (km/km²)
 - Stream frequency Fs = N / A (per km²)
 - Relief ratio Rh = H / Lb
@@ -23,7 +25,7 @@ A = area (km²), P = perimeter (km), Lb = basin length (km), L = total stream le
 - Circularity ratio Rc = 4πA / P²
 - Form factor Rf = A / Lb²
 
-Compound ranking: rank each parameter across sub-catchments. Linear/relief parameters (Dd, Fs, Rh): higher value = higher flood potential = rank 1. Shape parameters (Re, Rc, Rf): higher value = more compact = higher peak potential = rank 1. Compound factor = mean rank. (Document the direction choices; literature varies.)
+Compound ranking: rank each parameter across sub-catchments. Linear/relief parameters (Dd, Fs, Rh): higher value = higher flood potential = rank 1. Shape parameters (Re, Rc, Rf): higher value = more compact = higher peak potential = rank 1. Compound factor = mean rank. (Document the direction choices; literature varies.) Re = (2/√π)·√Rf, so Re and Rf always rank identically and shape is counted twice; a check ranking without Rf is reported alongside (D-026). The residual unit is not ranked.
 
 ## 3. Land cover  [CLAUDE exports; CHIBUGO assesses]
 

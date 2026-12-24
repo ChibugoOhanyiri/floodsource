@@ -18,7 +18,7 @@ Estimates are owner hours (for [CLAUDE] tickets: owner review time).
 - [x] **FS-012 [PAIR]** Choose stream threshold (0.5/1/2 km²) and compare network with owner's SRTM paper (counts by order + overlay). *AC:* decision recorded with figure. (1.5 h)
 - [x] **FS-013 [CLAUDE]** Outlets, sub-catchments, tidal/mangrove mask. *AC:* GeoPackage of sub-catchments; masked area reported. (1 h)
 - [x] **FS-014 [CLAUDE]** HAND (`ElevationAboveStream`). *AC:* HAND raster; synthetic test with known values. (0.5 h)
-- [ ] **FS-015 [CLAUDE]** `morphometry.py` + compound ranking. *AC:* CSV; unit tests on a known polygon. Owner reviews ranking directions. (1 h)
+- [x] **FS-015 [CLAUDE]** `morphometry.py` + compound ranking. *AC:* CSV; unit tests on a known polygon. Owner reviews ranking directions. (1 h)
 - [ ] **FS-016 [PAIR]** Visual quality check of streams and basins in flat zones; apply pivot if needed. *AC:* notes + screenshots in DECISIONS. (1 h)
 
 ## M2 — Land cover (target 31 Dec)

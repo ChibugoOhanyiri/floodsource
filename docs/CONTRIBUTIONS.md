@@ -29,3 +29,4 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | FS-012 | Threshold comparison and paper replication scripts, stream links, single-processor fix (D-019 to D-021) | Claude | Chibugo (delegated the choice) | PAIR ticket; owner asked Claude to proceed |
 | FS-013 | `src/floodsource/catchments.py`, `gee/export_jrc.py`, option comparison and map scripts, Strahler last-cell fix, tests | Claude | Chibugo (to review) | D-022 to D-024 |
 | FS-014 | `src/floodsource/hand.py`, `tests/test_hand.py`, `scripts/fs014_map.py`; found and fixed the coastal no-HAND gap (D-025) | Claude | Chibugo (to review) | |
+| FS-015 | `src/floodsource/morphometry.py`, `tests/test_morphometry.py`, `scripts/fs015_map.py`; Re/Rf duplication check (D-026) | Claude | Chibugo (to review ranking directions) | |
