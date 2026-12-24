@@ -1,13 +1,13 @@
 {
   "stage": "fs012_threshold_comparison",
-  "timestamp_utc": "2026-12-24T06:19:31+00:00",
+  "timestamp_utc": "2026-12-24T06:25:13+00:00",
   "git": {
-    "commit": "ab4caacad30711b4d80717f83f19a9e2190a4b07",
+    "commit": "5a00f5a7abfa7ebb871f6ccee659cfe32d91cb44",
     "uncommitted_changes": true
   },
   "config": {
     "path": "configs/mbo.yaml",
-    "sha256": "a923b5c40bd8c00b8ee3c2384432cba802afe14aac61a309e1e3c4fd68b1214f"
+    "sha256": "de8345501f06397bd709b6f705c4941967f15507a6f7b7ac06de4c85bc2d0958"
   },
   "inputs": [
     {
@@ -39,7 +39,7 @@
   "outputs": [
     {
       "path": "outputs/tables/fs012_threshold_comparison.csv",
-      "sha256": "78346ff9be533b9c4b74ea0d55aba07fa0157a79207a9c6d52a4f776ff0f8c5a"
+      "sha256": "3692ba1e3ac4a976511806f8318a815054b2813bcaee0a10dcd05a0103de24fc"
     },
     {
       "path": "outputs/tables/fs012_paper_reference.json",
@@ -47,7 +47,7 @@
     },
     {
       "path": "outputs/maps/fs012_networks.png",
-      "sha256": "42897038ba6a039b52c98d850f41ae2302c742c503a54f97dba15afafd7ceab7"
+      "sha256": "8b6104e43e3b5b9ed01ffb5aa53cfbbd673de78cf2df715e3089aa08101d6708"
     }
   ],
   "software": {

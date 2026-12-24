@@ -7,7 +7,7 @@
 | Milestone | Target | Status |
 |---|---|---|
 | M0 Setup | 22 Dec | Done (24 Dec) |
-| M1 Terrain | 27 Dec | In progress (FS-010 to FS-012 done) |
+| M1 Terrain | 27 Dec | In progress (FS-010 to FS-013 done) |
 | M2 Land cover | 31 Dec | Not started |
 | M3 Soils, CN, rainfall, runoff | 4 Jan | Not started |
 | M4 Analysis and exposure | 7 Jan | Not started |
@@ -35,7 +35,9 @@ None yet.
   - Known WhiteboxTools quirk: the outlet cell of a stream is reported one Strahler order higher (seen on a synthetic single channel). One cell per outlet; mention when comparing counts by order (FS-012).
   - One unexplained WhiteboxTools failure (fill returned 0 but wrote no file) in one test run; not reproduced in 60 direct runs or 15 test runs. Errors now include WhiteboxTools messages.
   - For FS-016 visual check: straight parallel streams on flat land north-east of the estuary (likely flat-area artefact; FS-013 mask should remove most); long east-west stripes in the DEM in the southern band (beach ridges or DEM artefact: not yet known).
-- 2026-12-24: Found WhiteboxTools breaching was not repeatable with several processors; now single-processor and byte-identical on rerun (D-019). Terrain stream lengths by order now 253.8 / 99.3 / 33.9 / 8.3 km (orders 1-4, whole box); the earlier FS-011 numbers came from one random multi-processor run.
+- 2026-12-24: Found WhiteboxTools breaching was not repeatable with several processors; now single-processor and byte-identical on rerun (D-019). Terrain stream lengths by order now 255.5 / 97.6 / 34.0 / 8.2 km (orders 1-4, whole box, after D-023); the earlier FS-011 numbers came from one random multi-processor run.
 - 2026-12-24: FS-012 done. Threshold 1 km² provisional (D-020); owner's paper compared by pattern, counts not comparable across software (D-021).
+- 2026-12-24: FS-013 done. 19 order-2 sub-catchments (D-022) cover 171.1 of 350.2 km² analysis area; 179.1 km² residual. Fixed a WhiteboxTools last-cell order bug that had created 31 fake basins (D-023). Map: `outputs/maps/fs013_subcatchments.png`.
+  - For FS-016: sub-catchments 41, 42, 43 (south-west) drain east along the DEM's east-west stripes (beach-ridge swales or DEM artefact?); land south-west of Mbo's border counted as draining into Mbo through the creeks: check against imagery.
 - `conda init zsh` not run yet (needed to type `conda activate floodsource` in a new Terminal). Owner to decide.
 - Git: FloodSource is its own repo. The portfolio repo ignores the working copy and links the public repo as a submodule under `published/floodsource`, like the STAC project.

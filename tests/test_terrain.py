@@ -55,10 +55,8 @@ def test_v_valley_accumulation_and_streams(tmp_path, method):
     assert stream_cols == {cols // 2}
 
     order = _read(terrain.strahler_order(pntr, tmp_path / "s.tif", tmp_path / "o.tif"))
-    channel = order[:-1, cols // 2]  # every channel cell except the outlet
-    assert set(np.unique(channel)) == {1}  # one channel, no tributaries -> order 1
-    # Known WhiteboxTools quirk (seen 2026-12-24): the outlet cell itself is reported one order higher.
-    assert order[rows - 1, cols // 2] == 2
+    channel = order[:, cols // 2]  # the whole channel, outlet included
+    assert set(np.unique(channel)) == {1}  # one channel, no tributaries -> order 1 (outlet corrected)
 
 
 def test_strahler_at_a_junction(tmp_path):
@@ -79,7 +77,22 @@ def test_strahler_at_a_junction(tmp_path):
     s = _write(tmp_path / "s.tif", streams, nodata=0, dtype="int16")
     order = _read(terrain.strahler_order(p, s, tmp_path / "o.tif"))
     assert order[0, 0] == order[1, 1] == order[0, 4] == order[1, 3] == 1
-    assert order[2, 2] == order[3, 2] == order[4, 2] == 2
+    assert order[2, 2] == order[3, 2] == order[4, 2] == order[5, 2] == 2
+    assert order[6, 2] == 2  # the last cell is corrected (WhiteboxTools alone reports 3)
+
+
+def test_fix_terminal_orders_rules():
+    """Last-cell rule: two equal inflows -> +1; unequal inflows -> keep the higher; none -> 1."""
+    pntr = np.zeros((3, 3), dtype="int16")
+    pntr[0, 0] = 4  # (0,0) -> (1,1) south-east
+    pntr[0, 2] = 16  # (0,2) -> (1,1) south-west
+    order = np.zeros((3, 3), dtype="int16")
+    order[0, 0], order[0, 2], order[1, 1] = 2, 2, 9  # (1,1) is a last cell with a wrong label
+    order[2, 0] = 5  # an isolated one-cell stream
+    fixed, changed = terrain.fix_terminal_orders(pntr, order)
+    assert fixed[1, 1] == 3 and fixed[2, 0] == 1 and changed == 2
+    order[0, 2] = 1  # unequal inflows 2 and 1 -> stays 2
+    assert terrain.fix_terminal_orders(pntr, order)[0][1, 1] == 2
 
 
 def test_links_at_a_junction(tmp_path):

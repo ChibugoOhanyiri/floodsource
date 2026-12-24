@@ -9,7 +9,7 @@ Every equation here has a worked example in `docs/LEARNING_GUIDE.md`. Verify eac
 3. D8 flow direction and flow accumulation.
 4. Stream extraction with a flow-accumulation threshold (start at 1 km² contributing area; test 0.5 and 2 km²; record choice).
 5. Strahler order; compare stream network with owner's SRTM-based paper (count by order, visual overlay).
-6. Outlets: where main streams exit to the estuary/coast or the study boundary, snapped to streams. Sub-catchments: order-3 basins (pivot to fixed-area basins if too few).
+6. Analysis area: every cell whose water flows into or through Mbo LGA. Sub-catchments: Strahler order-2 basins (the land draining to the downstream end of each order-2 stream), kept if at least half lies in the analysis area (D-022). Land in no basin is one "residual" unit (reported, not ranked). The last cell of each stream has its Strahler order recomputed (D-023).
 7. Mask: cells with JRC Global Surface Water occurrence > 50% or Dynamic World `flooded_vegetation`/`water` dominant in both years, plus any area where flow directions are unreliable (documented visual check). Report masked area.
 
 ## 2. Morphometry per sub-catchment  [CLAUDE, owner reviews]

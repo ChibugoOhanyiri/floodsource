@@ -1,5 +1,5 @@
-fix_flats, water kept (as before)  [273, 130, 67, 37, 1, 1, 0] total=509 maxacc=80097
+fix_flats, water kept (as before)  [274, 129, 68, 36, 2, 0, 0] total=509 maxacc=80097
 no fix_flats, water kept           [0, 0, 0, 0, 0, 0, 0] total=0 maxacc=135
-fix_flats, water masked            [264, 138, 40, 5, 0, 0, 0] total=447 maxacc=20987
+fix_flats, water masked            [274, 128, 41, 4, 0, 0, 0] total=447 maxacc=20987
 no fix_flats, water masked         [0, 0, 0, 0, 0, 0, 0] total=0 maxacc=135
 paper                              [151, 58, 38, 9, 1] total=257 maxacc=98530

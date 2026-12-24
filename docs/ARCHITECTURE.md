@@ -19,6 +19,7 @@ floodsource/
 ├── scripts/                   # one-off checks (e.g. fs005_bbox_check.py)
 ├── gee/                       # Earth Engine export scripts (Python API)
 │   ├── export_dem.py
+│   ├── export_jrc.py
 │   ├── export_dynamicworld.py
 │   ├── export_rainfall.py
 │   └── export_jrc_worldpop_buildings.py
@@ -26,7 +27,8 @@ floodsource/
 │   ├── __init__.py
 │   ├── config.py              # load + validate YAML (pydantic)
 │   ├── receipts.py            # write stage receipts with hashes
-│   ├── terrain.py             # conditioning, flow, streams, basins, HAND (WhiteboxTools)
+│   ├── terrain.py             # conditioning, flow, streams, Strahler, links (WhiteboxTools)
+│   ├── catchments.py          # analysis area, sub-catchments, water mask
 │   ├── morphometry.py         # parameters + compound ranking
 │   ├── landcover.py           # reclassify DW, change stats
 │   ├── accuracy.py            # [CHIBUGO] confusion matrix, OA, PA, UA, Kappa

@@ -1,13 +1,13 @@
 {
   "stage": "terrain",
-  "timestamp_utc": "2026-12-24T06:18:39+00:00",
+  "timestamp_utc": "2026-12-24T06:24:27+00:00",
   "git": {
-    "commit": "ab4caacad30711b4d80717f83f19a9e2190a4b07",
+    "commit": "5a00f5a7abfa7ebb871f6ccee659cfe32d91cb44",
     "uncommitted_changes": true
   },
   "config": {
     "path": "configs/mbo.yaml",
-    "sha256": "a923b5c40bd8c00b8ee3c2384432cba802afe14aac61a309e1e3c4fd68b1214f"
+    "sha256": "de8345501f06397bd709b6f705c4941967f15507a6f7b7ac06de4c85bc2d0958"
   },
   "inputs": [
     {
@@ -49,11 +49,11 @@
     },
     {
       "path": "data/processed/terrain/strahler.tif",
-      "sha256": "e727669b10cfc5d437ffabadab0a7409c2ba353f62a4d0339665bcc18865da61"
+      "sha256": "e07325d09e9209f9d908c46a9fb2376af0a0f6557e5b30203f4402ef84f775c3"
     },
     {
       "path": "outputs/tables/terrain_summary.json",
-      "sha256": "405d89fcf51aa07ec7d7b94ae09042d5dab27c731216b869ceb01e606ac4d76b"
+      "sha256": "e69e8e0377a5f692f2b2c249b3f02fbe09965ae4bd8ded379c035cffd8fc27f4"
     }
   ],
   "software": {

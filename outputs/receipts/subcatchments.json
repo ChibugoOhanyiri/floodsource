@@ -1,0 +1,72 @@
+{
+  "stage": "subcatchments",
+  "timestamp_utc": "2026-12-24T06:25:17+00:00",
+  "git": {
+    "commit": "5a00f5a7abfa7ebb871f6ccee659cfe32d91cb44",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "de8345501f06397bd709b6f705c4941967f15507a6f7b7ac06de4c85bc2d0958"
+  },
+  "inputs": [
+    {
+      "path": "data/processed/terrain/d8_pointer.tif",
+      "sha256": "b19a7ccdb5bf083e5a63d073c528752a83fa5958bbee088aa395ca753c969e98"
+    },
+    {
+      "path": "data/processed/terrain/strahler.tif",
+      "sha256": "e07325d09e9209f9d908c46a9fb2376af0a0f6557e5b30203f4402ef84f775c3"
+    },
+    {
+      "path": "data/processed/terrain/dem_land.tif",
+      "sha256": "02483917ace5bdd9c7c17f17546b6892d930c35ea9a378ad603aec2beb4ec4cd"
+    },
+    {
+      "path": "data/raw/jrc/jrc_occurrence.tif",
+      "sha256": "fe377900b41548fa200dc5d3cf553e32cb8b97f3308b9012932a2877ab706a66"
+    },
+    {
+      "path": "data/raw/boundaries/mbo_geoboundaries_adm2.geojson",
+      "sha256": "677873cddb8b8218645f364e7830c85431979b02d5d14e5f787aade2c9f29a7e"
+    }
+  ],
+  "parameters": {
+    "subcatchment_order": 2,
+    "jrc_occurrence_gt": 50.0,
+    "min_share_in_analysis_area": 0.5
+  },
+  "outputs": [
+    {
+      "path": "data/processed/terrain/subcatchments.tif",
+      "sha256": "77ecb4f5ad37e178c274d2e7259dd214641391e8c258e2e07c945a56045b7a2f"
+    },
+    {
+      "path": "data/processed/terrain/mask_water.tif",
+      "sha256": "3bbe781f1c6918deecd6d7820dc72544595c681b1a6d2dd5c42bf25fbcaca372"
+    },
+    {
+      "path": "data/processed/terrain/analysis_area.tif",
+      "sha256": "89722f3ee076dcfa6d88421f9176cb742c83a974386709dc6042e97432f80bf8"
+    },
+    {
+      "path": "outputs/vectors/subcatchments.gpkg",
+      "sha256": "0153d6e1777bd1eb36fcd6055ae09a432646455774bad53e534b05181282d122"
+    },
+    {
+      "path": "outputs/tables/subcatchments_summary.json",
+      "sha256": "c5a0428733b51905f7c564ea800d50e1b5ae33c0db500e8d5270ecaefb8bc326"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

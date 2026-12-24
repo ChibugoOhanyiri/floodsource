@@ -12,7 +12,7 @@ terrain:
   comparison_dem: srtm_1arcsec
   conditioning: breach_least_cost   # fallback: fill
   stream_threshold_km2: 1.0         # test 0.5, 1.0, 2.0 (FS-012)
-  subcatchment_order: 3
+  subcatchment_order: 2              # D-022 (order-3 gave 3 basins covering 21%)
   mask:
     jrc_occurrence_min: 50
     dynamic_world_classes: [water, flooded_vegetation]

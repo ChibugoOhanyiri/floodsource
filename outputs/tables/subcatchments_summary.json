@@ -1,0 +1,183 @@
+{
+  "subcatchment_order": 2,
+  "stream_threshold_km2": 1.0,
+  "n_subcatchments": 19,
+  "analysis_area_km2": 350.2,
+  "site_land_area_km2": 253.7,
+  "in_subcatchments_km2": 171.1,
+  "residual_km2": 179.1,
+  "water_masked_in_analysis_km2": 0.11,
+  "subcatchments": [
+    {
+      "basin_id": 20,
+      "area_km2": 9.95,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 0.0,
+      "water_masked_km2": 0.0,
+      "outlet_x": 413025.0,
+      "outlet_y": 521355.0
+    },
+    {
+      "basin_id": 21,
+      "area_km2": 4.23,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 0.0,
+      "water_masked_km2": 0.0,
+      "outlet_x": 412995.0,
+      "outlet_y": 521325.0
+    },
+    {
+      "basin_id": 22,
+      "area_km2": 16.14,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 9.21,
+      "water_masked_km2": 0.0,
+      "outlet_x": 413655.0,
+      "outlet_y": 519735.0
+    },
+    {
+      "basin_id": 23,
+      "area_km2": 5.65,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 5.65,
+      "water_masked_km2": 0.0,
+      "outlet_x": 421425.0,
+      "outlet_y": 519465.0
+    },
+    {
+      "basin_id": 25,
+      "area_km2": 10.44,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 1.44,
+      "water_masked_km2": 0.0,
+      "outlet_x": 412245.0,
+      "outlet_y": 517785.0
+    },
+    {
+      "basin_id": 26,
+      "area_km2": 8.95,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 8.95,
+      "water_masked_km2": 0.0,
+      "outlet_x": 417405.0,
+      "outlet_y": 517605.0
+    },
+    {
+      "basin_id": 27,
+      "area_km2": 27.56,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 7.53,
+      "water_masked_km2": 0.0,
+      "outlet_x": 411015.0,
+      "outlet_y": 516945.0
+    },
+    {
+      "basin_id": 28,
+      "area_km2": 18.58,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 18.41,
+      "water_masked_km2": 0.0,
+      "outlet_x": 411255.0,
+      "outlet_y": 515505.0
+    },
+    {
+      "basin_id": 32,
+      "area_km2": 5.69,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 5.69,
+      "water_masked_km2": 0.0,
+      "outlet_x": 414375.0,
+      "outlet_y": 512535.0
+    },
+    {
+      "basin_id": 33,
+      "area_km2": 7.13,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 7.13,
+      "water_masked_km2": 0.0,
+      "outlet_x": 424395.0,
+      "outlet_y": 511695.0
+    },
+    {
+      "basin_id": 34,
+      "area_km2": 6.6,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 0.39,
+      "water_masked_km2": 0.0,
+      "outlet_x": 405015.0,
+      "outlet_y": 510495.0
+    },
+    {
+      "basin_id": 35,
+      "area_km2": 3.64,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 3.6,
+      "water_masked_km2": 0.0,
+      "outlet_x": 405075.0,
+      "outlet_y": 510495.0
+    },
+    {
+      "basin_id": 36,
+      "area_km2": 4.43,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 4.43,
+      "water_masked_km2": 0.0,
+      "outlet_x": 420285.0,
+      "outlet_y": 510435.0
+    },
+    {
+      "basin_id": 37,
+      "area_km2": 8.31,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 8.31,
+      "water_masked_km2": 0.0,
+      "outlet_x": 419235.0,
+      "outlet_y": 510165.0
+    },
+    {
+      "basin_id": 40,
+      "area_km2": 10.56,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 10.56,
+      "water_masked_km2": 0.0,
+      "outlet_x": 409455.0,
+      "outlet_y": 509295.0
+    },
+    {
+      "basin_id": 41,
+      "area_km2": 6.86,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 1.63,
+      "water_masked_km2": 0.0,
+      "outlet_x": 409005.0,
+      "outlet_y": 509145.0
+    },
+    {
+      "basin_id": 42,
+      "area_km2": 7.76,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 0.0,
+      "water_masked_km2": 0.0,
+      "outlet_x": 402735.0,
+      "outlet_y": 508965.0
+    },
+    {
+      "basin_id": 43,
+      "area_km2": 4.05,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 0.0,
+      "water_masked_km2": 0.0,
+      "outlet_x": 402765.0,
+      "outlet_y": 508965.0
+    },
+    {
+      "basin_id": 46,
+      "area_km2": 4.53,
+      "share_in_analysis_area": 1.0,
+      "area_in_site_km2": 4.4,
+      "water_masked_km2": 0.0,
+      "outlet_x": 421335.0,
+      "outlet_y": 504825.0
+    }
+  ]
+}

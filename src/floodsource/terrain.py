@@ -103,12 +103,66 @@ def extract_streams(accum_path, out_path, n_cells: int) -> Path:
     return Path(out_path)
 
 
+# WhiteboxTools D8 codes -> (row step, column step)
+D8_STEPS = {1: (-1, 1), 2: (0, 1), 4: (1, 1), 8: (1, 0), 16: (1, -1), 32: (0, -1), 64: (-1, -1), 128: (-1, 0)}
+
+
+def downstream(pointer: np.ndarray, r: int, c: int) -> tuple[int, int] | None:
+    """The cell that (r, c) drains to, or None at an outlet or the grid edge."""
+    step = D8_STEPS.get(int(pointer[r, c]))
+    if step is None:
+        return None
+    rr, cc = r + step[0], c + step[1]
+    if 0 <= rr < pointer.shape[0] and 0 <= cc < pointer.shape[1]:
+        return rr, cc
+    return None
+
+
+def fix_terminal_orders(pointer: np.ndarray, order: np.ndarray) -> tuple[np.ndarray, int]:
+    """Recompute the Strahler order of each stream's last cell (where it leaves the stream network).
+
+    WhiteboxTools labels that last cell one order too high (seen on synthetic tests, 2026-12-24).
+    Rule used: no stream cells flow in -> 1; two or more inflows share the highest order m -> m + 1;
+    otherwise m. Returns the corrected grid and how many cells changed.
+    """
+    order = order.copy()
+    stream = order > 0
+    inflow: dict[tuple[int, int], list[int]] = {}
+    terminal = []
+    for r, c in zip(*np.nonzero(stream)):
+        d = downstream(pointer, r, c)
+        if d is None or not stream[d]:
+            terminal.append((int(r), int(c)))
+        else:
+            inflow.setdefault(d, []).append((int(r), int(c)))
+    changed = 0
+    for cell in terminal:
+        ups = [order[u] for u in inflow.get(cell, [])]
+        if not ups:
+            new = 1
+        else:
+            m = max(ups)
+            new = m + 1 if ups.count(m) >= 2 else m
+        if order[cell] != new:
+            order[cell] = new
+            changed += 1
+    return order, changed
+
+
 def strahler_order(pointer_path, streams_path, out_path) -> Path:
+    """Strahler order with WhiteboxTools, then the last cell of each stream corrected (fix_terminal_orders)."""
     wbt, out = _wbt(), str(Path(out_path).resolve())
     ret = wbt.strahler_stream_order(
         str(Path(pointer_path).resolve()), str(Path(streams_path).resolve()), out, zero_background=True
     )
     _check(ret, out, "StrahlerStreamOrder")
+    with rasterio.open(pointer_path) as r:
+        pointer = r.read(1)
+    with rasterio.open(out) as r:
+        order, prof = r.read(1), r.profile
+    fixed, _ = fix_terminal_orders(pointer, order)
+    with rasterio.open(out, "w", **prof) as dst:
+        dst.write(fixed.astype(prof["dtype"]), 1)
     return Path(out_path)
 
 
@@ -125,8 +179,7 @@ def stream_links(pointer_path, streams_path, out_path) -> Path:
 def links_by_order(links: np.ndarray, order: np.ndarray, keep: np.ndarray | None = None) -> dict[int, int]:
     """Count stream links per Strahler order.
 
-    A link's order is the most common order among its cells (this ignores the WhiteboxTools
-    quirk that labels a stream's outlet cell one order higher). If `keep` (a True/False grid)
+    A link's order is the most common order among its cells. If `keep` (a True/False grid)
     is given, only links with at least half of their cells inside it are counted.
     """
     counts: dict[int, int] = {}
