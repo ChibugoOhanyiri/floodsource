@@ -42,7 +42,7 @@ Estimates are owner hours (for [CLAUDE] tickets: owner review time).
 ## M4 — Analysis and exposure (target 7 Jan)
 
 - [ ] **FS-040 [PAIR]** `ranking.py`: top-k frequency, Spearman, morphometric vs runoff. (1.5 h)
-- [ ] **FS-041 [CLAUDE]** `gee/export_jrc_worldpop_buildings.py`. (0.3 h)
+- [x] **FS-041 [CLAUDE]** `gee/export_jrc.py` + `gee/export_worldpop_buildings.py`. (0.3 h)
 - [ ] **FS-042 [CHIBUGO]** `exposure.py`: people and buildings on HAND ≤ 2 m / ≤ 5 m downstream of top sub-catchments + tests. (3 h)
 - [ ] **FS-043 [PAIR]** Interpret results against H1–H4; draft findings. (2 h)
 - [ ] **FS-044 [PAIR] optional** Sentinel-1 plausibility check. (2–3 h, skip if behind)

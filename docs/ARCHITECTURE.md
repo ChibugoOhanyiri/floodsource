@@ -21,8 +21,8 @@ floodsource/
 │   ├── export_dem.py
 │   ├── export_jrc.py
 │   ├── export_dynamicworld.py  # dry-season mode composites + clear-day counts
-│   ├── export_rainfall.py
-│   └── export_jrc_worldpop_buildings.py
+│   ├── export_rainfall.py      # daily CHIRPS / IMERG per sub-catchment
+│   └── export_worldpop_buildings.py  # population (people-preserving 30 m) + building centroids
 ├── src/floodsource/
 │   ├── __init__.py
 │   ├── config.py              # load + validate YAML (pydantic)
@@ -33,6 +33,7 @@ floodsource/
 │   ├── morphometry.py         # parameters + compound ranking
 │   ├── landcover.py           # reclassify DW, change stats
 │   ├── accuracy.py            # [CHIBUGO] confusion matrix, OA, PA, UA, Kappa
+│   ├── population.py          # people-preserving regridding of population counts
 │   ├── soils.py               # HSG resample, dual-group handling
 │   ├── cn.py                  # [CHIBUGO] CN raster, AMC conversion, area-weighting
 │   ├── rainfall_freq.py       # [CHIBUGO] annual maxima, Gumbel fit

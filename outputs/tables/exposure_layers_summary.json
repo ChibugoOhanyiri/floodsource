@@ -1,0 +1,9 @@
+{
+  "population_year": 2026,
+  "population_total_native_in_grid_extent": 315781.0,
+  "population_total_30m_grid": 315891.0,
+  "population_total_difference_pct": 0.03,
+  "buildings_all_confidence": 51233,
+  "buildings_confidence_ge_min": 39118,
+  "building_confidence_min": 0.75
+}
