@@ -2,7 +2,7 @@
 
 Every equation here has a worked example in `docs/LEARNING_GUIDE.md`. Verify each formula against the cited source before implementing.
 
-## 1. Terrain and catchments  [CLAUDE, owner reviews]
+## 1. Terrain and catchments
 
 1. Reproject Copernicus GLO-30 DEM to EPSG:32632, 30 m.
 2. Hydrologically condition with WhiteboxTools `BreachDepressionsLeastCost` (fallback `FillDepressions`); record which.
@@ -12,7 +12,7 @@ Every equation here has a worked example in `docs/LEARNING_GUIDE.md`. Verify eac
 6. Analysis area: every cell whose water flows into or through Mbo LGA. Sub-catchments: Strahler order-2 basins (the land draining to the downstream end of each order-2 stream), kept if at least half lies in the analysis area (D-022). Land in no basin is one "residual" unit (reported, not ranked). The last cell of each stream has its Strahler order recomputed (D-023).
 7. Mask: cells with JRC Global Surface Water occurrence > 50% or Dynamic World `flooded_vegetation`/`water` dominant in both periods, or water in one period and trees/flooded vegetation in the other (tidal edge, D-033), plus any area where flow directions are unreliable (documented visual check). Report masked area.
 
-## 2. Morphometry per sub-catchment  [CLAUDE, owner reviews]
+## 2. Morphometry per sub-catchment
 
 A = area (km²), P = perimeter (km), Lb = basin length (km), L = total stream length (km), N = number of stream segments, H = relief (max − min elevation, km).
 
@@ -27,17 +27,17 @@ How each is measured (`morphometry.py`, 30 m rasters): A = cells × 900 m²; P =
 
 Compound ranking: rank each parameter across sub-catchments. Linear/relief parameters (Dd, Fs, Rh): higher value = higher flood potential = rank 1. Shape parameters (Re, Rc, Rf): higher value = more compact = higher peak potential = rank 1. Compound factor = mean rank. (Document the direction choices; literature varies.) Re = (2/√π)·√Rf, so Re and Rf always rank identically and shape is counted twice; a check ranking without Rf is reported alongside (D-026). The residual unit is not ranked.
 
-## 3. Land cover  [CLAUDE exports; CHIBUGO assesses]
+## 3. Land cover
 
 - Dynamic World V1, dry-season composites (1 Nov – 31 Mar) for two periods, each pooling two dry seasons (D-027): 2016–18 (1 Nov 2016 – 31 Mar 2017 and 1 Nov 2017 – 31 Mar 2018) and 2023–25 (1 Nov 2023 – 31 Mar 2024 and 1 Nov 2024 – 31 Mar 2025). Images from the same day are merged first (daily mosaics). Per pixel: mode of `label` over clear days at 10 m, then majority to 30 m. Every analysis-area cell has at least 3 clear days in both periods (median 6). Record valid-observation counts.
 - Reclassify to CN groups (see table in §5): one Dynamic World class = one TR-55 cover group (`landcover.py`). Outputs: from→to change table in km² over the analysis area, class shares per unit, final mask (JRC > 50% or water/flooded vegetation in both periods).
-- **Accuracy assessment [CHIBUGO]:** stratified random sample, ~100 points per year (minimum 10 per class), labelled by the owner using high-resolution imagery (Google Earth historical imagery) for the matching season. Points (`sampling.py`, seed in config): each class with ≥ 10 cells gets 10, the rest in proportion to area; labelling is blind (map class kept in a separate key file). Classes with fewer than 10 cells are not assessed (grass in 2023–25). How-to: `outputs/accuracy/README.md`. Confusion matrix, overall accuracy, producer's and user's accuracy, Cohen's Kappa. Report honestly.
+- **Accuracy assessment:** stratified random sample, ~100 points per year (minimum 10 per class), labelled by the owner using high-resolution imagery (Google Earth historical imagery) for the matching season. Points (`sampling.py`, seed in config): each class with ≥ 10 cells gets 10, the rest in proportion to area; labelling is blind (map class kept in a separate key file). Classes with fewer than 10 cells are not assessed (grass in 2023–25). How-to: `outputs/accuracy/README.md`. Confusion matrix, overall accuracy, producer's and user's accuracy, Cohen's Kappa. Report honestly.
 
-## 4. Hydrologic soil groups  [CLAUDE]
+## 4. Hydrologic soil groups
 
 HYSOGs250m (Ross et al., 2018). Dual groups (A/D, B/D, C/D, D/D): use the undrained group (D) as default; test drained group in a sensitivity note if time allows. Resample to 30 m with nearest neighbour. Codes (from the R script shipped with the data): 1–4 = A–D; 11–14 = A/D, B/D, C/D, D/D. Land cells with no HYSOGs value take the nearest cell's code (D-028).
 
-## 5. Curve numbers  [CHIBUGO writes the CN raster function]
+## 5. Curve numbers
 
 Lookup from TR-55 tables (AMC II), mapped from Dynamic World classes. All values verified against TR-55 (1986), Tables 2-2a to 2-2c (D-032); table in `configs/cn_lookup_tr55.csv`:
 
@@ -57,7 +57,7 @@ Area-weighted CN per sub-catchment: CN̄ = Σ(CNᵢ × Aᵢ) / ΣAᵢ (excluding
 
 Antecedent runoff condition (ARC/AMC) I and III: NEH Part 630 Chapter 10 (July 2004), Table 10-1, applied per cell to the whole-number ARC II CN (`configs/neh630_table10_1_arc.csv`). Example: CN 74 → 55 (I) and 88 (III). The Chow et al. (1988) equations in the original plan are not used (D-032).
 
-## 6. Design storms  [CHIBUGO writes the Gumbel fit]
+## 6. Design storms
 
 - Sub-catchment-mean daily rainfall from CHIRPS (1991–2025) and IMERG (2001–2025, aggregated to daily, Lagos local day), one series per sub-catchment (D-008), plus one for the residual unit. Area-weighted mean by sampling the rainfall grid at 1 km inside each unit. IMERG daily total = sum of half-hourly rates (mm/hr) × 0.5 h over the Lagos local day (23:00–23:00 UTC). Series: `outputs/tables/rainfall/` (`gee/export_rainfall.py`). Rainfall pixels (CHIRPS ~5.5 km, IMERG ~11 km) are larger than many sub-catchments, so neighbouring series are highly correlated, and with IMERG some are identical (D-029).
 - Annual maximum series (AMS) per sub-catchment per source.
@@ -66,7 +66,7 @@ Antecedent runoff condition (ARC/AMC) I and III: NEH Part 630 Chapter 10 (July 2
 - Note: catchment-mean satellite rainfall smooths local extremes; design storms are indicative.
 - Annual maxima are calendar-year maxima of daily totals (`rainfall_freq.py`). Results across 20 units (median, min–max): CHIRPS T2 91.4 (86.0–101.5) mm, T10 127.4 (115.4–142.2), T25 146.0 (130.1–163.4); IMERG T2 91.4 (85.7–109.5), T10 122.6 (114.0–144.0), T25 137.3 (126.7–161.4) (`outputs/tables/design_storms_summary.json`).
 
-## 7. Runoff  [CHIBUGO writes the runoff function]
+## 7. Runoff
 
 Units: millimetres.
 
@@ -79,7 +79,7 @@ Units: millimetres.
 
 Compute Q per pixel, then area-average per sub-catchment (do not compute Q from the average CN; record this choice and optionally compare).
 
-## 8. HAND and exposure  [CLAUDE computes HAND; CHIBUGO writes exposure counts]
+## 8. HAND and exposure
 
 - HAND (height above nearest drainage) = a cell's height minus the height of the first drainage cell its water reaches. Computed in `hand.py` from the conditioned DEM and the project's own D8 flow directions (the same ones used for streams and sub-catchments). Drainage = streams (1 km² threshold) plus open water (DEM water-body mask ocean/lake/river, JRC occurrence > 50%). Land cells on the edge of masked water have no D8 direction; if they touch open water they drain into the lowest touching drainage cell (D-025). Negative values (land lower than the water beside it) are set to 0.
 - Low-lying ground: HAND ≤ 2 m and HAND ≤ 5 m (two thresholds).
@@ -90,7 +90,7 @@ Compute Q per pixel, then area-average per sub-catchment (do not compute Q from 
 
 Find the highest CHIRPS daily rainfall date with a Sentinel-1 acquisition over Mbo within 0–2 days. Compare VV backscatter change versus a dry reference on low-HAND versus high-HAND ground. Report as a plausibility check only.
 
-## 10. Uncertainty and ranking analysis  [PAIR]
+## 10. Uncertainty and ranking analysis
 
 For each sub-catchment and run: Q (mm), V (m³). Summaries:
 - Land-cover effect distribution (across storms, λ, AMC, rainfall source).

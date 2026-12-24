@@ -44,7 +44,7 @@ Mbo is the first case study.
 | Exposure screening | People and building counts on low-HAND ground, across two HAND thresholds and both years |
 | Reproducibility | A stranger can regenerate all outputs from cached inputs with documented commands; tests pass |
 | Reuse | Changing `configs/<site>.yaml` is enough to run a new catchment (demonstrated with a dry run on a second small test area or synthetic DEM) |
-| Ownership | All [CHIBUGO] tickets written by the owner and recorded in CONTRIBUTIONS.md |
+| Ownership | Who did what recorded honestly in CONTRIBUTIONS.md and DECISIONS.md |
 | Communication | README understandable in 60 seconds; report of 5–8 pages; maps publication-quality |
 
 ## 5. Non-goals (explicitly out of scope)

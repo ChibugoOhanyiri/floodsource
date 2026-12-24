@@ -35,7 +35,7 @@ _Instructions added in M5: (1) inspect published outputs, (2) rerun from cached 
 
 ## Contributions and AI assistance
 
-See [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md).
+Most of the code and document drafts were written with an AI coding assistant, working under my direction. The research question, study area, study design and scope are mine. I approved every recorded decision (see [docs/DECISIONS.md](docs/DECISIONS.md); where I delegated a choice, the entry says so), checked the outputs and did the land-cover point labelling. See [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md).
 
 ## Related work by the author
 

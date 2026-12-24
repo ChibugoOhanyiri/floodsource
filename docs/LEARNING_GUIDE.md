@@ -50,18 +50,18 @@ x₁₀ = 120 + 1.305 × 30 ≈ 159.1 mm.
 9. What is a 10-year storm, and why is your 25-year estimate uncertain?
 10. Why is "people on low-lying ground" not the same as "people affected by floods"?
 11. Your results are uncalibrated. Why are they still useful?
-12. Which parts did you write yourself, and which did Claude write?
+12. Which parts did you write yourself, and which did the AI assistant write?
 13. How would someone rerun this for another catchment?
 14. How does this project connect to your Lekki radar project, and why does that lead you to WAVES (or GEM/CDE/GeoTech)?
 15. What would you do with discharge data or more time?
 
 ## 4. Plain-English explanations (terms, formulas and why)
 
-Written with Claude on 2026-12-20 from the plan docs and standard sources. Simple on purpose: read this first, then the worked examples in §2 and the equations in METHODS.md.
+Written with an AI assistant on 2026-12-20 from the plan docs and standard sources. Simple on purpose: read this first, then the worked examples in §2 and the equations in METHODS.md.
 
 ### Where all this came from
 
-The years, the 72 runs and the formulas were already in the plan docs (PRD, METHODS, RESEARCH_DESIGN). The formulas are standard ones from the US Department of Agriculture runoff manuals (TR-55, National Engineering Handbook Part 630) and the textbook Applied Hydrology (Chow, Maidment and Mays, 1988). Claude checked the arithmetic in the worked examples (correct) and spotted problems in the plan. The "whys" below are general knowledge of these methods. References still need checking line by line before they go in the report.
+The years, the 72 runs and the formulas were already in the plan docs (PRD, METHODS, RESEARCH_DESIGN). The formulas are standard ones from the US Department of Agriculture runoff manuals (TR-55, National Engineering Handbook Part 630) and the textbook Applied Hydrology (Chow, Maidment and Mays, 1988). The AI assistant checked the arithmetic in the worked examples (correct) and spotted problems in the plan. The "whys" below are general knowledge of these methods. References still need checking line by line before they go in the report.
 
 ### Why the 2016–18 and 2023–25 dry seasons?
 

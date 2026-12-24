@@ -33,15 +33,15 @@ floodsource/
 │   ├── morphometry.py         # parameters + compound ranking
 │   ├── landcover.py           # reclassify DW, change stats
 │   ├── sampling.py            # stratified random points for the accuracy check (blind)
-│   ├── accuracy.py            # [CHIBUGO] confusion matrix, OA, PA, UA, Kappa
+│   ├── accuracy.py            # confusion matrix, OA, PA, UA, Kappa
 │   ├── population.py          # people-preserving regridding of population counts
 │   ├── soils.py               # HSG resample, dual-group handling
-│   ├── cn.py                  # [CHIBUGO] CN raster, AMC conversion, area-weighting
-│   ├── rainfall_freq.py       # [CHIBUGO] annual maxima, Gumbel fit
-│   ├── runoff.py              # [CHIBUGO] S, Ia, Q, volume, lambda handling
+│   ├── cn.py                  # CN raster, AMC conversion, area-weighting
+│   ├── rainfall_freq.py       # annual maxima, Gumbel fit
+│   ├── runoff.py              # S, Ia, Q, volume, lambda handling
 │   ├── experiments.py         # factorial runs, results table
 │   ├── ranking.py             # top-k frequency, Spearman
-│   ├── exposure.py            # [CHIBUGO] population + building counts on low HAND
+│   ├── exposure.py            # population + building counts on low HAND
 │   ├── maps.py                # static maps (matplotlib)
 │   ├── stac_out.py            # STAC catalogue of outputs (pystac)
 │   └── cli.py                 # `floodsource run --config configs/mbo.yaml --stage all`
