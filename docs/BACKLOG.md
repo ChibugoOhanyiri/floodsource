@@ -9,7 +9,7 @@ Estimates are owner hours (for [CLAUDE] tickets: owner review time).
 - [x] **FS-002 [CLAUDE]** `config.py` with pydantic validation; `configs/mbo.yaml` and `test_synthetic.yaml`. *AC:* invalid config gives clear error; tests. (0.5 h)
 - [x] **FS-003 [CLAUDE]** `receipts.py` (hashes, git commit, params). *AC:* receipt written for a dummy stage; test. (0.3 h)
 - [x] **FS-004 [PAIR]** Earth Engine authentication and project; Earthdata login for HYSOGs. *AC:* owner can run a 1-line GEE test. (1 h)
-- [ ] **FS-005 [PAIR]** Define analysis bbox around Mbo with margin to capture contributing catchments; record in DECISIONS. *AC:* bbox in config; map preview. (0.5 h)
+- [x] **FS-005 [PAIR]** Define analysis bbox around Mbo with margin to capture contributing catchments; record in DECISIONS. *AC:* bbox in config; map preview. (0.5 h)
 
 ## M1 — Terrain (target 27 Dec)
 

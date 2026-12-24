@@ -1,10 +1,10 @@
 # FloodSource case-study config: Mbo, Akwa Ibom State, Nigeria
-# TODO (FS-005): confirm bbox from DEM so it captures all catchments draining into/through Mbo.
+# Study-area box checked from the DEM in FS-005 (D-018): Mbo LGA plus all land draining into or through it, ~2 km margin.
 
 site:
   name: mbo
-  # Approximate placeholder (lon_min, lat_min, lon_max, lat_max). VERIFY before use.
-  bbox: [8.15, 4.50, 8.45, 4.85]
+  # lon_min, lat_min, lon_max, lat_max (degrees). Re-check at 30 m in FS-011/FS-016.
+  bbox: [8.08, 4.53, 8.35, 4.81]
   crs: "EPSG:32632"
 
 terrain:
