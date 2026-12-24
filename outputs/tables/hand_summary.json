@@ -1,0 +1,18 @@
+{
+  "drainage_definition": "streams (threshold 1 km²) + open water (WBM ocean/lake/river, JRC > 50%)",
+  "flow_directions": "project D8 pointer + coast/creek-edge rule (D-025)",
+  "analysis_land_km2": 350.0,
+  "analysis_land_without_hand_km2": 0.0,
+  "negative_hand_set_to_0_cells": 1535,
+  "hand_m_percentiles_analysis_land": {
+    "5": 0.64,
+    "25": 3.13,
+    "50": 6.21,
+    "75": 10.14,
+    "95": 18.07
+  },
+  "area_hand_le_2m_km2": 54.3,
+  "share_hand_le_2m_of_analysis_land": 0.155,
+  "area_hand_le_5m_km2": 141.9,
+  "share_hand_le_5m_of_analysis_land": 0.406
+}

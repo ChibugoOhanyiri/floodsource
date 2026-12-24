@@ -1,0 +1,72 @@
+{
+  "stage": "hand",
+  "timestamp_utc": "2026-12-24T06:33:20+00:00",
+  "git": {
+    "commit": "a1f9d5ef22523d300e89050be28d43058e45f989",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "de8345501f06397bd709b6f705c4941967f15507a6f7b7ac06de4c85bc2d0958"
+  },
+  "inputs": [
+    {
+      "path": "data/processed/terrain/dem_conditioned.tif",
+      "sha256": "219d079e4161abb0c1abddb5246cd7970e4db4f0aa6570d15e201657bf43dbf3"
+    },
+    {
+      "path": "data/processed/terrain/d8_pointer.tif",
+      "sha256": "b19a7ccdb5bf083e5a63d073c528752a83fa5958bbee088aa395ca753c969e98"
+    },
+    {
+      "path": "data/processed/terrain/streams.tif",
+      "sha256": "55d93b720945ba041e68d57498926c67b1e56c43e5f39b55133e6e1951416c64"
+    },
+    {
+      "path": "data/processed/terrain/analysis_area.tif",
+      "sha256": "89722f3ee076dcfa6d88421f9176cb742c83a974386709dc6042e97432f80bf8"
+    },
+    {
+      "path": "data/raw/dem/copernicus_glo30.tif",
+      "sha256": "b1d82566dec22298bf3f925b4c3ff0853cc3e8f7e2286b72388e03b1aaf73824"
+    },
+    {
+      "path": "data/raw/dem/copernicus_glo30_wbm.tif",
+      "sha256": "b44045033dac68963cc46dfbe5129923ca96ed1b314c4843bd99a4fc5f03fd3b"
+    },
+    {
+      "path": "data/raw/jrc/jrc_occurrence.tif",
+      "sha256": "fe377900b41548fa200dc5d3cf553e32cb8b97f3308b9012932a2877ab706a66"
+    }
+  ],
+  "parameters": {
+    "hand_thresholds_m": [
+      2.0,
+      5.0
+    ],
+    "drainage": "streams (threshold 1 km\u00b2) + open water (WBM ocean/lake/river, JRC > 50%)",
+    "flow_directions": "project D8 pointer + coast/creek-edge rule (D-025)",
+    "negative_hand": "set to 0"
+  },
+  "outputs": [
+    {
+      "path": "data/processed/terrain/hand.tif",
+      "sha256": "a52d055c4c14b32c603b8e93b635de6b164f5f42110346847b898c165001e7b6"
+    },
+    {
+      "path": "outputs/tables/hand_summary.json",
+      "sha256": "a944a28ad70ac539e45fb30051ed3c1281f0582b9acf73abf4e8b852a9811d73"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}
