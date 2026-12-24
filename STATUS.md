@@ -6,7 +6,7 @@
 
 | Milestone | Target | Status |
 |---|---|---|
-| M0 Setup | 22 Dec | In progress (FS-001 to FS-003 done; FS-004, FS-005 with owner) |
+| M0 Setup | 22 Dec | In progress (FS-001 to FS-004 done; FS-005 next) |
 | M1 Terrain | 27 Dec | Not started |
 | M2 Land cover | 31 Dec | Not started |
 | M3 Soils, CN, rainfall, runoff | 4 Jan | Not started |
@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-004: Earthdata account (owner) → FS-005 (check the study-area box)
+FS-005 (check the study-area box with the owner)
 
 ## Blockers
 None yet.
@@ -27,5 +27,6 @@ None yet.
 - 2026-12-20: FS-003 done. `receipts.py` writes stage receipts with SHA-256 fingerprints, git commit, config hash, parameters and versions; 40 tests pass. Branch fs-003-receipts stacked on fs-002-config.
 - 2026-12-20: FS-001 to FS-003 merged into main. MIT licence added. CLAUDE.md kept local only (removed from history before the first push, as in the STAC project). Public repo: https://github.com/ChibugoOhanyiri/floodsource (owner approved).
 - 2026-12-24: FS-004 Earth Engine part done: owner's existing EE project (registered earlier for the STAC project) works from the floodsource environment. Test counted 26,076 tiles in `COPERNICUS/DEM/GLO30`, but that asset is deprecated; switched to `COPERNICUS/DEM/GLO30_2024_1` (D-015), 1 tile over the Mbo box. Earthdata account still to do.
+- 2026-12-24: FS-004 done. Owner created a NASA Earthdata account; sign-in worked on the ORNL DAAC direct-download link, which started downloading the HYSOGs250m bundle (~545 MB) to the owner's Downloads. To be moved to `data/raw/hysogs/` with SOURCE.json in FS-030.
 - `conda init zsh` not run yet (needed to type `conda activate floodsource` in a new Terminal). Owner to decide.
 - Git: FloodSource is its own repo. The portfolio repo ignores the working copy and links the public repo as a submodule under `published/floodsource`, like the STAC project.
