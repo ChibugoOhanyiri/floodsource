@@ -10,7 +10,7 @@ Every equation here has a worked example in `docs/LEARNING_GUIDE.md`. Verify eac
 4. Stream extraction with a flow-accumulation threshold (start at 1 km² contributing area; test 0.5 and 2 km²; record choice).
 5. Strahler order; compare stream network with owner's SRTM-based paper (count by order, visual overlay).
 6. Analysis area: every cell whose water flows into or through Mbo LGA. Sub-catchments: Strahler order-2 basins (the land draining to the downstream end of each order-2 stream), kept if at least half lies in the analysis area (D-022). Land in no basin is one "residual" unit (reported, not ranked). The last cell of each stream has its Strahler order recomputed (D-023).
-7. Mask: cells with JRC Global Surface Water occurrence > 50% or Dynamic World `flooded_vegetation`/`water` dominant in both years, plus any area where flow directions are unreliable (documented visual check). Report masked area.
+7. Mask: cells with JRC Global Surface Water occurrence > 50% or Dynamic World `flooded_vegetation`/`water` dominant in both periods, or water in one period and trees/flooded vegetation in the other (tidal edge, D-033), plus any area where flow directions are unreliable (documented visual check). Report masked area.
 
 ## 2. Morphometry per sub-catchment  [CLAUDE, owner reviews]
 
@@ -53,7 +53,7 @@ Lookup from TR-55 tables (AMC II), mapped from Dynamic World classes. All values
 | water | Impervious, 98 (masked where water or flooded vegetation in both periods) | 98 | 98 | 98 | 98 |
 | snow_and_ice | not present | — | — | — | — |
 
-Area-weighted CN per sub-catchment: CN̄ = Σ(CNᵢ × Aᵢ) / ΣAᵢ (excluding masked cells).
+Area-weighted CN per sub-catchment: CN̄ = Σ(CNᵢ × Aᵢ) / ΣAᵢ (excluding masked cells). `cn.py` writes the ARC II CN rasters, CN̄ per unit for ARC I/II/III, and the number of cells per CN value in each unit (used for per-pixel runoff).
 
 Antecedent runoff condition (ARC/AMC) I and III: NEH Part 630 Chapter 10 (July 2004), Table 10-1, applied per cell to the whole-number ARC II CN (`configs/neh630_table10_1_arc.csv`). Example: CN 74 → 55 (I) and 88 (III). The Chow et al. (1988) equations in the original plan are not used (D-032).
 

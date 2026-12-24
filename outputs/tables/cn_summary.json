@@ -1,0 +1,15 @@
+{
+  "2016-18": {
+    "cn_mean_analysis_area_arc2": 75.39,
+    "cells_without_cn": 0
+  },
+  "2023-25": {
+    "cn_mean_analysis_area_arc2": 75.63,
+    "cells_without_cn": 0
+  },
+  "cn_change_arc2_by_unit": {
+    "min": -0.09,
+    "median": 0.21,
+    "max": 0.86
+  }
+}

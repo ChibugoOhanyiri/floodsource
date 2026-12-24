@@ -1,0 +1,70 @@
+{
+  "stage": "cn",
+  "timestamp_utc": "2026-12-24T10:38:28+00:00",
+  "git": {
+    "commit": "3cbebbd183faf199cc7ad47d3c017ddcd239d2a7",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "f91845618103cc58daaaf9a7c4049533172395ba2f0323d33aafbff60e78efa0"
+  },
+  "inputs": [
+    {
+      "path": "configs/cn_lookup_tr55.csv",
+      "sha256": "a7fb15444cdfbe787e72c08ff56be8ac84ca429b23bffa3c158bcdda75d49b28"
+    },
+    {
+      "path": "configs/neh630_table10_1_arc.csv",
+      "sha256": "beb045f153810aa92eb079dfbaaba4a436693b4c1033d13756d23be0ef092930"
+    },
+    {
+      "path": "data/processed/soils/hsg_30m.tif",
+      "sha256": "2fa268e537ca5bff4bd52e885c01b8b9c8fb4f2ae45d379c18c65c97a0efcb86"
+    },
+    {
+      "path": "data/processed/landcover/mask_final.tif",
+      "sha256": "65f1949980d417bfd167b849d6edbbf8baa8aa3144a2155067628cf425f21eff"
+    }
+  ],
+  "parameters": {
+    "amc_levels": [
+      "I",
+      "II",
+      "III"
+    ]
+  },
+  "outputs": [
+    {
+      "path": "data/processed/cn/cn_2016_18_arc2.tif",
+      "sha256": "823261f17e2e46a6c880726ea1c8cebae03b81ef26ed8260c46b415524d69c5d"
+    },
+    {
+      "path": "data/processed/cn/cn_2023_25_arc2.tif",
+      "sha256": "7caac08e448e2c5e34110da78f259e6b2c77abd58de5e94be30f661915e58980"
+    },
+    {
+      "path": "outputs/tables/cn_histogram.csv",
+      "sha256": "704f458dc00ea93e0b09379e6998de3a9df5870e8c1707d8acc4ff6cd7ba098a"
+    },
+    {
+      "path": "outputs/tables/cn_composite.csv",
+      "sha256": "bf08118cd6ce9c4b952d434b6638b2a12b3776fa5c28db943f4715317878279f"
+    },
+    {
+      "path": "outputs/tables/cn_summary.json",
+      "sha256": "d510b2248ff0946ebeb471e4159206a06e1ff4a300bed8688c702a7195394863"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

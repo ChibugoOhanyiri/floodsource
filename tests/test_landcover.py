@@ -42,3 +42,10 @@ def test_shares_by_unit_sum_to_one():
     assert s.loc[1, "trees"] == pytest.approx(2 / 3)
     assert s.loc[2, "water"] == 1.0
     np.testing.assert_allclose(s.sum(axis=1), 1.0)
+
+
+def test_tidal_flip_mask():
+    """water->trees and flooded veg->water are tidal flips; water->built and trees->trees are not."""
+    before = np.array([[W, FV, W, T]])
+    after = np.array([[T, W, B, T]])
+    assert lc.mask_tidal_flip(before, after).tolist() == [[True, True, False, False]]

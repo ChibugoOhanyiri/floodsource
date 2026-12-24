@@ -11,7 +11,9 @@ Outputs:
   the residual unit 0) and period, and the change in percentage points.
 - data/processed/landcover/mask_final.tif: 1 = masked water. A cell is masked if JRC occurrence
   is above the threshold (catchments.py) OR a mask class (config: water, flooded_vegetation) is
-  the label in BOTH periods (METHODS §1.7).
+  the label in BOTH periods (METHODS §1.7), OR the cell flips between water and woody wetland
+  (trees or flooded vegetation) between periods: a tidal edge where the label depends on the tide
+  or on canopy versus open water, not on real change (D-033).
 """
 
 from __future__ import annotations
@@ -52,6 +54,13 @@ def mask_both(before: np.ndarray, after: np.ndarray, classes: list[str]) -> np.n
     return np.isin(before, codes) & np.isin(after, codes)
 
 
+def mask_tidal_flip(before: np.ndarray, after: np.ndarray) -> np.ndarray:
+    """True where one period says water and the other says trees or flooded vegetation (D-033)."""
+    w = CLASSES.index("water")
+    woody = [CLASSES.index("trees"), CLASSES.index("flooded_vegetation")]
+    return ((before == w) & np.isin(after, woody)) | ((after == w) & np.isin(before, woody))
+
+
 def shares_by_unit(units: np.ndarray, labels: np.ndarray, keep: np.ndarray) -> pd.DataFrame:
     """Share of each class per unit (rows: unit, columns: class), over cells in `keep`."""
     ok = keep & (labels != NODATA)
@@ -77,7 +86,8 @@ def run(config_path, work_dir="data/processed") -> dict:
         prof, cell_km2 = src.profile, abs(src.transform.a * src.transform.e) / 1e6
 
     dw_mask = mask_both(before, after, list(cfg.terrain.mask.dynamic_world_classes))
-    final = (jrc_mask | dw_mask) & analysis
+    flip = mask_tidal_flip(before, after)
+    final = (jrc_mask | dw_mask | flip) & analysis
     out_dir = Path(work_dir) / "landcover"
     out_dir.mkdir(parents=True, exist_ok=True)
     mask_path = out_dir / "mask_final.tif"
@@ -104,6 +114,7 @@ def run(config_path, work_dir="data/processed") -> dict:
         "unchanged_share": round(float(np.trace(cm.to_numpy())) / float(cm.to_numpy().sum()), 3),
         "masked_km2": {"jrc": round(float((jrc_mask & analysis).sum()) * cell_km2, 2),
                        "dynamic_world_both_periods": round(float((dw_mask & analysis).sum()) * cell_km2, 2),
+                       "tidal_flip": round(float((flip & analysis).sum()) * cell_km2, 2),
                        "final": round(float(final.sum()) * cell_km2, 2)},
         "tr55_cover_groups": TR55_COVER,
     }

@@ -1,13 +1,13 @@
 {
   "stage": "landcover",
-  "timestamp_utc": "2026-12-24T07:48:18+00:00",
+  "timestamp_utc": "2026-12-24T10:38:27+00:00",
   "git": {
-    "commit": "ce85e6b6d21df508d7c21acd9e19871222567d25",
+    "commit": "3cbebbd183faf199cc7ad47d3c017ddcd239d2a7",
     "uncommitted_changes": true
   },
   "config": {
     "path": "configs/mbo.yaml",
-    "sha256": "863aa86d5f5841dc5b93c526f5bec4a5459eaefafc0aa99b441a8a98380e9f86"
+    "sha256": "f91845618103cc58daaaf9a7c4049533172395ba2f0323d33aafbff60e78efa0"
   },
   "inputs": [
     {
@@ -40,7 +40,7 @@
   "outputs": [
     {
       "path": "data/processed/landcover/mask_final.tif",
-      "sha256": "320230d4aaee9ecc3d5aca9d3c2425a00fc71fc85c286d6e01cc70ace8f31f2d"
+      "sha256": "65f1949980d417bfd167b849d6edbbf8baa8aa3144a2155067628cf425f21eff"
     },
     {
       "path": "outputs/tables/landcover_change_km2.csv",
@@ -48,11 +48,11 @@
     },
     {
       "path": "outputs/tables/landcover_shares_by_unit.csv",
-      "sha256": "a120167d9ca6ecf5b582f61a1e01190090cdb06443c4bab583e02e3738035d7f"
+      "sha256": "db016df9d375c3f37f42b0ea73d7a51f190ac7425f17292cbc2dd0b40cccceb3"
     },
     {
       "path": "outputs/tables/landcover_summary.json",
-      "sha256": "a7a79d1050280779e914454d8c45d7883649a87ba3903d78528b1f63bfe4b19a"
+      "sha256": "a84b3191cece0c794145c6aa7d155d247e3ed0905d6968b72615005e80af8454"
     }
   ],
   "software": {
