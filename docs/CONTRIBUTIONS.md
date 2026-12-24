@@ -23,3 +23,5 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | FS-004 (part) | Earth Engine: owner checked her existing project; Claude ran the test, found the deprecated DEM asset and its replacement (D-015) | Chibugo + Claude | Chibugo | PAIR ticket |
 | FS-004 (part) | Earthdata account created and sign-in tested | Chibugo | Claude (guided) | Owner did all steps |
 | FS-005 (part) | `scripts/fs005_bbox_check.py`, map and summary; HYSOGs files organised | Claude | Chibugo (to judge the box) | PAIR ticket: owner decides the final box |
+| FS-005 | Final box chosen | Claude (proposal) | Chibugo approved | |
+| FS-010 | `gee/export_dem.py`, `src/floodsource/gee_utils.py`, `tests/test_gee_utils.py` | Claude | Chibugo (to review) | Two export bugs caught by value checks |

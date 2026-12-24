@@ -13,7 +13,7 @@ Estimates are owner hours (for [CLAUDE] tickets: owner review time).
 
 ## M1 — Terrain (target 27 Dec)
 
-- [ ] **FS-010 [CLAUDE]** `gee/export_dem.py` (GLO-30 + SRTM). *AC:* rasters in `data/raw/` with SOURCE.json. (0.3 h)
+- [x] **FS-010 [CLAUDE]** `gee/export_dem.py` (GLO-30 + SRTM). *AC:* rasters in `data/raw/` with SOURCE.json. (0.3 h)
 - [ ] **FS-011 [CLAUDE]** `terrain.py`: conditioning, D8, accumulation, streams, Strahler. *AC:* synthetic test passes; Mbo outputs produced. (1 h)
 - [ ] **FS-012 [PAIR]** Choose stream threshold (0.5/1/2 km²) and compare network with owner's SRTM paper (counts by order + overlay). *AC:* decision recorded with figure. (1.5 h)
 - [ ] **FS-013 [CLAUDE]** Outlets, sub-catchments, tidal/mangrove mask. *AC:* GeoPackage of sub-catchments; masked area reported. (1 h)

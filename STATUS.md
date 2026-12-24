@@ -7,14 +7,14 @@
 | Milestone | Target | Status |
 |---|---|---|
 | M0 Setup | 22 Dec | Done (24 Dec) |
-| M1 Terrain | 27 Dec | Not started |
+| M1 Terrain | 27 Dec | In progress (FS-010 done) |
 | M2 Land cover | 31 Dec | Not started |
 | M3 Soils, CN, rainfall, runoff | 4 Jan | Not started |
 | M4 Analysis and exposure | 7 Jan | Not started |
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-010 (DEM export) → FS-011 (terrain) → FS-012 (stream threshold, with owner)
+FS-011 (terrain) → FS-012 (stream threshold, with owner)
 
 ## Blockers
 None yet.
@@ -30,5 +30,6 @@ None yet.
 - 2026-12-24: FS-004 done. Owner created a NASA Earthdata account; sign-in worked on the ORNL DAAC direct-download link, which started downloading the HYSOGs250m bundle (~545 MB) to the owner's Downloads. To be moved to `data/raw/hysogs/` with SOURCE.json in FS-030.
 - 2026-12-24: HYSOGs250m bundle moved from Downloads to `data/raw/hysogs/`, unzipped, SOURCE.json with SHA-256 written (zip passed integrity test).
 - 2026-12-24: FS-005 check run. Proposed box `[8.08, 4.53, 8.35, 4.81]` (D-018), owner approved; written to the config. FS-005 done. M0 complete.
+- 2026-12-24: FS-010 done. `gee/export_dem.py` exports Copernicus GLO-30 (2024_1) heights + water mask and SRTM, 30 m, EPSG:32632, 1034 x 1001 cells, identical grids. Two bugs found and fixed before use: mosaic lost its grid so bilinear output was all zeros; water mask treated land (0) as no-data. Added a flat-DEM check. On land, GLO30 minus SRTM: median -2.06 m (5th-95th percentile -8.7 to 1.5 m); 11.6% of land below 5 m (GLO30).
 - `conda init zsh` not run yet (needed to type `conda activate floodsource` in a new Terminal). Owner to decide.
 - Git: FloodSource is its own repo. The portfolio repo ignores the working copy and links the public repo as a submodule under `published/floodsource`, like the STAC project.

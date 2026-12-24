@@ -1,0 +1,52 @@
+{
+  "stage": "export_dem",
+  "timestamp_utc": "2026-12-24T06:09:19+00:00",
+  "git": {
+    "commit": "902e461e289e506e5445f9e295d1654ba4217f8a",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "a923b5c40bd8c00b8ee3c2384432cba802afe14aac61a309e1e3c4fd68b1214f"
+  },
+  "inputs": [],
+  "parameters": {
+    "assets": {
+      "copernicus_glo30": "COPERNICUS/DEM/GLO30_2024_1",
+      "srtm_1arcsec": "USGS/SRTMGL1_003"
+    },
+    "scale_m": 30.0,
+    "bbox": [
+      8.08,
+      4.53,
+      8.35,
+      4.81
+    ],
+    "crs": "EPSG:32632"
+  },
+  "outputs": [
+    {
+      "path": "data/raw/dem/copernicus_glo30.tif",
+      "sha256": "b1d82566dec22298bf3f925b4c3ff0853cc3e8f7e2286b72388e03b1aaf73824"
+    },
+    {
+      "path": "data/raw/dem/copernicus_glo30_wbm.tif",
+      "sha256": "b44045033dac68963cc46dfbe5129923ca96ed1b314c4843bd99a4fc5f03fd3b"
+    },
+    {
+      "path": "data/raw/dem/srtm_1arcsec.tif",
+      "sha256": "8e6980cc175af03edef6504c1ac4ffdcd70a5da6d1348ffaa11f8b62dc96791f"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}
