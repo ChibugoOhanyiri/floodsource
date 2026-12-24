@@ -27,3 +27,4 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | FS-010 | `gee/export_dem.py`, `src/floodsource/gee_utils.py`, `tests/test_gee_utils.py` | Claude | Chibugo (to review) | Two export bugs caught by value checks |
 | FS-011 | `src/floodsource/terrain.py`, `tests/test_terrain.py` | Claude | Chibugo (to review) | |
 | FS-012 | Threshold comparison and paper replication scripts, stream links, single-processor fix (D-019 to D-021) | Claude | Chibugo (delegated the choice) | PAIR ticket; owner asked Claude to proceed |
+| FS-013 | `src/floodsource/catchments.py`, `gee/export_jrc.py`, option comparison and map scripts, Strahler last-cell fix, tests | Claude | Chibugo (to review) | D-022 to D-024 |

@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-013 (sub-catchments, mask) → FS-014 (HAND) → FS-015 (morphometry)
+FS-014 (HAND) → FS-015 (morphometry) → FS-016 (visual check with owner)
 
 ## Blockers
 None yet.
