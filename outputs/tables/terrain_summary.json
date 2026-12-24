@@ -1,0 +1,24 @@
+{
+  "conditioning": "breach_least_cost",
+  "cell_size_m": 30.0,
+  "stream_threshold_km2": 1.0,
+  "stream_threshold_cells": 1112,
+  "streams_by_strahler_order": {
+    "1": {
+      "cells": 8884,
+      "approx_length_km": 266.5
+    },
+    "2": {
+      "cells": 3587,
+      "approx_length_km": 107.6
+    },
+    "3": {
+      "cells": 1233,
+      "approx_length_km": 37.0
+    },
+    "4": {
+      "cells": 328,
+      "approx_length_km": 9.8
+    }
+  }
+}

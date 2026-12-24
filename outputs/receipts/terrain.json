@@ -1,0 +1,69 @@
+{
+  "stage": "terrain",
+  "timestamp_utc": "2026-12-24T06:12:35+00:00",
+  "git": {
+    "commit": "4282d840afea67852134be3321870e38bd04e034",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "a923b5c40bd8c00b8ee3c2384432cba802afe14aac61a309e1e3c4fd68b1214f"
+  },
+  "inputs": [
+    {
+      "path": "data/raw/dem/copernicus_glo30.tif",
+      "sha256": "b1d82566dec22298bf3f925b4c3ff0853cc3e8f7e2286b72388e03b1aaf73824"
+    },
+    {
+      "path": "data/raw/dem/copernicus_glo30_wbm.tif",
+      "sha256": "b44045033dac68963cc46dfbe5129923ca96ed1b314c4843bd99a4fc5f03fd3b"
+    }
+  ],
+  "parameters": {
+    "conditioning": "breach_least_cost",
+    "cell_size_m": 30.0,
+    "stream_threshold_km2": 1.0,
+    "stream_threshold_cells": 1112
+  },
+  "outputs": [
+    {
+      "path": "data/processed/terrain/dem_land.tif",
+      "sha256": "02483917ace5bdd9c7c17f17546b6892d930c35ea9a378ad603aec2beb4ec4cd"
+    },
+    {
+      "path": "data/processed/terrain/dem_conditioned.tif",
+      "sha256": "c76f63bfe673789c6deaf670a0238eb96792f47dd32dfd67b9539f678df2bd5d"
+    },
+    {
+      "path": "data/processed/terrain/d8_pointer.tif",
+      "sha256": "29fd5baf4aa2899e5f17556fb710f52a21d38db7ca41d8935f2711cf06d13734"
+    },
+    {
+      "path": "data/processed/terrain/flow_accum_cells.tif",
+      "sha256": "ce0cd2eb859389b87e8b5696e8aa15df89aa1eaa4cce81e2fe88cb03e24f52d1"
+    },
+    {
+      "path": "data/processed/terrain/streams.tif",
+      "sha256": "5188ebff8d58e53c11788296e1966f37419f169f54effdb6651f0ce7cc894936"
+    },
+    {
+      "path": "data/processed/terrain/strahler.tif",
+      "sha256": "99825dc492d03bcb79fee1cc2d2942ef3b9511e1ad5aaed2275b606fc6234a33"
+    },
+    {
+      "path": "outputs/tables/terrain_summary.json",
+      "sha256": "b3a922c92e408d369249f21ee62d271275641098867054239bf372e2030fdb01"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

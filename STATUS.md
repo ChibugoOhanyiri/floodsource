@@ -7,14 +7,14 @@
 | Milestone | Target | Status |
 |---|---|---|
 | M0 Setup | 22 Dec | Done (24 Dec) |
-| M1 Terrain | 27 Dec | In progress (FS-010 done) |
+| M1 Terrain | 27 Dec | In progress (FS-010, FS-011 done) |
 | M2 Land cover | 31 Dec | Not started |
 | M3 Soils, CN, rainfall, runoff | 4 Jan | Not started |
 | M4 Analysis and exposure | 7 Jan | Not started |
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-011 (terrain) → FS-012 (stream threshold, with owner)
+FS-012 (stream threshold + comparison with owner's paper) → FS-013 (sub-catchments, mask) → FS-014 (HAND) → FS-015 (morphometry)
 
 ## Blockers
 None yet.
@@ -31,5 +31,9 @@ None yet.
 - 2026-12-24: HYSOGs250m bundle moved from Downloads to `data/raw/hysogs/`, unzipped, SOURCE.json with SHA-256 written (zip passed integrity test).
 - 2026-12-24: FS-005 check run. Proposed box `[8.08, 4.53, 8.35, 4.81]` (D-018), owner approved; written to the config. FS-005 done. M0 complete.
 - 2026-12-24: FS-010 done. `gee/export_dem.py` exports Copernicus GLO-30 (2024_1) heights + water mask and SRTM, 30 m, EPSG:32632, 1034 x 1001 cells, identical grids. Two bugs found and fixed before use: mosaic lost its grid so bilinear output was all zeros; water mask treated land (0) as no-data. Added a flat-DEM check. On land, GLO30 minus SRTM: median -2.06 m (5th-95th percentile -8.7 to 1.5 m); 11.6% of land below 5 m (GLO30).
+- 2026-12-24: FS-011 done. `terrain.py` + 6 synthetic tests. Mbo run (1 km², breach): stream length by Strahler order (cells x 30 m, approximate) 1: 271.6 km, 2: 105.6 km, 3: 37.0 km, 4: 9.8 km (whole study box, `outputs/tables/terrain_summary.json`).
+  - Known WhiteboxTools quirk: the outlet cell of a stream is reported one Strahler order higher (seen on a synthetic single channel). One cell per outlet; mention when comparing counts by order (FS-012).
+  - One unexplained WhiteboxTools failure (fill returned 0 but wrote no file) in one test run; not reproduced in 60 direct runs or 15 test runs. Errors now include WhiteboxTools messages.
+  - For FS-016 visual check: straight parallel streams on flat land north-east of the estuary (likely flat-area artefact; FS-013 mask should remove most); long east-west stripes in the DEM in the southern band (beach ridges or DEM artefact: not yet known).
 - `conda init zsh` not run yet (needed to type `conda activate floodsource` in a new Terminal). Owner to decide.
 - Git: FloodSource is its own repo. The portfolio repo ignores the working copy and links the public repo as a submodule under `published/floodsource`, like the STAC project.
