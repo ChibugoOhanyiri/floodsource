@@ -1,0 +1,69 @@
+{
+  "stage": "landcover",
+  "timestamp_utc": "2026-12-24T07:48:18+00:00",
+  "git": {
+    "commit": "ce85e6b6d21df508d7c21acd9e19871222567d25",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "863aa86d5f5841dc5b93c526f5bec4a5459eaefafc0aa99b441a8a98380e9f86"
+  },
+  "inputs": [
+    {
+      "path": "data/raw/dynamicworld/dw_2016_18_label.tif",
+      "sha256": "6fb45bc1b8fafabc7b233e34e7c2d8ff41756011801a15b2e7eb961e0d221fd7"
+    },
+    {
+      "path": "data/raw/dynamicworld/dw_2023_25_label.tif",
+      "sha256": "2fd8cb9fe6d62d5f0c632a16d619081ac7b79007258a5730183cfeccb55f3fe0"
+    },
+    {
+      "path": "data/processed/terrain/analysis_area.tif",
+      "sha256": "89722f3ee076dcfa6d88421f9176cb742c83a974386709dc6042e97432f80bf8"
+    },
+    {
+      "path": "data/processed/terrain/subcatchments.tif",
+      "sha256": "77ecb4f5ad37e178c274d2e7259dd214641391e8c258e2e07c945a56045b7a2f"
+    },
+    {
+      "path": "data/processed/terrain/mask_water.tif",
+      "sha256": "3bbe781f1c6918deecd6d7820dc72544595c681b1a6d2dd5c42bf25fbcaca372"
+    }
+  ],
+  "parameters": {
+    "mask_classes_both_periods": [
+      "water",
+      "flooded_vegetation"
+    ]
+  },
+  "outputs": [
+    {
+      "path": "data/processed/landcover/mask_final.tif",
+      "sha256": "320230d4aaee9ecc3d5aca9d3c2425a00fc71fc85c286d6e01cc70ace8f31f2d"
+    },
+    {
+      "path": "outputs/tables/landcover_change_km2.csv",
+      "sha256": "356104c9abeaeb8588e390b810fbd0f99b3f75f5da73b7986eda7b318b06e852"
+    },
+    {
+      "path": "outputs/tables/landcover_shares_by_unit.csv",
+      "sha256": "a120167d9ca6ecf5b582f61a1e01190090cdb06443c4bab583e02e3738035d7f"
+    },
+    {
+      "path": "outputs/tables/landcover_summary.json",
+      "sha256": "a7a79d1050280779e914454d8c45d7883649a87ba3903d78528b1f63bfe4b19a"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

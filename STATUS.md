@@ -14,12 +14,13 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-021 (land-cover reclassification + change table) → FS-022 (sample points for accuracy check).
+FS-022 (sample points for accuracy check).
 
 ## Blockers
 None.
 
 ## Waiting on owner
+- D-031 (in FS-031): curve number for flooded vegetation; recommendation = same as woods.
 - FS-015: review the morphometric ranking directions and whether to drop Rf (D-026).
 - Owner tickets (FS-023, FS-024, FS-031, FS-032, FS-034, FS-035, FS-042): owner asked Claude to start them; Claude asked her to confirm (owner-written rule, CLAUDE.md).
 
@@ -53,3 +54,4 @@ None.
 - 2026-12-24: FS-041 done. WorldPop 2026 (native grid and a people-preserving 30 m grid; totals agree within 0.03%) and Open Buildings v3 centroids (51,233 in the box; 39,118 with confidence ≥ 0.75) in `data/raw/exposure/`. Two bugs caught before use: the first WorldPop image picked was another country's; the sea fill value (-99999) was not tagged as no data. Ready for the owner's FS-042.
 - 2026-12-24: D-027 decided (owner delegated): land-cover periods 2016–18 and 2023–25, two dry seasons pooled each; every analysis-area cell has ≥ 3 clear days in both. WorldPop moved to 2024 (303,513 people in the study box). FS-020 done. Flooded vegetation falls 21.3% → 5.1% and trees rise 70.3% → 86.7%: possibly classifier inconsistency, to be tested by the accuracy assessment.
 - 2026-12-24: FS-016 done: owner reviewed the three maps, no changes requested; flags kept as limitations (D-030). M1 complete.
+- 2026-12-24: FS-021 done. Change table and class shares per unit (`outputs/tables/landcover_*`); final water mask 21.57 km² of the analysis area. Built-up 15.2 → 19.8 km². 55.8 km² flooded vegetation → trees looks like classifier inconsistency; recommendation in D-031.

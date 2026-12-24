@@ -36,3 +36,4 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | FS-041 | `gee/export_worldpop_buildings.py`, `src/floodsource/population.py`, `tests/test_population.py` | Claude | Chibugo (to review) | JRC part done earlier (FS-013) |
 | FS-020 | Pooled-period export, config change (D-027 option chosen on data quality) | Claude | Chibugo (delegated the choice) | |
 | FS-016 | Visual check of terrain maps | Chibugo (review) + Claude (maps, flags) | — | Owner requested no changes (D-030) |
+| FS-021 | `src/floodsource/landcover.py`, `tests/test_landcover.py`; flagged the flooded-vegetation flip (D-031) | Claude | Chibugo (to review) | No CN values set (owner's FS-031/032) |

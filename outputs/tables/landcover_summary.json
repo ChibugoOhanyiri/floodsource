@@ -1,0 +1,45 @@
+{
+  "periods": [
+    "2016-18",
+    "2023-25"
+  ],
+  "analysis_area_km2": 350.2,
+  "class_km2": {
+    "2016-18": {
+      "water": 11.52,
+      "trees": 246.11,
+      "flooded_vegetation": 74.72,
+      "crops": 0.01,
+      "shrub_and_scrub": 2.4,
+      "built": 15.19,
+      "bare": 0.25
+    },
+    "2023-25": {
+      "water": 3.98,
+      "trees": 303.71,
+      "grass": 0.0,
+      "flooded_vegetation": 17.78,
+      "crops": 0.09,
+      "shrub_and_scrub": 4.83,
+      "built": 19.8,
+      "bare": 0.02
+    }
+  },
+  "unchanged_share": 0.775,
+  "masked_km2": {
+    "jrc": 0.11,
+    "dynamic_world_both_periods": 21.57,
+    "final": 21.57
+  },
+  "tr55_cover_groups": {
+    "trees": "Woods, good condition",
+    "shrub_and_scrub": "Brush, fair",
+    "grass": "Pasture/grassland, fair",
+    "crops": "Row crops, straight row, good",
+    "built": "Urban, 65% impervious",
+    "bare": "Newly graded / bare soil",
+    "flooded_vegetation": "undecided (masked or CN 98)",
+    "water": "water (CN 98 or masked)",
+    "snow_and_ice": "not present"
+  }
+}
