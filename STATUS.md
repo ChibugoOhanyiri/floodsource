@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-030 (soils) and FS-033 (rainfall series) while D-027 is decided → FS-016 (visual check with owner) → FS-020 finish
+FS-033 (rainfall series) while D-027 is decided → FS-016 (visual check with owner) → FS-020 finish
 
 ## Blockers
 - Land cover (FS-020 to FS-023): the 2025/26 season is too cloudy for Dynamic World. Owner to choose the periods (D-027).
@@ -49,3 +49,4 @@ FS-030 (soils) and FS-033 (rainfall series) while D-027 is decided → FS-016 (v
 - 2026-12-24: FS-014 done. HAND for all 350.0 km² of analysis land (`outputs/tables/hand_summary.json`, map `outputs/maps/fs014_hand.png`): HAND ≤ 2 m on 54.3 km² (15.5%), ≤ 5 m on 141.9 km² (40.6%); median 6.21 m. WhiteboxTools `ElevationAboveStream` left 10.1 km² of coastal land without HAND, so HAND is computed from our own flow directions with a coast rule (D-025). The southern east-west stripes also show in HAND: check in FS-016.
 - 2026-12-24: FS-015 done. Morphometry for 19 sub-catchments (`outputs/tables/morphometry.csv`, map `outputs/maps/fs015_morphometry.png`). Compound priority top 5: basins 21, 32, 28, 40, 34. Elongation ratio and form factor are the same measure in disguise (D-026); without form factor the top 5 is 21, 40, 35, 32, 28.
 - 2026-12-24: FS-020 export script built and run (grids match the DEM). Found 2025/26 has no cloud-free Dynamic World data over 84.2% of the analysis area; options measured in `outputs/tables/fs020_dw_coverage_options.csv` (D-027, owner to decide). FS-020 not closed.
+- 2026-12-24: FS-030 done. Soil groups on the 30 m grid (`data/processed/soils/`, `outputs/tables/soils_summary.json`): only C and D soils over the analysis area; group D 65.1% with the undrained rule, 35.9% if drained. Gaps (1.74%) filled from the nearest cell (D-028).

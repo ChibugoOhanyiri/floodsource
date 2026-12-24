@@ -31,7 +31,7 @@ Estimates are owner hours (for [CLAUDE] tickets: owner review time).
 
 ## M3 — Soils, CN, rainfall, runoff (target 4 Jan)
 
-- [ ] **FS-030 [CLAUDE]** `soils.py`: HYSOGs clip, resample, dual-group rule. (0.5 h)
+- [x] **FS-030 [CLAUDE]** `soils.py`: HYSOGs clip, resample, dual-group rule. (0.5 h)
 - [ ] **FS-031 [CHIBUGO]** Verify CN lookup table against TR-55; record in DECISIONS. (1 h)
 - [ ] **FS-032 [CHIBUGO]** `cn.py`: CN raster from groups × HSG, AMC conversions, area-weighted CN̄ + tests. *AC:* tests with hand-calculated values. (3 h)
 - [ ] **FS-033 [CLAUDE]** `gee/export_rainfall.py`: catchment-mean daily CHIRPS and IMERG series. (0.5 h)

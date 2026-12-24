@@ -35,7 +35,7 @@ Compound ranking: rank each parameter across sub-catchments. Linear/relief param
 
 ## 4. Hydrologic soil groups  [CLAUDE]
 
-HYSOGs250m (Ross et al., 2018). Dual groups (A/D, B/D, C/D, D/D): use the undrained group (D) as default; test drained group in a sensitivity note if time allows. Resample to 30 m with nearest neighbour.
+HYSOGs250m (Ross et al., 2018). Dual groups (A/D, B/D, C/D, D/D): use the undrained group (D) as default; test drained group in a sensitivity note if time allows. Resample to 30 m with nearest neighbour. Codes (from the R script shipped with the data): 1–4 = A–D; 11–14 = A/D, B/D, C/D, D/D. Land cells with no HYSOGs value take the nearest cell's code (D-028).
 
 ## 5. Curve numbers  [CHIBUGO writes the CN raster function]
 

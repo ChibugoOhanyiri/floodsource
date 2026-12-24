@@ -31,3 +31,4 @@ Honest record of who did what. Updated after every ticket. Reviewers may read th
 | FS-014 | `src/floodsource/hand.py`, `tests/test_hand.py`, `scripts/fs014_map.py`; found and fixed the coastal no-HAND gap (D-025) | Claude | Chibugo (to review) | |
 | FS-015 | `src/floodsource/morphometry.py`, `tests/test_morphometry.py`, `scripts/fs015_map.py`; Re/Rf duplication check (D-026) | Claude | Chibugo (to review ranking directions) | |
 | FS-020 (part) | `gee/export_dynamicworld.py`, `scripts/fs020_coverage_options.py`; found the 2025/26 cloud gap (D-027) | Claude | Chibugo (to decide periods) | Not closed |
+| FS-030 | `src/floodsource/soils.py`, `tests/test_soils.py`; gap fill and dual-rule effect (D-028) | Claude | Chibugo (to review) | |
