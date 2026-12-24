@@ -62,7 +62,7 @@ floodsource/
 |---|---|---|
 | `terrain` | DEM | conditioned DEM, flow dir, flow acc, streams, Strahler, sub-catchments (GeoPackage), mask, HAND |
 | `morphometry` | streams, sub-catchments, DEM | `morphometry.csv`, compound ranks |
-| `landcover` | DW composites | CN-group rasters 2016/17 and 2025/26, change matrix |
+| `landcover` | DW composites | CN-group rasters 2016–18 and 2023–25, change matrix |
 | `accuracy` | owner's labelled points (CSV) | confusion matrices, metrics JSON |
 | `soils` | HYSOGs | HSG raster aligned to DEM grid |
 | `cn` | CN groups, HSG, lookup table | CN rasters (AMC I/II/III, both years), sub-catchment CN̄ |

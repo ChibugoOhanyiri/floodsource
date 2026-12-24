@@ -19,11 +19,11 @@ Estimates are owner hours (for [CLAUDE] tickets: owner review time).
 - [x] **FS-013 [CLAUDE]** Outlets, sub-catchments, tidal/mangrove mask. *AC:* GeoPackage of sub-catchments; masked area reported. (1 h)
 - [x] **FS-014 [CLAUDE]** HAND (`ElevationAboveStream`). *AC:* HAND raster; synthetic test with known values. (0.5 h)
 - [x] **FS-015 [CLAUDE]** `morphometry.py` + compound ranking. *AC:* CSV; unit tests on a known polygon. Owner reviews ranking directions. (1 h)
-- [ ] **FS-016 [PAIR]** Visual quality check of streams and basins in flat zones; apply pivot if needed. *AC:* notes + screenshots in DECISIONS. (1 h)
+- [x] **FS-016 [PAIR]** Visual quality check of streams and basins in flat zones; apply pivot if needed. *AC:* notes + screenshots in DECISIONS. (1 h)
 
 ## M2 — Land cover (target 31 Dec)
 
-- [ ] **FS-020 [CLAUDE]** `gee/export_dynamicworld.py` dry-season mode composites + valid-observation counts. *AC:* two rasters + count rasters. (0.3 h)
+- [x] **FS-020 [CLAUDE]** `gee/export_dynamicworld.py` dry-season mode composites + valid-observation counts. *AC:* two rasters + count rasters. (0.3 h)
 - [ ] **FS-021 [CLAUDE]** `landcover.py` reclassification + change matrix. *AC:* change table (km²). (0.5 h)
 - [ ] **FS-022 [CLAUDE]** Generate stratified random sample points (~100/year, ≥10/class) as CSV/KML for labelling. (0.3 h)
 - [ ] **FS-023 [CHIBUGO]** Label sample points in Google Earth historical imagery. *AC:* labelled CSVs. (4–5 h)

@@ -59,7 +59,7 @@ Mbo is the first case study.
 ## 6. Deliverables
 
 1. GitHub repository `floodsource` with code, tests, configs, README, docs.
-2. Maps (PNG + COG): catchments and streams; land cover 2016/17 vs 2025/26; CN change; runoff hotspots; HAND with exposure.
+2. Maps (PNG + COG): catchments and streams; land cover 2016–18 vs 2023–25; CN change; runoff hotspots; HAND with exposure.
 3. Results table (`outputs/tables/subcatchment_results.csv`) and uncertainty table.
 4. Research report (`REPORT.md`, 5–8 pages).
 5. STAC catalogue of output rasters.
@@ -72,7 +72,7 @@ Mbo is the first case study.
 |---|---|---|
 | M0 | Repo, environment, config, data access working | 22 Dec |
 | M1 | Terrain: catchments, streams, morphometry, HAND | 27 Dec |
-| M2 | Land cover 2016/17 and 2025/26 + owner accuracy assessment | 31 Dec |
+| M2 | Land cover 2016–18 and 2023–25 + owner accuracy assessment | 31 Dec |
 | M3 | Soils, CN maps, design storms, runoff runs | 4 Jan |
 | M4 | Uncertainty analysis, rankings, exposure | 7 Jan |
 | M5 | Report, maps, STAC, web map, release, clean-clone check | 10 Jan |
@@ -83,11 +83,11 @@ Mbo is the first case study.
 |---|---|---|
 | DEM flow paths unreliable in flat coastal/mangrove land | Streams run parallel, loop, or cross the estuary | Mask tidal/mangrove zone (JRC water + Dynamic World flooded vegetation); analyse only inland sub-catchments; record in DECISIONS |
 | Too few sub-catchments to rank meaningfully | < 6 sub-catchments after masking | Use stream-order-2 sub-catchments or a fixed flow-accumulation threshold |
-| Cloud gaps in 2016/17 Dynamic World | > 20% of area without valid label in dry-season composite | Widen window to Nov 2016–Mar 2018, or move baseline to 2018 |
+| Cloud gaps in Dynamic World | > 20% of area with fewer than 3 clear days | Happened (2025/26: 98%); resolved by pooling two dry seasons per period (D-027) |
 | Owner accuracy assessment shows poor land cover (< 70% OA) | Confusion matrix | Merge confused classes into CN-relevant groups; report it honestly |
 | HYSOGs download blocked or slow | Earthdata access fails | Derive HSG from SoilGrids texture using the HYSOGs rules; record in DECISIONS |
 | Time overrun | M3 not done by 5 Jan | Drop IMERG comparison and web map; keep core runoff + exposure + report |
-| WorldPop year mismatch | Resolved (D-010, D-014): R2025A has a 2026 layer | If R2025A fails, use latest available year; state it; exposure is relative screening |
+| WorldPop year mismatch | Resolved (D-010, D-027): R2025A 2024 layer, middle of the 2023–25 period | If R2025A fails, use latest available year; state it; exposure is relative screening |
 
 ## 9. Definition of done (project)
 

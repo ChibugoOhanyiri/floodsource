@@ -63,22 +63,23 @@ Written with Claude on 2026-12-20 from the plan docs and standard sources. Simpl
 
 The years, the 72 runs and the formulas were already in the plan docs (PRD, METHODS, RESEARCH_DESIGN). The formulas are standard ones from the US Department of Agriculture runoff manuals (TR-55, National Engineering Handbook Part 630) and the textbook Applied Hydrology (Chow, Maidment and Mays, 1988). Claude checked the arithmetic in the worked examples (correct) and spotted problems in the plan. The "whys" below are general knowledge of these methods. References still need checking line by line before they go in the report.
 
-### Why the 2016/17 and 2025/26 dry seasons?
+### Why the 2016–18 and 2023–25 dry seasons?
 
 Two photos of the same place, "before" and "after", to see what changed.
 
-- 2016/17 (before, 1 Nov 2016 – 31 Mar 2017): Dynamic World starts mid-2015, so this is about the earliest usable dry season. Its data is thin (only one Sentinel-2 satellite until March 2017), so D-011 lets us move it later if needed.
-- 2025/26 (after, 1 Nov 2025 – 31 Mar 2026): the most recent complete dry season (D-014).
+- The plan was one season each: 2016/17 and 2025/26. But clouds spoiled it. In 2025/26, 84% of the area had not one cloud-free satellite picture (D-027). Even 2016/17 had too few clear days in parts.
+- So each "photo" now combines two dry seasons: before = 2016/17 + 2017/18 ("2016–18"), after = 2023/24 + 2024/25 ("2023–25"). Then every spot has at least 3 clear days in both (usually 6).
+- The periods were chosen by data quality and time gap, not by how much change they show. Choosing years to get a bigger change would be cherry-picking.
 - Dry season only: clouds hide the ground in the rainy season.
-- Nine years apart: long enough for real change (new houses, cleared farms) to show.
+- About seven years apart: long enough for real change (new houses, cleared farms) to show.
 - Same map product both years: otherwise you can't tell real change from two mapmakers disagreeing.
-- People and buildings: WorldPop uses its 2026 layer to match. Google Open Buildings is a snapshot from about 2023, so it may miss the newest buildings.
+- People and buildings: WorldPop uses its 2024 layer, the middle of the after period. Google Open Buildings is a snapshot from about 2023, so it may miss the newest buildings.
 
 ### Why 72 runs?
 
 We are unsure of some things, so we try every combination and see if the answer holds up.
 
-- Land-cover period: 2016/17, 2025/26 (the question itself)
+- Land-cover period: 2016–18, 2023–25 (the question itself)
 - Storm size: 2-, 10-, 25-year (small, medium, big)
 - λ: 0.20, 0.05 (scientists disagree)
 - Ground wetness (AMC): dry, normal, wet (a scenario, D-009)

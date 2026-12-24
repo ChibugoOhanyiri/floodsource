@@ -29,7 +29,7 @@ Compound ranking: rank each parameter across sub-catchments. Linear/relief param
 
 ## 3. Land cover  [CLAUDE exports; CHIBUGO assesses]
 
-- Dynamic World V1, dry-season composites (1 Nov – 31 Mar) for 2016/17 (1 Nov 2016 – 31 Mar 2017) and 2025/26 (1 Nov 2025 – 31 Mar 2026). Per pixel: mode of `label` over clear observations. Record valid-observation counts.
+- Dynamic World V1, dry-season composites (1 Nov – 31 Mar) for two periods, each pooling two dry seasons (D-027): 2016–18 (1 Nov 2016 – 31 Mar 2017 and 1 Nov 2017 – 31 Mar 2018) and 2023–25 (1 Nov 2023 – 31 Mar 2024 and 1 Nov 2024 – 31 Mar 2025). Images from the same day are merged first (daily mosaics). Per pixel: mode of `label` over clear days at 10 m, then majority to 30 m. Every analysis-area cell has at least 3 clear days in both periods (median 6). Record valid-observation counts.
 - Reclassify to CN groups (see table in §5).
 - **Accuracy assessment [CHIBUGO]:** stratified random sample, ~100 points per year (minimum 10 per class), labelled by the owner using high-resolution imagery (Google Earth historical imagery) for the matching season. Confusion matrix, overall accuracy, producer's and user's accuracy, Cohen's Kappa. Report honestly.
 
@@ -85,7 +85,7 @@ Compute Q per pixel, then area-average per sub-catchment (do not compute Q from 
 - HAND (height above nearest drainage) = a cell's height minus the height of the first drainage cell its water reaches. Computed in `hand.py` from the conditioned DEM and the project's own D8 flow directions (the same ones used for streams and sub-catchments). Drainage = streams (1 km² threshold) plus open water (DEM water-body mask ocean/lake/river, JRC occurrence > 50%). Land cells on the edge of masked water have no D8 direction; if they touch open water they drain into the lowest touching drainage cell (D-025). Negative values (land lower than the water beside it) are set to 0.
 - Low-lying ground: HAND ≤ 2 m and HAND ≤ 5 m (two thresholds).
 - Downstream zone of a sub-catchment: stream cells and their HAND-defined low ground from the sub-catchment outlet to the coast/estuary, following the flow network. (Simpler fallback: low ground within the sub-catchment and the next downstream sub-catchment; record which.)
-- Exposure: sum of WorldPop population and count of Google Open Buildings (centroid inside, confidence ≥ 0.75) within low ground, per sub-catchment, per threshold, per land-cover year (population on the 30 m grid as people per m² × 900 m², so totals are kept: 315,781 vs 315,891 people over the study box, 0.03% apart, `outputs/tables/exposure_layers_summary.json`; buildings saved at all confidence levels as centroid points, threshold applied in `exposure.py`; buildings and population are fixed layers: WorldPop R2025A 2026 layer, Google Open Buildings v3 ~2023 snapshot; report both years).
+- Exposure: sum of WorldPop population and count of Google Open Buildings (centroid inside, confidence ≥ 0.75) within low ground, per sub-catchment, per threshold, per land-cover year (population on the 30 m grid as people per m² × 900 m², so totals are kept: 303,513 vs 303,635 people over the study box in 2024, 0.04% apart, `outputs/tables/exposure_layers_summary.json`; buildings saved at all confidence levels as centroid points, threshold applied in `exposure.py`; buildings and population are fixed layers: WorldPop R2025A 2024 layer (D-027), Google Open Buildings v3 ~2023 snapshot; report both years).
 
 ## 9. Optional — satellite check  [PAIR, only if time]
 
@@ -95,6 +95,6 @@ Find the highest CHIRPS daily rainfall date with a Sentinel-1 acquisition over M
 
 For each sub-catchment and run: Q (mm), V (m³). Summaries:
 - Land-cover effect distribution (across storms, λ, AMC, rainfall source).
-- Method spread (λ, rainfall source) for 2025/26 land cover; AMC scenarios reported separately.
+- Method spread (λ, rainfall source) for 2023–25 land cover; AMC scenarios reported separately.
 - Top-3 / top-5 frequency per sub-catchment across all runs.
 - Spearman rank correlation matrix between runs; between morphometric and runoff rankings.

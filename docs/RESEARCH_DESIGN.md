@@ -2,12 +2,12 @@
 
 ## 1. Research question
 
-> Which sub-catchments draining Mbo generate the most flood-producing runoff under 2-, 10- and 25-year storms, how did land-cover change between the 2016/17 and 2025/26 dry seasons alter this, how robust is the ranking to method uncertainty, and how many people and buildings lie on low-lying ground downstream of the highest-runoff sub-catchments?
+> Which sub-catchments draining Mbo generate the most flood-producing runoff under 2-, 10- and 25-year storms, how did land-cover change between the 2016–18 and 2023–25 dry seasons alter this, how robust is the ranking to method uncertainty, and how many people and buildings lie on low-lying ground downstream of the highest-runoff sub-catchments?
 
 ## 2. Hypotheses (each can be supported or rejected; both are findings)
 
 - **H1 — Concentration.** A small number of sub-catchments generate most of the flood-producing runoff.
-- **H2 — Land-cover effect vs method uncertainty.** Land-cover change between 2016/17 and 2025/26 increased storm runoff, but the effect may be smaller than the spread caused by method uncertainty (the initial abstraction ratio λ and the rainfall source). Antecedent moisture (AMC) is reported separately as a dry/normal/wet scenario, not as method uncertainty (D-009).
+- **H2 — Land-cover effect vs method uncertainty.** Land-cover change between 2016–18 and 2023–25 increased storm runoff, but the effect may be smaller than the spread caused by method uncertainty (the initial abstraction ratio λ and the rainfall source). Antecedent moisture (AMC) is reported separately as a dry/normal/wet scenario, not as method uncertainty (D-009).
 - **H3 — Exposure.** A substantial share of people and buildings in the study catchments sit on low-HAND ground downstream of the top-ranked runoff sub-catchments.
 - **H4 — Agreement.** The runoff ranking and the morphometric ranking agree only partly.
 
@@ -38,7 +38,7 @@ Full factorial runoff runs per sub-catchment:
 
 | Factor | Levels |
 |---|---|
-| Land cover (dry season) | 2016/17, 2025/26 |
+| Land cover (dry seasons) | 2016–18, 2023–25 |
 | Design storm | 2-, 10-, 25-year 24 h (daily) rainfall |
 | Initial abstraction ratio λ | 0.20, 0.05 (with S conversion; see METHODS) |
 | Antecedent moisture (scenario, not uncertainty) | AMC I (dry), II (normal), III (wet) |
@@ -46,7 +46,7 @@ Full factorial runoff runs per sub-catchment:
 
 2 × 3 × 2 × 3 × 2 = 72 runs per sub-catchment.
 
-- **Land-cover effect** = Q(2025/26) − Q(2016/17), all other factors held fixed. Report as mm and %.
+- **Land-cover effect** = Q(2023–25) − Q(2016–18), all other factors held fixed. Report as mm and %.
 - **Method uncertainty** = range of Q when only λ or rainfall source changes, land cover fixed.
 - **Moisture scenario** = Q under AMC I, II, III, reported separately (D-009).
 - **Ranking robustness** = how often each sub-catchment is in the top 3 / top 5 across all runs; Spearman rank correlation between runs. λ and AMC mainly scale runoff and barely change ranks; robustness is tested mainly by rainfall source and land-cover year (D-008). Say so in the results.
@@ -61,8 +61,10 @@ Full factorial runoff runs per sub-catchment:
 - Input resolutions are coarse: soils 250 m, CHIRPS ~5 km, IMERG ~10 km.
 - Mapping Dynamic World classes to curve numbers involves judgement; all choices documented.
 - Design storms use daily totals as a proxy for 24-hour storms.
-- WorldPop is modelled population, not a census; the 2026 layer is a model estimate, not a count.
-- Google Open Buildings v3 is a snapshot from about 2023, so it is about three years older than the 2025/26 land cover and may miss newer or small buildings.
+- WorldPop is modelled population, not a census; the 2024 layer is a model estimate, not a count.
+- Google Open Buildings v3 is a snapshot from about 2023 and may miss newer or small buildings.
+- Each land-cover period pools two dry seasons because single recent seasons are too cloudy for Dynamic World (D-027); change is between two two-season periods, not two single years.
+- Dynamic World shows a large shift from flooded vegetation (21.3% of the analysis area in 2016–18) to trees (86.7% in 2023–25, from 70.3%). In mangrove and swamp forest this may be classifier inconsistency rather than real change; the accuracy assessment tests it. Cropland is almost absent in Dynamic World although the area is farmed.
 - Exposure screening identifies people and buildings on low ground near streams; it does not establish that they flooded or will flood.
 
 ## 8. Vocabulary (use consistently)

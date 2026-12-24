@@ -25,9 +25,10 @@ def test_mbo_config_loads():
     cfg = load_config(MBO)
     assert cfg.site.name == "mbo"
     assert cfg.site.crs == "EPSG:32632"
-    assert str(cfg.landcover.recent_window[0]) == "2025-11-01"
+    assert str(cfg.landcover.recent.windows[0][0]) == "2023-11-01"
+    assert cfg.landcover.baseline.name == "2016-18"
     assert cfg.curve_number.lambdas == [0.20, 0.05]
-    assert cfg.exposure.population_year == 2026
+    assert cfg.exposure.population_year == 2024
 
 
 def test_synthetic_config_loads():
@@ -54,8 +55,9 @@ def test_not_a_mapping(tmp_path):
         (lambda d: d["site"].update(crs="EPSG:999999"), "site.crs"),  # not a CRS
         (lambda d: d["terrain"].update(stream_threshold_km2=0), "terrain.stream_threshold_km2"),
         (lambda d: d["terrain"].update(conditioning="magic"), "terrain.conditioning"),
-        (lambda d: d["landcover"].update(recent_window=["2026-03-31", "2025-11-01"]), "landcover.recent_window"),
-        (lambda d: d["landcover"].update(baseline_window=["2025-11-01", "2026-03-31"]), "landcover"),
+        (lambda d: d["landcover"]["recent"].update(windows=[["2024-03-31", "2023-11-01"]]), "landcover.recent.windows"),
+        (lambda d: d["landcover"]["baseline"].update(windows=[["2023-11-01", "2024-03-31"]]), "landcover"),
+        (lambda d: d["landcover"]["recent"].update(windows=[]), "landcover.recent.windows"),
         (lambda d: d["curve_number"].update(lambdas=[0.2, 1.5]), "curve_number.lambdas"),
         (lambda d: d["curve_number"].update(amc_levels=["IV"]), "curve_number.amc_levels"),
         (lambda d: d["rainfall"].update(return_periods=[1, 10]), "rainfall.return_periods"),

@@ -1,7 +1,7 @@
 """Export Dynamic World dry-season land cover for both periods (FS-020).
 
-For each window in configs (2016/17 and 2025/26 dry seasons):
-  1. Take all Dynamic World V1 images over the study box in the window (end date included).
+For each land-cover period in the config (each = one or more 1 Nov - 31 Mar windows, pooled; D-027):
+  1. Take all Dynamic World V1 images over the study box in the period's windows (end dates included).
   2. Merge images from the same day into one ("daily mosaic"), so that places where two
      Sentinel-2 tiles overlap are not counted twice.
   3. label  = the most common class per 10 m pixel over the daily mosaics (mode).
@@ -36,9 +36,9 @@ CLASSES = ["water", "trees", "grass", "flooded_vegetation", "crops", "shrub_and_
 OUT_DIR = Path("data/raw/dynamicworld")
 
 
-def period_name(window) -> str:
-    """'2016-11-01'..'2017-03-31' -> '2016_17'."""
-    return f"{window[0][:4]}_{window[1][2:4]}"
+def file_name(period_name: str) -> str:
+    """'2016-18' -> '2016_18' (used in file names)."""
+    return period_name.replace("-", "_").replace("/", "_")
 
 
 def daily_mosaics(region, start: str, end_inclusive: str):
@@ -54,8 +54,14 @@ def daily_mosaics(region, start: str, end_inclusive: str):
     return col, ee.ImageCollection(days.map(mosaic)), days
 
 
-def composites(region, window, crs: str):
-    col, daily, days = daily_mosaics(region, window[0], window[1])
+def composites(region, windows, crs: str):
+    """Pool the daily mosaics of every window of a period (D-027), then composite."""
+    col = daily = days = None
+    for start, end in windows:
+        c, d, n = daily_mosaics(region, start, end)
+        col = c if col is None else col.merge(c)
+        daily = d if daily is None else daily.merge(d)
+        days = n if days is None else days.cat(n)
     p10 = ee.Projection(crs).atScale(10)
     label = daily.reduce(ee.Reducer.mode()).setDefaultProjection(p10)
     count = daily.count().setDefaultProjection(p10)
@@ -80,16 +86,16 @@ def main() -> None:
     dem_path = Path("data/raw/dem") / f"{cfg.terrain.dem}.tif"
 
     files, periods = {}, {}
-    for window in (cfg.landcover.baseline_window, cfg.landcover.recent_window):
-        window = [str(d) for d in window]  # config gives dates; ISO text 'YYYY-MM-DD'
-        name = period_name(window)
-        label, count, n_images, n_days = composites(region, window, cfg.site.crs)
+    for period in (cfg.landcover.baseline, cfg.landcover.recent):
+        windows = [[str(a), str(b)] for a, b in period.windows]  # ISO text 'YYYY-MM-DD'
+        name = file_name(period.name)
+        label, count, n_images, n_days = composites(region, windows, cfg.site.crs)
         lp = download_image(label, cfg.site.bbox, cfg.site.crs, 30.0, OUT_DIR / f"dw_{name}_label.tif", nodata=255)
         cp = download_image(count, cfg.site.bbox, cfg.site.crs, 30.0, OUT_DIR / f"dw_{name}_count.tif")
         for p in (lp, cp):
             check_grid(p, dem_path)
             files[p.name] = sha256_file(p)
-        periods[name] = {"window": list(window), "images": n_images.getInfo(), "distinct_days": n_days.getInfo()}
+        periods[period.name] = {"windows": windows, "images": n_images.getInfo(), "distinct_days": n_days.getInfo()}
 
     source = {
         "dataset": "Dynamic World V1 (Brown et al. 2022)", "gee_asset": ASSET, "band": "label",

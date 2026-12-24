@@ -1,28 +1,27 @@
 # Status
 
-**Phase:** M1 Terrain
+**Phase:** M2 Land cover
 **Last updated:** 2026-12-24
 **Freeze date:** 2027-01-10
 
 | Milestone | Target | Status |
 |---|---|---|
 | M0 Setup | 22 Dec | Done (24 Dec) |
-| M1 Terrain | 27 Dec | In progress (FS-010 to FS-015 done) |
-| M2 Land cover | 31 Dec | Not started |
+| M1 Terrain | 27 Dec | Done (24 Dec) |
+| M2 Land cover | 31 Dec | In progress (FS-020 done) |
 | M3 Soils, CN, rainfall, runoff | 4 Jan | Not started |
 | M4 Analysis and exposure | 7 Jan | Not started |
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-Owner: D-027 (land-cover periods), FS-016 (visual check), FS-031 (CN table), FS-034 (Gumbel; rainfall series ready), FS-042 (exposure; layers ready). Claude: FS-020 finish → FS-021 → FS-022 once D-027 is decided.
+FS-021 (land-cover reclassification + change table) → FS-022 (sample points for accuracy check).
 
 ## Blockers
-- Land cover (FS-020 to FS-023): the 2025/26 season is too cloudy for Dynamic World. Owner to choose the periods (D-027).
+None.
 
 ## Waiting on owner
-- D-027: choose land-cover periods (2025/26 is too cloudy; option A recommended).
-- FS-015: review the morphometric ranking directions (METHODS §2) and whether to drop Rf (D-026).
-- FS-016: visual check of streams, basins and HAND (flags in the notes below).
+- FS-015: review the morphometric ranking directions and whether to drop Rf (D-026).
+- Owner tickets (FS-023, FS-024, FS-031, FS-032, FS-034, FS-035, FS-042): owner asked Claude to start them; Claude asked her to confirm (owner-written rule, CLAUDE.md).
 
 ## Notes
 - 2026-12-20: Plan review done; owner decisions D-007 to D-014 recorded (λ 0.05 to verify, per-sub-catchment storms, AMC as scenario, WorldPop R2025A 2026 layer, 2016/17 check rule, own repo, Miniforge, 2025/26 "after" season).
@@ -52,3 +51,5 @@ Owner: D-027 (land-cover periods), FS-016 (visual check), FS-031 (CN table), FS-
 - 2026-12-24: FS-030 done. Soil groups on the 30 m grid (`data/processed/soils/`, `outputs/tables/soils_summary.json`): only C and D soils over the analysis area; group D 65.1% with the undrained rule, 35.9% if drained. Gaps (1.74%) filled from the nearest cell (D-028).
 - 2026-12-24: FS-033 done. Daily rainfall per sub-catchment and residual unit: CHIRPS 1991–2025 and IMERG 2001–2025 (`outputs/tables/rainfall/`), no gaps. Ready for the owner's FS-034 (annual maxima + Gumbel). Rainfall pixels are coarse: 8 unit pairs share identical IMERG series (D-029).
 - 2026-12-24: FS-041 done. WorldPop 2026 (native grid and a people-preserving 30 m grid; totals agree within 0.03%) and Open Buildings v3 centroids (51,233 in the box; 39,118 with confidence ≥ 0.75) in `data/raw/exposure/`. Two bugs caught before use: the first WorldPop image picked was another country's; the sea fill value (-99999) was not tagged as no data. Ready for the owner's FS-042.
+- 2026-12-24: D-027 decided (owner delegated): land-cover periods 2016–18 and 2023–25, two dry seasons pooled each; every analysis-area cell has ≥ 3 clear days in both. WorldPop moved to 2024 (303,513 people in the study box). FS-020 done. Flooded vegetation falls 21.3% → 5.1% and trees rise 70.3% → 86.7%: possibly classifier inconsistency, to be tested by the accuracy assessment.
+- 2026-12-24: FS-016 done: owner reviewed the three maps, no changes requested; flags kept as limitations (D-030). M1 complete.

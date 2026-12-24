@@ -1,36 +1,36 @@
 {
   "stage": "export_worldpop_buildings",
-  "timestamp_utc": "2026-12-24T07:10:49+00:00",
+  "timestamp_utc": "2026-12-24T07:46:46+00:00",
   "git": {
-    "commit": "229e90a5b9fcd42835da0d165aa81dfb7d115d23",
+    "commit": "4f415665722ea7c9370d930c71e786f4420b0119",
     "uncommitted_changes": true
   },
   "config": {
     "path": "configs/mbo.yaml",
-    "sha256": "de8345501f06397bd709b6f705c4941967f15507a6f7b7ac06de4c85bc2d0958"
+    "sha256": "863aa86d5f5841dc5b93c526f5bec4a5459eaefafc0aa99b441a8a98380e9f86"
   },
   "inputs": [],
   "parameters": {
     "population": "WorldPop/GP/100m/R2025A/v1/pop",
-    "year": 2026,
+    "year": 2024,
     "buildings": "GOOGLE/Research/open-buildings/v3/polygons"
   },
   "outputs": [
     {
-      "path": "data/raw/exposure/worldpop_2026_native.tif",
-      "sha256": "4b9d2f11d50af24cb3de75607321add996b4f429776396882203080d140e2421"
+      "path": "data/raw/exposure/worldpop_2024_native.tif",
+      "sha256": "be23465cc3067c86f8e8ceea70ecec7b36c73f26ed034e33450a656448f0eb88"
     },
     {
-      "path": "data/raw/exposure/worldpop_2026_30m.tif",
-      "sha256": "6db0ef7b96d535189c2a4481d62fef585efa7785245fd3d5973a9ecc959e086d"
+      "path": "data/raw/exposure/worldpop_2024_30m.tif",
+      "sha256": "7b108897283b7eab9e9b7c631d88469b5849d7c32bf40cc749bc7305dc4fd0d7"
     },
     {
       "path": "data/raw/exposure/open_buildings_v3_centroids.gpkg",
-      "sha256": "5d7ca3800ec36d452ec122e5c59b72eb8b76148963d30b257dc0ffd8fcdbcfcb"
+      "sha256": "7e54e726e446e6ea5ba757564f106e69b7f9e6f4fd414138466c217883657758"
     },
     {
       "path": "outputs/tables/exposure_layers_summary.json",
-      "sha256": "e851e24cf36b6464921869acf60e84a0f60bafbdc423299e17a54d13621f7793"
+      "sha256": "ee321f348bc5a8fab07a50b4c2f63bc343043794ab98665c53b0d4a80746e422"
     }
   ],
   "software": {

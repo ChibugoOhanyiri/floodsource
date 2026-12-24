@@ -73,19 +73,27 @@ def _check_window(v: tuple[date, date]) -> tuple[date, date]:
     return v
 
 
+class Period(_Strict):
+    """A land-cover period: a name and one or more date windows pooled together (D-027)."""
+    name: str
+    windows: list[tuple[date, date]] = Field(min_length=1)
+
+    @field_validator("windows")
+    @classmethod
+    def _windows(cls, v):
+        return [_check_window(w) for w in v]
+
+
 class LandCover(_Strict):
     product: str
-    baseline_window: tuple[date, date]
-    recent_window: tuple[date, date]
+    baseline: Period
+    recent: Period
     composite: Literal["mode"]
-
-    _baseline = field_validator("baseline_window")(_check_window)
-    _recent = field_validator("recent_window")(_check_window)
 
     @model_validator(mode="after")
     def _baseline_first(self):
-        if self.baseline_window[1] >= self.recent_window[0]:
-            raise ValueError("baseline_window must end before recent_window starts")
+        if max(w[1] for w in self.baseline.windows) >= min(w[0] for w in self.recent.windows):
+            raise ValueError("every baseline window must end before the first recent window starts")
         return self
 
 

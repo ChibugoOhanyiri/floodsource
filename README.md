@@ -7,7 +7,7 @@ Runoff hotspots and downstream flood exposure in ungauged catchments. Case study
 
 ## Research question
 
-Which sub-catchments draining Mbo generate the most flood-producing runoff under 2-, 10- and 25-year storms, how did land-cover change between the 2016/17 and 2025/26 dry seasons alter this, how robust is the ranking to method uncertainty, and how many people and buildings lie on low-lying ground downstream of the highest-runoff sub-catchments?
+Which sub-catchments draining Mbo generate the most flood-producing runoff under 2-, 10- and 25-year storms, how did land-cover change between the 2016–18 and 2023–25 dry seasons alter this, how robust is the ranking to method uncertainty, and how many people and buildings lie on low-lying ground downstream of the highest-runoff sub-catchments?
 
 ## Main findings
 
@@ -23,7 +23,7 @@ Copernicus DEM GLO-30 · Dynamic World V1 · HYSOGs250m · CHIRPS · GPM IMERG �
 
 ## Method (summary)
 
-DEM-based catchments and HAND → morphometry → land cover 2016/17 and 2025/26 (dry seasons) with accuracy assessment → SCS curve numbers → Gumbel design storms → 72 runoff runs per sub-catchment varying land cover, storm, λ, antecedent moisture and rainfall source → ranking robustness → exposure screening. Details in [docs/METHODS.md](docs/METHODS.md).
+DEM-based catchments and HAND → morphometry → land cover 2016–18 and 2023–25 (two dry seasons pooled each) with accuracy assessment → SCS curve numbers → Gumbel design storms → 72 runoff runs per sub-catchment varying land cover, storm, λ, antecedent moisture and rainfall source → ranking robustness → exposure screening. Details in [docs/METHODS.md](docs/METHODS.md).
 
 ## Limitations
 
