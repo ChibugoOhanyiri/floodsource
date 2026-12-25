@@ -30,8 +30,7 @@ Mbo is the first case study.
 
 | User | Need |
 |---|---|
-| Scholarship and admissions reviewers (WAVES, GEM, CDE, GeoTech, Lund) | A clear research question, sound method, honest limitations, readable code, working links |
-| Interviewers | The owner can explain and defend every step |
+| Researchers and reviewers | A clear research question, sound method, honest limitations, readable code, working links |
 | Hypothetical local planner | A ranked list: which sub-catchments to watch, which communities sit below them |
 | Another analyst | Can rerun the pipeline on a new catchment by editing one config file |
 
@@ -64,7 +63,6 @@ Mbo is the first case study.
 4. Research report (`REPORT.md`, 5–8 pages).
 5. STAC catalogue of output rasters.
 6. 2D interactive web map (Leaflet or MapLibre, static, GitHub Pages).
-7. Learning record: owner can answer every question in `docs/LEARNING_GUIDE.md`.
 
 ## 7. Milestones
 
@@ -96,4 +94,3 @@ Mbo is the first case study.
 - Limitations section complete.
 - CONTRIBUTIONS.md accurate.
 - Clean clone reproduces outputs from cached inputs.
-- Owner has rehearsed `docs/LEARNING_GUIDE.md` questions without notes.

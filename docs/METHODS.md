@@ -1,6 +1,6 @@
 # Methods (equations, assumptions, units)
 
-Every equation here has a worked example in `docs/LEARNING_GUIDE.md`. Verify each formula against the cited source before implementing.
+Each equation is checked against its cited source, and the tests in `tests/` reproduce worked examples.
 
 ## 1. Terrain and catchments
 

@@ -11,7 +11,6 @@ floodsource/
 ├── LICENSE                  # MIT
 ├── README.md
 ├── REPORT.md                  # written in M5
-├── STATUS.md
 ├── environment.yml
 ├── configs/
 │   ├── mbo.yaml               # case study
@@ -83,7 +82,7 @@ Study area (bbox or polygon), CRS, DEM source, stream threshold, sub-catchment o
 
 ## Testing
 
-- Unit tests per calculation module with hand-calculated values (see LEARNING_GUIDE worked examples).
+- Unit tests per calculation module with hand-calculated values (worked examples in METHODS.md and the test files).
 - Synthetic catchment test: tiny DEM where the correct basins and HAND are known.
 - Integration test: full pipeline on `test_synthetic.yaml` in < 1 minute.
 - STAC test: every asset href resolves.
