@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-043 findings; M5: web map (FS-052), report (FS-053), README (FS-054), reproduction check (FS-055).
+FS-043 findings; M5: report (FS-053), README (FS-054), reproduction check (FS-055).
 
 ## Blockers
 None.
@@ -63,3 +63,4 @@ None.
 - 2026-12-24: FS-042 done. Exposure screening (`outputs/tables/exposure*`, D-036): 137 people and 18 buildings on HAND ≤ 2 m in and downstream of the top-5 runoff sub-catchments (0.18% of the analysis-area population); H3 not supported.
 - 2026-12-25: FS-023 done by the owner (200 points labelled). FS-024 run: overall agreement 43% / 48%, area-weighted 58% / 51%; CN difference small (D-037).
 - 2026-12-25: FS-051 done. 11 COGs (outputs/cog, 4.0 MB) and a self-contained STAC catalogue (outputs/stac, 12 items, schema-valid, all hrefs resolve).
+- 2026-12-25: FS-052 web map built in web/ (Leaflet, opens from disk; GitHub Pages not yet switched on). References verified (docs/REFERENCES.md).

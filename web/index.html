@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloodSource: Mbo runoff and exposure screening</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  html, body { margin: 0; height: 100%; font-family: Georgia, "Times New Roman", serif; color: #1a1a1a; }
+  #wrap { display: flex; height: 100%; }
+  #panel { width: 340px; overflow-y: auto; padding: 16px 18px; border-right: 1px solid #ccc; background: #fafaf7; box-sizing: border-box; }
+  #map { flex: 1; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 15px; margin: 18px 0 6px; }
+  p, li, td { font-size: 13px; line-height: 1.45; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 2px 0; vertical-align: top; }
+  td.v { text-align: right; font-variant-numeric: tabular-nums; }
+  .key { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 1px solid #888; }
+  .muted { color: #555; }
+  .small { font-size: 11px; color: #555; }
+  @media (max-width: 760px) { #wrap { flex-direction: column-reverse; } #panel { width: 100%; height: 45%; border-right: 0; border-top: 1px solid #ccc; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <aside id="panel">
+    <h1>FloodSource: Mbo</h1>
+    <p>Which sub-catchments draining Mbo (Akwa Ibom, Nigeria) produce the most storm runoff, how stable that ranking is across 72 model runs, and how many people live on low-lying ground below the top five. A screening study from free satellite and global data.</p>
+
+    <h2>Selected sub-catchment</h2>
+    <div id="info"><p class="muted">Click a sub-catchment on the map.</p></div>
+
+    <h2>Map key</h2>
+    <p>Sub-catchment fill: share of the 72 runs in which it ranks in the top 5 by runoff depth.</p>
+    <p><span class="key" style="background:#ffffcc"></span>0%
+       <span class="key" style="background:#fd8d3c;margin-left:10px"></span>50%
+       <span class="key" style="background:#bd0026;margin-left:10px"></span>100%</p>
+    <p><span class="key" style="background:rgb(33,113,181)"></span>Low-lying ground, HAND ≤ 2 m<br>
+       <span class="key" style="background:rgb(158,202,225)"></span>Low-lying ground, HAND 2–5 m</p>
+    <p><span class="key" style="background:rgb(178,24,43)"></span>CN up ≥ 5
+       <span class="key" style="background:rgb(244,165,130);margin-left:8px"></span>up 1–4<br>
+       <span class="key" style="background:rgb(33,102,172)"></span>CN down ≥ 5
+       <span class="key" style="background:rgb(146,197,222);margin-left:8px"></span>down 1–4</p>
+    <p class="small">HAND = height above the nearest stream, creek or coast. CN = curve number (how readily ground turns rain into runoff); change is 2016–18 to 2023–25.</p>
+
+    <h2>Read this before using the map</h2>
+    <ul>
+      <li>This is runoff screening and exposure screening. It does not show flood extents, depths or timing, and does not say any place flooded.</li>
+      <li>No river-flow measurements exist here, so results are comparative, not calibrated.</li>
+      <li>The ranking mostly follows satellite rainfall, whose pixels are 5–11 km wide.</li>
+      <li>Land-cover map agreement with photo checks was 43–48% of points; most confusions do not change the curve number.</li>
+      <li>Population is a model estimate (WorldPop 2024), not a census.</li>
+    </ul>
+    <p class="small">Full method, results and limitations: <a href="https://github.com/ChibugoOhanyiri/floodsource">github.com/ChibugoOhanyiri/floodsource</a>.</p>
+
+    <h2>Sources</h2>
+    <p class="small">Copernicus DEM GLO-30: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Dynamic World V1 (Google, National Geographic Society, World Resources Institute; CC BY 4.0; contains modified Copernicus Sentinel data). HYSOGs250m (ORNL DAAC). CHIRPS and IMERG rainfall. JRC Global Surface Water (Source: EC JRC/Google). WorldPop R2025A (www.worldpop.org, CC BY 4.0). Google Open Buildings v3 (CC BY 4.0). Basemap © OpenStreetMap contributors.</p>
+  </aside>
+  <div id="map"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data/data.js"></script>
+<script>
+  const map = L.map("map");
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 17, attribution: "© OpenStreetMap contributors"
+  }).addTo(map);
+
+  function fill(share) {
+    if (share === null || share === undefined) return "#cccccc";
+    return share >= 0.9 ? "#bd0026" : share >= 0.6 ? "#f03b20" : share >= 0.3 ? "#fd8d3c"
+         : share > 0 ? "#fecc5c" : "#ffffcc";
+  }
+  const fmt = (v, d = 1) => (v === null || v === undefined) ? "–" : Number(v).toFixed(d);
+  const pct = v => (v === null || v === undefined) ? "–" : Math.round(v * 100) + "%";
+
+  function row(label, value) { return `<tr><td>${label}</td><td class="v">${value}</td></tr>`; }
+
+  function show(p) {
+    const top5 = p.people_zone_le_2m !== null && p.people_zone_le_2m !== undefined;
+    let html = `<p><strong>Sub-catchment ${p.basin_id}</strong> · ${fmt(p.A_km2, 2)} km²</p><table>`
+      + row("Median runoff rank (1 = most)", fmt(p.median_rank, 1))
+      + row("Runs in the top 5", pct(p.top5_share))
+      + row("Runs in the top 3", pct(p.top3_share))
+      + row("Runoff depth across runs, mm", `${fmt(p.q_min)} to ${fmt(p.q_max)}`)
+      + row("Median runoff depth, mm", fmt(p.q_median))
+      + row("Mean CN 2016–18 / 2023–25", `${fmt(p.cn_baseline)} / ${fmt(p.cn_recent)}`)
+      + row("Shape-based (morphometric) priority", fmt(p.morph_priority, 0));
+    if (top5) {
+      html += row("People below it, HAND ≤ 2 m", fmt(p.people_zone_le_2m, 0))
+        + row("Buildings below it, HAND ≤ 2 m", fmt(p.buildings_zone_le_2m, 0))
+        + row("People below it, HAND ≤ 5 m", fmt(p.people_zone_le_5m, 0));
+    }
+    html += "</table>";
+    if (!top5) html += `<p class="small">Exposure is counted only below the five highest-runoff sub-catchments.</p>`;
+    document.getElementById("info").innerHTML = html;
+  }
+
+  const units = L.geoJSON(window.FS_UNITS, {
+    style: f => ({ color: "#333", weight: 1, fillColor: fill(f.properties.top5_share), fillOpacity: 0.65 }),
+    onEachFeature: (f, layer) => {
+      layer.bindTooltip(`Sub-catchment ${f.properties.basin_id}`, { sticky: true });
+      layer.on("click", () => show(f.properties));
+    }
+  }).addTo(map);
+
+  const low = L.imageOverlay("data/low_ground.png", window.FS_OVERLAYS.low_ground, { opacity: 0.85 });
+  const cn = L.imageOverlay("data/cn_change.png", window.FS_OVERLAYS.cn_change, { opacity: 0.9 });
+  L.control.layers(null, {
+    "Sub-catchments (runoff ranking)": units,
+    "Low-lying ground (HAND ≤ 5 m)": low,
+    "Curve-number change": cn
+  }, { collapsed: false }).addTo(map);
+  L.control.scale({ imperial: false }).addTo(map);
+  map.fitBounds(units.getBounds(), { padding: [10, 10] });
+</script>
+</body>
+</html>

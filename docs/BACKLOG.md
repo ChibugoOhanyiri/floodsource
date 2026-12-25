@@ -50,7 +50,7 @@ Estimates are hours.
 
 - [x] **FS-050** `maps.py`: 5 publication maps (consistent style, scale bar, north arrow, source credits). (1 h review)
 - [x] **FS-051** `stac_out.py` + COGs + test that all hrefs resolve. (0.5 h)
-- [ ] **FS-052** Static web map in `web/`, GitHub Pages. (0.5 h)
+- [x] **FS-052** Static web map in `web/`, GitHub Pages. (0.5 h)
 - [ ] **FS-053** REPORT.md (5–8 pages): question, data, method, results, limitations, contributions. (4 h)
 - [ ] **FS-054** README final with results table and figure. (1 h)
 - [ ] **FS-055** Clean-clone reproduction check from cached inputs; fix gaps. (0.5 h)
