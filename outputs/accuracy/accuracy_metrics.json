@@ -1,0 +1,72 @@
+{
+  "2016-18": {
+    "n": 98,
+    "overall_accuracy": 0.42857142857142855,
+    "kappa": 0.32288710672424425,
+    "users_accuracy": {
+      "water": 0.09090909090909091,
+      "trees": 0.5806451612903226,
+      "grass": null,
+      "flooded_vegetation": 0.7333333333333333,
+      "crops": 0.0,
+      "shrub_and_scrub": 0.7,
+      "built": 0.18181818181818182,
+      "bare": 0.3
+    },
+    "producers_accuracy": {
+      "water": 1.0,
+      "trees": 0.9,
+      "grass": 0.0,
+      "flooded_vegetation": 0.4583333333333333,
+      "crops": 0.0,
+      "shrub_and_scrub": 0.2916666666666667,
+      "built": 0.25,
+      "bare": 0.23076923076923078
+    },
+    "area_weighted_overall_accuracy": 0.5804067695721742,
+    "dropped_points": {
+      "empty": 0,
+      "unsure": 2
+    },
+    "cn_agreement_arc2": {
+      "points_same_cn": 0.5714285714285714,
+      "area_weighted_mean_cn_difference": -0.1403948889654778,
+      "area_weighted_mean_abs_cn_difference": 1.9974638634872508
+    }
+  },
+  "2023-25": {
+    "n": 100,
+    "overall_accuracy": 0.48,
+    "kappa": 0.3746993746993747,
+    "users_accuracy": {
+      "water": 0.8,
+      "trees": 0.5,
+      "grass": null,
+      "flooded_vegetation": 0.75,
+      "crops": 0.0,
+      "shrub_and_scrub": 0.2,
+      "built": 0.4166666666666667,
+      "bare": 0.6
+    },
+    "producers_accuracy": {
+      "water": 1.0,
+      "trees": 0.72,
+      "grass": 0.0,
+      "flooded_vegetation": 0.75,
+      "crops": 0.0,
+      "shrub_and_scrub": 0.13333333333333333,
+      "built": 0.5,
+      "bare": 0.2222222222222222
+    },
+    "area_weighted_overall_accuracy": 0.5071245006524714,
+    "dropped_points": {
+      "empty": 0,
+      "unsure": 0
+    },
+    "cn_agreement_arc2": {
+      "points_same_cn": 0.64,
+      "area_weighted_mean_cn_difference": 1.8948288996063594,
+      "area_weighted_mean_abs_cn_difference": 2.556068680650142
+    }
+  }
+}

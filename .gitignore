@@ -28,3 +28,6 @@ outputs/test_synthetic/
 
 # Local working agreement for the AI assistant (kept off GitHub, like the STAC project)
 CLAUDE.md
+# spreadsheet app working copies of the labelling files
+*.numbers
+outputs/accuracy/points_*_blind/

@@ -1,0 +1,57 @@
+{
+  "stage": "accuracy",
+  "timestamp_utc": "2026-12-25T19:39:09+00:00",
+  "git": {
+    "commit": "6fae6811de0130636a06f3ed10b8d3c2d6ec1232",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "f91845618103cc58daaaf9a7c4049533172395ba2f0323d33aafbff60e78efa0"
+  },
+  "inputs": [
+    {
+      "path": "outputs/accuracy/strata_areas.csv",
+      "sha256": "93678d745a37dd7a6b008db490a8c6bd8cc0052941b028991353e62fe0fd857f"
+    },
+    {
+      "path": "outputs/accuracy/points_2016_18_blind.csv",
+      "sha256": "9378ee3928a5e001dda83f1f9292eacb4b6531820a330bdf528178e1f9ba3e72"
+    },
+    {
+      "path": "outputs/accuracy/points_2016_18_key.csv",
+      "sha256": "e9ef82967db17c560cbd1c13aac23014819a59f5e94c80aee06d70a725702c18"
+    },
+    {
+      "path": "outputs/accuracy/points_2023_25_blind.csv",
+      "sha256": "445c3608c0d37b561e7888926591ca4baa9b784adac030052c29c83c5b0a17a7"
+    },
+    {
+      "path": "outputs/accuracy/points_2023_25_key.csv",
+      "sha256": "004869ee78f06cd1e279f0b8e76a6c4c846c766792f199b09ae103355aa73e52"
+    }
+  ],
+  "parameters": {
+    "rows": "map",
+    "columns": "reference",
+    "cn_lookup": "configs/cn_lookup_tr55.csv",
+    "soils": "hsg_30m.tif"
+  },
+  "outputs": [
+    {
+      "path": "outputs/accuracy/accuracy_metrics.json",
+      "sha256": "173fe93a4bc34aa26cd24c1d3da4cd3c59ea92cfaae389c9b93230f8853bba21"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

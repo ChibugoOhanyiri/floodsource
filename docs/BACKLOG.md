@@ -25,8 +25,8 @@ Estimates are hours.
 - [x] **FS-020** `gee/export_dynamicworld.py` dry-season mode composites + valid-observation counts. *AC:* two rasters + count rasters. (0.3 h)
 - [x] **FS-021** `landcover.py` reclassification + change matrix. *AC:* change table (km²). (0.5 h)
 - [x] **FS-022** Generate stratified random sample points (~100/year, ≥10/class) as CSV/KML for labelling. (0.3 h)
-- [ ] **FS-023** Label sample points in Google Earth historical imagery. *AC:* labelled CSVs. (4–5 h)
-- [ ] **FS-024** `accuracy.py`: confusion matrix, OA, PA, UA, Kappa + tests. *AC:* metrics JSON; tests with a textbook confusion matrix. (2 h)
+- [x] **FS-023** Label sample points in Google Earth historical imagery. *AC:* labelled CSVs. (4–5 h)
+- [x] **FS-024** `accuracy.py`: confusion matrix, OA, PA, UA, Kappa + tests. *AC:* metrics JSON; tests with a textbook confusion matrix. (2 h)
 
 ## M3 — Soils, CN, rainfall, runoff (target 4 Jan)
 

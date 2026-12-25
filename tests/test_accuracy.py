@@ -46,3 +46,14 @@ def test_load_labels_drops_unsure_and_rejects_typos(tmp_path):
     pd.DataFrame({"point_id": ["a"], "owner_label": ["tree"]}).to_csv(tmp_path / "b2.csv", index=False)
     with pytest.raises(ValueError):
         ac.load_labels(tmp_path / "b2.csv", tmp_path / "k.csv")
+
+
+def test_cn_agreement_area_weighted():
+    """Map trees (90% of area): 2 points, one also trees (diff 0), one shrub (CN 77 vs 77, diff 0).
+    Map built (10%): 2 points, one bare (94 − 92 = +2), one built (0). Mean diff: 0.9×0 + 0.1×1 = 0.1."""
+    df = pd.DataFrame({"map_class": ["trees", "trees", "built", "built"],
+                       "map_cn": [77, 77, 92, 92], "ref_cn": [77, 77, 94, 92]})
+    r = ac.cn_agreement(df, {"trees": 0.9, "built": 0.1})
+    assert r["points_same_cn"] == 0.75
+    assert r["area_weighted_mean_cn_difference"] == pytest.approx(0.1)
+    assert r["area_weighted_mean_abs_cn_difference"] == pytest.approx(0.1)

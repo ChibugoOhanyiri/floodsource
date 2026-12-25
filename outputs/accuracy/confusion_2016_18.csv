@@ -1,0 +1,9 @@
+row_0,water,trees,grass,flooded_vegetation,crops,shrub_and_scrub,built,bare
+water,1,0,0,8,0,0,0,2
+trees,0,18,1,1,2,9,0,0
+grass,0,0,0,0,0,0,0,0
+flooded_vegetation,0,2,0,11,0,2,0,0
+crops,0,0,0,2,0,2,2,4
+shrub_and_scrub,0,0,0,0,0,7,0,3
+built,0,0,2,0,3,3,2,1
+bare,0,0,0,2,0,1,4,3
