@@ -64,3 +64,4 @@ None.
 - 2026-12-25: FS-023 done by the owner (200 points labelled). FS-024 run: overall agreement 43% / 48%, area-weighted 58% / 51%; CN difference small (D-037).
 - 2026-12-25: FS-051 done. 11 COGs (outputs/cog, 4.0 MB) and a self-contained STAC catalogue (outputs/stac, 12 items, schema-valid, all hrefs resolve).
 - 2026-12-25: FS-052 web map built in web/ (Leaflet, opens from disk; GitHub Pages not yet switched on). References verified (docs/REFERENCES.md).
+- 2026-12-25: FS-043 findings and FS-053 REPORT.md written (H1 not supported, H2 supported, H3 not supported, H4 rankings disagree).

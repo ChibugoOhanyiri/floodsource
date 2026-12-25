@@ -43,7 +43,7 @@ Estimates are hours.
 - [x] **FS-040** `ranking.py`: top-k frequency, Spearman, morphometric vs runoff. (1.5 h)
 - [x] **FS-041** `gee/export_jrc.py` + `gee/export_worldpop_buildings.py`. (0.3 h)
 - [x] **FS-042** `exposure.py`: people and buildings on HAND ≤ 2 m / ≤ 5 m downstream of top sub-catchments + tests. (3 h)
-- [ ] **FS-043** Interpret results against H1–H4; draft findings. (2 h)
+- [x] **FS-043** Interpret results against H1–H4; draft findings. (2 h)
 - [ ] **FS-044 (optional)** Sentinel-1 plausibility check. (2–3 h, skip if behind)
 
 ## M5 — Publish (target 10 Jan)
@@ -51,7 +51,7 @@ Estimates are hours.
 - [x] **FS-050** `maps.py`: 5 publication maps (consistent style, scale bar, north arrow, source credits). (1 h review)
 - [x] **FS-051** `stac_out.py` + COGs + test that all hrefs resolve. (0.5 h)
 - [x] **FS-052** Static web map in `web/`, GitHub Pages. (0.5 h)
-- [ ] **FS-053** REPORT.md (5–8 pages): question, data, method, results, limitations, contributions. (4 h)
+- [x] **FS-053** REPORT.md (5–8 pages): question, data, method, results, limitations, contributions. (4 h)
 - [ ] **FS-054** README final with results table and figure. (1 h)
 - [ ] **FS-055** Clean-clone reproduction check from cached inputs; fix gaps. (0.5 h)
 - [ ] **FS-056** Rehearse LEARNING_GUIDE questions aloud without notes. (2 h)
