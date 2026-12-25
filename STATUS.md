@@ -14,7 +14,7 @@
 | M5 Publish | 10 Jan | Not started |
 
 ## Next up
-FS-043 findings; M5: report (FS-053), README (FS-054), reproduction check (FS-055).
+FS-056 owner rehearsal of LEARNING_GUIDE questions; FS-057 release v1.0 (owner approval needed); switch on GitHub Pages for web/ (owner approval needed).
 
 ## Blockers
 None.
@@ -65,3 +65,4 @@ None.
 - 2026-12-25: FS-051 done. 11 COGs (outputs/cog, 4.0 MB) and a self-contained STAC catalogue (outputs/stac, 12 items, schema-valid, all hrefs resolve).
 - 2026-12-25: FS-052 web map built in web/ (Leaflet, opens from disk; GitHub Pages not yet switched on). References verified (docs/REFERENCES.md).
 - 2026-12-25: FS-043 findings and FS-053 REPORT.md written (H1 not supported, H2 supported, H3 not supported, H4 rankings disagree).
+- 2026-12-25: FS-054 README final. FS-055 reproduction check: fresh clone from GitHub + cached data/raw; 137 tests pass; scripts/run_pipeline.py ran all 15 stages; 74 output files and all 22 processed rasters identical to the originals (sub-catchment GeoPackage: identical attributes and geometry, file metadata differs; fs012 table: identical apart from line endings). Not rerun: Earth Engine downloads, accuracy-point draw, FS-012/013 option scripts.

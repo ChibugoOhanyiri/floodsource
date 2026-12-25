@@ -66,7 +66,6 @@ The full list is in [REPORT.md §8](REPORT.md#8-limitations).
    ```bash
    conda env create -f environment.yml
    conda activate floodsource
-   pip install -e .
    pytest
    ```
 3. **Rerun the analysis from cached inputs.** Copy the inputs into `data/raw/` (they are not in git because of their size), then:
