@@ -1,0 +1,78 @@
+{
+  "stage": "stac",
+  "timestamp_utc": "2026-12-25T19:48:57+00:00",
+  "git": {
+    "commit": "18c90bc9adbb1e72b5447642b07a4b001e29cd79",
+    "uncommitted_changes": true
+  },
+  "config": {
+    "path": "configs/mbo.yaml",
+    "sha256": "f91845618103cc58daaaf9a7c4049533172395ba2f0323d33aafbff60e78efa0"
+  },
+  "inputs": [],
+  "parameters": {
+    "cog": "DEFLATE",
+    "items": 12
+  },
+  "outputs": [
+    {
+      "path": "outputs/stac/catalog.json",
+      "sha256": "41170ee13967f5bc1ff8bea1c23789c696e9f68a8a22ce1f32fea7a9c348266f"
+    },
+    {
+      "path": "outputs/cog/analysis_area.tif",
+      "sha256": "1437169f9993f496d8d34a649f966050a5cefe581f5f6e1d867fb5807e96df14"
+    },
+    {
+      "path": "outputs/cog/cn_2016_18.tif",
+      "sha256": "0402b6678b6b57e409b523f14c918575cfb997d604dbc6bda3bb18c18fca82ed"
+    },
+    {
+      "path": "outputs/cog/cn_2023_25.tif",
+      "sha256": "ad2629abce258acf33423f5a98bafccae393f8162a7f6519e8ca67ea2a9b4f36"
+    },
+    {
+      "path": "outputs/cog/cn_change.tif",
+      "sha256": "c4e65e8bccca1538b9d49b7c0af969d9aa6b3c1d2ebe3ec61ba35132fba006a2"
+    },
+    {
+      "path": "outputs/cog/downstream_zones_le_2m.tif",
+      "sha256": "2dddd5e224a67b6504a71573bbbebf3f03d60a7f8aaf6b1b3f80f0d824a102f9"
+    },
+    {
+      "path": "outputs/cog/downstream_zones_le_5m.tif",
+      "sha256": "02d0b032c43b0122021a5b73b23a2cdddc3276ec4229f2d57ee23a12be6b586b"
+    },
+    {
+      "path": "outputs/cog/hand.tif",
+      "sha256": "6619c91af92c675334e120596fd7337369a3b73896b0d7a3db985bdda715f309"
+    },
+    {
+      "path": "outputs/cog/landcover_2016_18.tif",
+      "sha256": "a2e9d965bde90150afc1067c9d1ba4de74c87189100c5664846f4629fbe85187"
+    },
+    {
+      "path": "outputs/cog/landcover_2023_25.tif",
+      "sha256": "03406669ad1d4ffad3725a72400dd7be89ff29f706a594e8092898ca29c4123b"
+    },
+    {
+      "path": "outputs/cog/subcatchments.tif",
+      "sha256": "77872052b25d1cc9cd6a8d3c90418cd7c6fae769a41ef13035f1ca15e7e36d42"
+    },
+    {
+      "path": "outputs/cog/water_mask.tif",
+      "sha256": "57f855f662cff26e62de73cb38c190e8a0dd6333a78a90d182e536c2149c7303"
+    }
+  ],
+  "software": {
+    "python": "3.11.18",
+    "floodsource": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rasterio": "1.4.4",
+    "geopandas": "1.2.1",
+    "pydantic": "2.14.4",
+    "whitebox": "2.3.6",
+    "earthengine-api": "1.7.57"
+  }
+}

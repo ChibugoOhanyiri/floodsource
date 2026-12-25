@@ -1,0 +1,21 @@
+{
+  "type": "Catalog",
+  "id": "floodsource",
+  "stac_version": "1.1.0",
+  "description": "FloodSource STAC catalogue",
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FloodSource"
+    },
+    {
+      "rel": "child",
+      "href": "./floodsource-mbo/collection.json",
+      "type": "application/json",
+      "title": "FloodSource: Mbo runoff and exposure screening"
+    }
+  ],
+  "title": "FloodSource"
+}

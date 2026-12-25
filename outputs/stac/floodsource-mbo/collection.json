@@ -1,0 +1,112 @@
+{
+  "type": "Collection",
+  "id": "floodsource-mbo",
+  "stac_version": "1.1.0",
+  "description": "FloodSource outputs for the catchments draining Mbo LGA, Akwa Ibom, Nigeria: runoff screening and exposure screening layers (not flood extents).",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FloodSource"
+    },
+    {
+      "rel": "license",
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_DEM_GLO30",
+      "title": "Copernicus DEM GLO-30 terms"
+    },
+    {
+      "rel": "license",
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+      "title": "Dynamic World V1 (CC BY 4.0)"
+    },
+    {
+      "rel": "item",
+      "href": "./hand/hand.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./subcatchments/subcatchments.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./analysis_area/analysis_area.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./water_mask/water_mask.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./landcover_2016_18/landcover_2016_18.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./cn_2016_18/cn_2016_18.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./landcover_2023_25/landcover_2023_25.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./cn_2023_25/cn_2023_25.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./downstream_zones_le_2m/downstream_zones_le_2m.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./downstream_zones_le_5m/downstream_zones_le_5m.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./cn_change/cn_change.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./results_tables/results_tables.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FloodSource"
+    }
+  ],
+  "title": "FloodSource: Mbo runoff and exposure screening",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          8.079451,
+          4.529581,
+          8.350503,
+          4.810486
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2011-01-01T00:00:00Z",
+          "2025-03-31T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "various"
+}

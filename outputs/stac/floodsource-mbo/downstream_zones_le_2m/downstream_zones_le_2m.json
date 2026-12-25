@@ -1,0 +1,93 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "downstream_zones_le_2m",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          8.079451,
+          4.529581
+        ],
+        [
+          8.350503,
+          4.529581
+        ],
+        [
+          8.350503,
+          4.810486
+        ],
+        [
+          8.079451,
+          4.810486
+        ],
+        [
+          8.079451,
+          4.529581
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    8.079451,
+    4.529581,
+    8.350503,
+    4.810486
+  ],
+  "properties": {
+    "title": "Downstream screening zones, HAND \u2264 2 m",
+    "description": "Low-lying ground along the flow path below the top-5 runoff sub-catchments (D-036).",
+    "unit": "flag",
+    "start_datetime": "2024-01-01T00:00:00Z",
+    "end_datetime": "2024-12-31T00:00:00Z",
+    "proj:code": "EPSG:32632",
+    "proj:shape": [
+      1034,
+      1001
+    ],
+    "proj:transform": [
+      30.0,
+      0.0,
+      397920.0,
+      0.0,
+      -30.0,
+      531750.0
+    ],
+    "datetime": null
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "FloodSource"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "FloodSource: Mbo runoff and exposure screening"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "FloodSource: Mbo runoff and exposure screening"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "../../../cog/downstream_zones_le_2m.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Downstream screening zones, HAND \u2264 2 m",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "collection": "floodsource-mbo"
+}

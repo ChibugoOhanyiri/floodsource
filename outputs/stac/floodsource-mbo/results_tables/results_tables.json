@@ -1,0 +1,125 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [],
+  "id": "results_tables",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          8.079451,
+          4.529581
+        ],
+        [
+          8.350503,
+          4.529581
+        ],
+        [
+          8.350503,
+          4.810486
+        ],
+        [
+          8.079451,
+          4.810486
+        ],
+        [
+          8.079451,
+          4.529581
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    8.079451,
+    4.529581,
+    8.350503,
+    4.810486
+  ],
+  "properties": {
+    "title": "Sub-catchments and result tables",
+    "description": "Vector sub-catchments and the tables behind every reported number.",
+    "start_datetime": "2016-11-01T00:00:00Z",
+    "end_datetime": "2025-03-31T00:00:00Z",
+    "datetime": null
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "FloodSource"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "FloodSource: Mbo runoff and exposure screening"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "FloodSource: Mbo runoff and exposure screening"
+    }
+  ],
+  "assets": {
+    "subcatchments": {
+      "href": "../../../vectors/subcatchments.gpkg",
+      "type": "application/geopackage+sqlite3",
+      "roles": [
+        "data"
+      ]
+    },
+    "experiments": {
+      "href": "../../../tables/experiments.csv",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ]
+    },
+    "ranking_frequency": {
+      "href": "../../../tables/ranking_frequency.csv",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ]
+    },
+    "ranking_summary": {
+      "href": "../../../tables/ranking_summary.json",
+      "type": "application/json",
+      "roles": [
+        "data"
+      ]
+    },
+    "exposure": {
+      "href": "../../../tables/exposure.csv",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ]
+    },
+    "exposure_summary": {
+      "href": "../../../tables/exposure_summary.json",
+      "type": "application/json",
+      "roles": [
+        "data"
+      ]
+    },
+    "accuracy_metrics": {
+      "href": "../../../accuracy/accuracy_metrics.json",
+      "type": "application/json",
+      "roles": [
+        "data"
+      ]
+    },
+    "design_storms": {
+      "href": "../../../tables/design_storms.csv",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "collection": "floodsource-mbo"
+}
