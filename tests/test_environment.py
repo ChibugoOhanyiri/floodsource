@@ -27,7 +27,7 @@ LIBRARIES = [
 def test_package_imports():
     import floodsource
 
-    assert floodsource.__version__ == "0.1.0"
+    assert floodsource.__version__ == "1.0.0"
 
 
 @pytest.mark.parametrize("name", LIBRARIES)
